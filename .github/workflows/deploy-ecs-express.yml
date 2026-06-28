@@ -58,8 +58,7 @@ jobs:
               --cluster "$ECS_CLUSTER" \
               --service-name "$ECS_EXPRESS_SERVICE" \
               --health-check-path /health \
-              --primary-container "$PRIMARY_CONTAINER" \
-              --monitor-mode ENABLED
+              --primary-container "$PRIMARY_CONTAINER"
           else
             aws ecs create-express-gateway-service \
               --cluster "$ECS_CLUSTER" \
@@ -71,8 +70,7 @@ jobs:
               --cpu 256 \
               --memory 512 \
               --scaling-target minTaskCount=1,maxTaskCount=2,autoScalingMetric=AVERAGE_CPU,autoScalingTargetValue=60 \
-              --tags key=Project,value=Poza key=Service,value=poza-web key=Environment,value=prod \
-              --monitor-mode ENABLED
+              --tags key=Project,value=Poza key=Service,value=poza-web key=Environment,value=prod
           fi
 
       - name: Show service endpoint

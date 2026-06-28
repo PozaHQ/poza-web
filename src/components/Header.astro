@@ -1,9 +1,8 @@
 ---
 const links = [
-  { href: "/product", label: "Product" },
-  { href: "/trust", label: "Trust" },
-  { href: "/company", label: "Company" },
-  { href: "/contact", label: "Contact" },
+  { href: "#product-universe", label: "Product" },
+  { href: "#trust", label: "Trust" },
+  { href: "#early-access", label: "Early access" },
 ];
 ---
 
@@ -16,6 +15,6 @@ const links = [
     <div class="nav-links" aria-label="Main navigation">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </div>
-    <a class="nav-cta" href="/early-access">Request access</a>
+    <a class="nav-cta" href="#early-access">Request access</a>
   </nav>
 </header>
