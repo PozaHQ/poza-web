@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Contact - Poza">
+  <Header />
+  <main>
+    <section class="page-hero container">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to the Poza team.</h1>
+      <p class="lead">
+        For support, partnerships, early access, or press, use the contact path
+        below while the first product experience is being prepared.
+      </p>
+    </section>
+    <section class="section">
+      <div class="container grid-3">
+        <article class="contact-card">
+          <h3>Support</h3>
+          <p><a href="mailto:support@poza.co">support@poza.co</a></p>
+        </article>
+        <article class="contact-card">
+          <h3>Early access</h3>
+          <p><a href="/early-access">Request early access</a></p>
+        </article>
+        <article class="contact-card">
+          <h3>Company</h3>
+          <p><a href="mailto:hello@poza.co">hello@poza.co</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

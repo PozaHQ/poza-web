@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Product - Poza">
+  <Header />
+  <main>
+    <section class="page-hero container">
+      <p class="eyebrow">Product</p>
+      <h1>A money app for people whose financial life already crosses borders.</h1>
+      <p class="lead">
+        Poza starts with the practical loop: account setup, verification, cards
+        intent, funding status, and a calmer path toward global opportunity.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="visual-frame">
+          <img src="/assets/mobile-home/home-cards-02.png" alt="Poza card management visual" />
+        </div>
+        <div>
+          <p class="eyebrow">Cards</p>
+          <h2>Spend with separation and control.</h2>
+          <p class="section-copy">
+            Cards are not an afterthought. Poza is designed around safer online
+            spend: subscription cards, single-use intent, freeze controls, limits,
+            and clearer account states.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-3">
+        <article class="feature-card">
+          <h3>Account setup</h3>
+          <p>Guide users through identity, security, and required onboarding steps without making the product feel like paperwork.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Funding visibility</h3>
+          <p>Show what is ready, pending, blocked, or waiting for the user, with states that make sense.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Global investing path</h3>
+          <p>Introduce eligible users to market access with clear status, risk language, and no speculative hype.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Multi-currency thinking</h3>
+          <p>Design around users who already pay, save, earn, or plan in more than one currency.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Trust status</h3>
+          <p>Help users understand which checks are verified and what trusted proof could unlock later.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Support path</h3>
+          <p>Make sensitive account moments recoverable, readable, and human enough to trust.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+const links = [
+  { href: "/product", label: "Product" },
+  { href: "/trust", label: "Trust" },
+  { href: "/company", label: "Company" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Poza home">
+      <img src="/assets/brand/poza-logo.svg" alt="Poza" width="116" height="40" />
+    </a>
+    <div class="nav-links" aria-label="Main navigation">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+    <a class="nav-cta" href="/early-access">Request access</a>
+  </nav>
+</header>

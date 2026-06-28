@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main>
+    <Hero />
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow">The product universe</p>
+          <h2>Store. Spend. Move. Grow. Prove.</h2>
+          <p class="section-copy">
+            Poza brings the pieces of a global financial life into one calm app:
+            account status, card controls, funding visibility, market access,
+            and trusted verification.
+          </p>
+        </div>
+        <div class="pillars">
+          <article class="pillar-card">
+            <span class="card-kicker">Store</span>
+            <h3>Hold value with confidence.</h3>
+            <p>See balances, account status, and next actions without guessing what is ready.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="card-kicker">Spend</span>
+            <h3>Control cards before panic.</h3>
+            <p>Plan for virtual cards, one-time use cases, limits, freezes, and clearer decline states.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="card-kicker">Move</span>
+            <h3>Make borders feel organized.</h3>
+            <p>Track funding and cross-border flows as readable states rather than improvised workarounds.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="card-kicker">Grow</span>
+            <h3>Reach global opportunity.</h3>
+            <p>Start with a guided path toward eligible global investing and market discovery.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="card-kicker">Prove</span>
+            <h3>Carry trust forward.</h3>
+            <p>Turn verification into a foundation for future consented proof across money and commerce.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Product clarity</p>
+          <h2>One app surface for the moments that usually fragment.</h2>
+          <p class="section-copy">
+            The first Poza experience is built around what a globally connected
+            user needs to understand quickly: what is verified, what is funded,
+            what can be spent, and what can grow.
+          </p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Account and funding status</h3>
+              <p>Readable next steps for onboarding, funding, and account readiness.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Cards with intent</h3>
+              <p>Separate subscriptions, experiments, and online spend into safer card use cases.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Market access without noise</h3>
+              <p>A calm entry point for people who already understand why global markets matter.</p>
+            </article>
+          </div>
+        </div>
+        <div class="visual-frame">
+          <img src="/assets/generated/product-control-panel.png" alt="Poza mobile product controls and global account panels" />
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div class="container dark-grid">
+        <div>
+          <p class="eyebrow">Trust is product work</p>
+          <h2>Financial access should feel calm, not improvised.</h2>
+          <p>
+            Poza treats onboarding, verification, account protection, consent,
+            and support as part of the product experience. The long-term goal is
+            portable trust: useful proof that moves with the user when they allow it.
+          </p>
+          <a class="button secondary" href="/trust">Explore trust and security</a>
+        </div>
+        <div class="trust-stack">
+          <div class="trust-row"><span>Identity</span><span>Verified</span></div>
+          <div class="trust-row"><span>Liveness</span><span>Passed</span></div>
+          <div class="trust-row"><span>Consent</span><span>User controlled</span></div>
+          <div class="trust-row"><span>Support</span><span>Human path</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta-panel">
+        <div>
+          <p class="eyebrow">Early access</p>
+          <h2>Help shape Poza from the first serious build.</h2>
+          <p class="section-copy">
+            We are starting with globally minded Africans and diaspora users who
+            already feel the gap between their financial life and the tools available to them.
+          </p>
+        </div>
+        <a class="button primary" href="/early-access">Request early access</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

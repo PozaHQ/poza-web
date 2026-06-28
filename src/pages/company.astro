@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Company - Poza">
+  <Header />
+  <main>
+    <section class="page-hero container">
+      <p class="eyebrow">Company</p>
+      <h1>Financial access now. Portable trust next.</h1>
+      <p class="lead">
+        Poza is building for globally connected Africans who are capable,
+        digitally active, and still too often forced into financial workarounds.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="container grid-3">
+        <article class="feature-card">
+          <h3>Demand</h3>
+          <p>Start with a specific user whose global financial life is already real and underserved.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Satisfaction</h3>
+          <p>Serve users, partners, regulators, and operators with calm product boundaries.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Efficiency</h3>
+          <p>Build product loops that can become supportable, profitable, and low-risk over time.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

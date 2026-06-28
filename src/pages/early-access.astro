@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import EarlyAccessForm from "../components/EarlyAccessForm.astro";
+---
+
+<BaseLayout title="Early Access - Poza">
+  <Header />
+  <main>
+    <section class="page-hero container">
+      <p class="eyebrow">Early access</p>
+      <h1>Join the first Poza access list.</h1>
+      <p class="lead">
+        We are starting with globally minded Africans and diaspora users who want
+        better cards, clearer funding, safer account setup, and a path to global opportunities.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2>Tell us what Poza should solve first.</h2>
+          <p class="section-copy">
+            Early access helps us understand which demand is sharpest: online
+            spending, global investing, cross-border funding, or reusable proof.
+          </p>
+          <div class="hero-proof">
+            <span class="chip"><strong>Cape Town</strong> anchor</span>
+            <span class="chip"><strong>Johannesburg</strong> anchor</span>
+            <span class="chip"><strong>Diaspora</strong> perspective</span>
+          </div>
+        </div>
+        <div class="policy-card">
+          <EarlyAccessForm />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

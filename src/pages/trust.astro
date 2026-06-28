@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Trust and Security - Poza">
+  <Header />
+  <main>
+    <section class="page-hero container">
+      <p class="eyebrow">Trust and security</p>
+      <h1>Trust should be visible before a user has to ask for it.</h1>
+      <p class="lead">
+        Poza is designed around clear verification states, consent, account
+        protection, and future portable proof.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2>Verification becomes a product experience.</h2>
+          <p class="section-copy">
+            Identity, liveness, account security, and consent are not hidden
+            operational details. They are part of how Poza helps legitimate users
+            access financial opportunity with more confidence.
+          </p>
+          <div class="feature-list">
+            <article class="feature-card">
+              <h3>Guided checks</h3>
+              <p>Users should always know what is being requested and why it matters.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Consent-first proof</h3>
+              <p>Future trust sharing should be scoped, time-bound, and controlled by the user.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Careful boundaries</h3>
+              <p>Provider details stay behind Poza-owned product models and do not leak into the user experience.</p>
+            </article>
+          </div>
+        </div>
+        <div class="visual-frame">
+          <img src="/assets/generated/trust-status-visual.png" alt="Poza trust status and verification visual" />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

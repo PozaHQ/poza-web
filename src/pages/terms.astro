@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Terms - Poza">
+  <Header />
+  <main>
+    <section class="page-hero container">
+      <p class="eyebrow">Terms</p>
+      <h1>Clear product boundaries matter.</h1>
+      <p class="lead">
+        These starter terms explain the intended boundaries for early access.
+        They should be replaced with reviewed legal terms before broad launch.
+      </p>
+    </section>
+    <section class="section">
+      <div class="container grid-3">
+        <article class="policy-card">
+          <h3>Early access</h3>
+          <p>Joining early access does not guarantee product availability, account approval, or access to every feature.</p>
+        </article>
+        <article class="policy-card">
+          <h3>Eligibility</h3>
+          <p>Some products may depend on geography, identity checks, provider availability, and applicable rules.</p>
+        </article>
+        <article class="policy-card">
+          <h3>Investing</h3>
+          <p>Where investing is offered, capital is at risk and users should review the relevant disclosures before acting.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

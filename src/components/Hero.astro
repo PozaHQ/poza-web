@@ -1,0 +1,86 @@
+---
+const tickerRows = [
+  ["ZAR", "USD", "GBP", "NGN", "KES", "USDC", "EUR", "ZAR", "USD", "GBP", "NGN", "KES", "USDC", "EUR"],
+  ["Virtual card", "One-time card", "Limit set", "Freeze ready", "Subscriptions", "Card controls", "Virtual card", "One-time card", "Limit set", "Freeze ready"],
+  ["AAPL +1.2%", "NVDA +0.8%", "ETF watch", "Market open", "Portfolio status", "US stocks", "AAPL +1.2%", "NVDA +0.8%", "ETF watch", "Market open"],
+  ["Identity verified", "Liveness passed", "Proof ready", "Consent required", "Account protected", "Support ready", "Identity verified", "Liveness passed", "Proof ready"],
+];
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Built for globally connected Africans</p>
+      <h1>Global money tools for Africa's next generation.</h1>
+      <p class="lead">
+        Store securely, spend with control, and grow into global opportunities
+        with a money app designed for clarity, trust, and cross-border life.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="/early-access">Request early access</a>
+        <a class="button secondary" href="/product">See how Poza works</a>
+      </div>
+      <div class="hero-proof" aria-label="Poza product signals">
+        <span class="chip"><strong>Cards</strong> with controls</span>
+        <span class="chip"><strong>KYC</strong> guided clearly</span>
+        <span class="chip"><strong>Trust</strong> built in</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Poza product universe preview">
+      <div class="ticker-field" aria-hidden="true">
+        {
+          tickerRows.map((row, rowIndex) => (
+            <div class="ticker-row">
+              {row.map((item, itemIndex) => (
+                <span class:list={["ticker-pill", rowIndex % 2 === 1 && "light"]}>
+                  <span class:list={["dot", itemIndex % 3 === 0 && "orange"]}></span>
+                  {item}
+                </span>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-top">
+            <span>9:41</span>
+            <span class="phone-camera"></span>
+            <span>Poza</span>
+          </div>
+          <div class="balance-card">
+            <small>Total balance</small>
+            <div class="balance-value">28,450.75</div>
+            <div class="phone-row">
+              <div class="phone-action">Move</div>
+              <div class="phone-action">Fund</div>
+              <div class="phone-action">Grow</div>
+            </div>
+          </div>
+          <div class="mini-card virtual-card">
+            <small>Virtual card</small>
+            <div class="status-item"><span>Subscription card</span><span>Active</span></div>
+            <div class="card-number">•••• 5698</div>
+          </div>
+          <div class="phone-section">
+            <small>Account status</small>
+            <div class="status-list">
+              <div class="status-item"><span>Identity</span><span>Verified</span></div>
+              <div class="status-item"><span>Liveness</span><span>Passed</span></div>
+              <div class="status-item"><span>Funding</span><span>Ready</span></div>
+            </div>
+          </div>
+          <div class="phone-section">
+            <small>Market watch</small>
+            <div class="status-list">
+              <div class="status-item"><span>AAPL</span><span>+1.2%</span></div>
+              <div class="status-item"><span>ETF watch</span><span>Open</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
