@@ -53,13 +53,15 @@ jobs:
           PRIMARY_CONTAINER="image=${IMAGE_URI},containerPort=80,awsLogsConfiguration={logGroup=${LOG_GROUP},logStreamPrefix=poza-web}"
 
           if aws ecs describe-express-gateway-service \
-            --cluster "$ECS_CLUSTER" \
-            --service-name "$ECS_EXPRESS_SERVICE" >/dev/null 2>&1; then
+            --service-arn "$ECS_EXPRESS_SERVICE_ARN" >/dev/null 2>&1; then
             aws ecs update-express-gateway-service \
-              --cluster "$ECS_CLUSTER" \
-              --service-name "$ECS_EXPRESS_SERVICE" \
+              --service-arn "$ECS_EXPRESS_SERVICE_ARN" \
+              --execution-role-arn "$EXECUTION_ROLE_ARN" \
               --health-check-path /health \
-              --primary-container "$PRIMARY_CONTAINER"
+              --primary-container "$PRIMARY_CONTAINER" \
+              --cpu 256 \
+              --memory 512 \
+              --scaling-target minTaskCount=1,maxTaskCount=2,autoScalingMetric=AVERAGE_CPU,autoScalingTargetValue=60
           else
             aws ecs create-express-gateway-service \
               --cluster "$ECS_CLUSTER" \
