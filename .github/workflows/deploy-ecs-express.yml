@@ -16,6 +16,7 @@ env:
   ECR_REPOSITORY: poza-web
   ECS_CLUSTER: default
   ECS_EXPRESS_SERVICE: poza-web
+  ECS_EXPRESS_SERVICE_ARN: arn:aws:ecs:af-south-1:024757002048:service/default/poza-web
   EXECUTION_ROLE_ARN: arn:aws:iam::024757002048:role/poza-web-ecs-task-execution
   INFRASTRUCTURE_ROLE_ARN: arn:aws:iam::024757002048:role/poza-web-ecs-express-infrastructure
   LOG_GROUP: /ecs/poza-web
@@ -76,7 +77,6 @@ jobs:
       - name: Show service endpoint
         run: |
           aws ecs describe-express-gateway-service \
-            --cluster "$ECS_CLUSTER" \
-            --service-name "$ECS_EXPRESS_SERVICE" \
-            --query 'service.activeServiceRevisions[-1].endpoint' \
+            --service-arn "$ECS_EXPRESS_SERVICE_ARN" \
+            --query 'service.activeConfigurations[-1].ingressPaths[0].endpoint' \
             --output text
