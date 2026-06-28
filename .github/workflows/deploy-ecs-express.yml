@@ -1,0 +1,84 @@
+name: Deploy ECS Express
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: af-south-1
+  AWS_ACCOUNT_ID: "024757002048"
+  ECR_REPOSITORY: poza-web
+  ECS_CLUSTER: default
+  ECS_EXPRESS_SERVICE: poza-web
+  EXECUTION_ROLE_ARN: arn:aws:iam::024757002048:role/poza-web-ecs-task-execution
+  INFRASTRUCTURE_ROLE_ARN: arn:aws:iam::024757002048:role/poza-web-ecs-express-infrastructure
+  LOG_GROUP: /ecs/poza-web
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::024757002048:role/poza-web-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push image
+        env:
+          IMAGE_URI: ${{ env.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+        run: |
+          docker build -t "$IMAGE_URI" .
+          docker push "$IMAGE_URI"
+          echo "IMAGE_URI=$IMAGE_URI" >> "$GITHUB_ENV"
+
+      - name: Deploy ECS Express service
+        run: |
+          set -euo pipefail
+
+          PRIMARY_CONTAINER="image=${IMAGE_URI},containerPort=80,awsLogsConfiguration={logGroup=${LOG_GROUP},logStreamPrefix=poza-web}"
+
+          if aws ecs describe-express-gateway-service \
+            --cluster "$ECS_CLUSTER" \
+            --service-name "$ECS_EXPRESS_SERVICE" >/dev/null 2>&1; then
+            aws ecs update-express-gateway-service \
+              --cluster "$ECS_CLUSTER" \
+              --service-name "$ECS_EXPRESS_SERVICE" \
+              --health-check-path /health \
+              --primary-container "$PRIMARY_CONTAINER" \
+              --monitor-mode ENABLED
+          else
+            aws ecs create-express-gateway-service \
+              --cluster "$ECS_CLUSTER" \
+              --service-name "$ECS_EXPRESS_SERVICE" \
+              --execution-role-arn "$EXECUTION_ROLE_ARN" \
+              --infrastructure-role-arn "$INFRASTRUCTURE_ROLE_ARN" \
+              --health-check-path /health \
+              --primary-container "$PRIMARY_CONTAINER" \
+              --cpu 256 \
+              --memory 512 \
+              --scaling-target minTaskCount=1,maxTaskCount=2,autoScalingMetric=AVERAGE_CPU,autoScalingTargetValue=60 \
+              --tags key=Project,value=Poza key=Service,value=poza-web key=Environment,value=prod \
+              --monitor-mode ENABLED
+          fi
+
+      - name: Show service endpoint
+        run: |
+          aws ecs describe-express-gateway-service \
+            --cluster "$ECS_CLUSTER" \
+            --service-name "$ECS_EXPRESS_SERVICE" \
+            --query 'service.activeServiceRevisions[-1].endpoint' \
+            --output text
