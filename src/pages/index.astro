@@ -227,13 +227,90 @@ import Footer from "../components/Footer.astro";
           </span>
           <h3>Limited early access</h3>
           <p>Join the first user group.</p>
-          <a class="button primary early-cta" href="#early-access">
-            Join early access
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 5 7 7-7 7"></path></svg>
-          </a>
+          <form class="early-form" action="/api/early-access" method="post" data-early-access-form>
+            <input class="visually-hidden" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Your name" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label class="field">
+              <span>Country or context</span>
+              <input type="text" name="country" autocomplete="country-name" placeholder="South Africa, UK, Kenya..." />
+            </label>
+            <label class="field">
+              <span>What should Poza help with?</span>
+              <textarea name="note" rows="3" placeholder="Cards, saving, moving money, investing..."></textarea>
+            </label>
+            <button class="button primary early-cta" type="submit">
+              <span data-submit-label>Join early access</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 5 7 7-7 7"></path></svg>
+            </button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  const form = document.querySelector("[data-early-access-form]");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement)) return;
+
+    const submitButton = form.querySelector("button[type='submit']");
+    const submitLabel = form.querySelector("[data-submit-label]");
+    const status = form.querySelector(".form-status");
+    const formData = new FormData(form);
+    const body = new URLSearchParams();
+
+    for (const [key, value] of formData.entries()) {
+      if (typeof value === "string") body.append(key, value);
+    }
+
+    if (submitButton instanceof HTMLButtonElement) {
+      submitButton.disabled = true;
+    }
+    if (submitLabel) submitLabel.textContent = "Sending";
+    if (status) {
+      status.textContent = "";
+      status.classList.remove("error");
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body,
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+      });
+      const payload = await response.json().catch(() => ({}));
+
+      if (!response.ok || payload.ok === false) {
+        throw new Error(payload.message || "We could not send your request. Please try again.");
+      }
+
+      form.reset();
+      if (status) status.textContent = "You're on the list. We'll be in touch soon.";
+    } catch (error) {
+      if (status) {
+        status.textContent = error instanceof Error ? error.message : "We could not send your request. Please try again.";
+        status.classList.add("error");
+      }
+    } finally {
+      if (submitButton instanceof HTMLButtonElement) {
+        submitButton.disabled = false;
+      }
+      if (submitLabel) submitLabel.textContent = "Join early access";
+    }
+  });
+</script>

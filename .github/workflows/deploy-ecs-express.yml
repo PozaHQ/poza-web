@@ -18,6 +18,7 @@ env:
   ECS_EXPRESS_SERVICE: poza-web
   ECS_EXPRESS_SERVICE_ARN: arn:aws:ecs:af-south-1:024757002048:service/default/poza-web
   EXECUTION_ROLE_ARN: arn:aws:iam::024757002048:role/poza-web-ecs-task-execution
+  TASK_ROLE_ARN: arn:aws:iam::024757002048:role/poza-web-ecs-task
   INFRASTRUCTURE_ROLE_ARN: arn:aws:iam::024757002048:role/poza-web-ecs-express-infrastructure
   LOG_GROUP: /ecs/poza-web
 
@@ -50,13 +51,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          PRIMARY_CONTAINER="image=${IMAGE_URI},containerPort=80,awsLogsConfiguration={logGroup=${LOG_GROUP},logStreamPrefix=poza-web}"
+          PRIMARY_CONTAINER="image=${IMAGE_URI},containerPort=80,awsLogsConfiguration={logGroup=${LOG_GROUP},logStreamPrefix=poza-web},environment=[{name=AWS_REGION,value=${AWS_REGION}},{name=POZA_SES_REGION,value=${AWS_REGION}},{name=POZA_EARLY_ACCESS_FROM,value=hello@poza.co},{name=POZA_EARLY_ACCESS_TO,value=george@poza.co},{name=POZA_SITE_URL,value=https://poza.co}]"
 
           if aws ecs describe-express-gateway-service \
             --service-arn "$ECS_EXPRESS_SERVICE_ARN" >/dev/null 2>&1; then
             aws ecs update-express-gateway-service \
               --service-arn "$ECS_EXPRESS_SERVICE_ARN" \
               --execution-role-arn "$EXECUTION_ROLE_ARN" \
+              --task-role-arn "$TASK_ROLE_ARN" \
               --health-check-path /health \
               --primary-container "$PRIMARY_CONTAINER" \
               --cpu 256 \
@@ -67,6 +69,7 @@ jobs:
               --cluster "$ECS_CLUSTER" \
               --service-name "$ECS_EXPRESS_SERVICE" \
               --execution-role-arn "$EXECUTION_ROLE_ARN" \
+              --task-role-arn "$TASK_ROLE_ARN" \
               --infrastructure-role-arn "$INFRASTRUCTURE_ROLE_ARN" \
               --health-check-path /health \
               --primary-container "$PRIMARY_CONTAINER" \

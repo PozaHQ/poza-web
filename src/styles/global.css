@@ -1118,14 +1118,20 @@ li {
 }
 
 .early-action p {
-  margin-bottom: 32px;
+  margin-bottom: 22px;
   color: rgba(20, 33, 43, 0.68);
   font-size: 1.35rem;
 }
 
+.early-form {
+  display: grid;
+  gap: 13px;
+  width: min(100%, 420px);
+}
+
 .early-cta {
   gap: 18px;
-  width: min(100%, 360px);
+  width: 100%;
   min-height: 64px;
   padding-inline: 28px 22px;
   font-size: 1.08rem;
@@ -1152,7 +1158,17 @@ li {
   gap: 8px;
 }
 
+.early-form .field {
+  gap: 7px;
+}
+
 .field label {
+  color: var(--poza-text);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.field span {
   color: var(--poza-text);
   font-size: 0.88rem;
   font-weight: 800;
@@ -1168,6 +1184,10 @@ li {
   color: var(--poza-text);
   padding: 14px 15px;
   outline: none;
+}
+
+.field textarea {
+  resize: vertical;
 }
 
 .field input:focus,
@@ -1188,7 +1208,32 @@ li {
 .form-status {
   min-height: 24px;
   color: var(--poza-primary);
+  margin: 0;
+  font-size: 0.92rem;
   font-weight: 800;
+  line-height: 1.45;
+}
+
+.form-status.error {
+  color: #9b2c2c;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .page-hero {
