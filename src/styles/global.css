@@ -167,7 +167,7 @@ select {
   background-image:
     linear-gradient(90deg, rgba(255, 249, 243, 0.78) 0%, rgba(255, 249, 243, 0.5) 36%, rgba(255, 249, 243, 0.16) 68%, rgba(255, 249, 243, 0.28) 100%),
     linear-gradient(180deg, rgba(255, 249, 243, 0.34) 0%, rgba(255, 249, 243, 0.02) 52%, rgba(255, 249, 243, 0.42) 100%),
-    url("/assets/generated/hero-mist-trees.png");
+    url("/assets/generated/hero-mist-trees.avif");
   background-size: cover;
   background-position: center;
 }
@@ -177,8 +177,8 @@ select {
   position: absolute;
   inset: auto 0 0;
   z-index: -1;
-  height: 24%;
-  background: linear-gradient(180deg, transparent, rgba(255, 249, 243, 0.5));
+  height: 42%;
+  background: linear-gradient(180deg, rgba(255, 249, 243, 0), rgba(255, 249, 243, 0.72) 58%, var(--poza-bg));
   pointer-events: none;
 }
 
@@ -353,6 +353,10 @@ p {
   pointer-events: none;
 }
 
+.phone-stage picture {
+  display: block;
+}
+
 .phone-screenshot {
   width: min(276px, 72vw);
   height: auto;
@@ -376,6 +380,27 @@ p {
 
 .section {
   padding: 92px 0;
+}
+
+#product-universe {
+  position: relative;
+}
+
+#product-universe::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -170px;
+  z-index: 2;
+  height: 220px;
+  background: linear-gradient(180deg, rgba(255, 249, 243, 0), rgba(255, 249, 243, 0.84) 48%, var(--poza-bg));
+  pointer-events: none;
+}
+
+#product-universe > .container {
+  position: relative;
+  z-index: 3;
 }
 
 .section-header {
@@ -417,7 +442,7 @@ p {
   inset: -28px 0 -18px;
   background:
     linear-gradient(180deg, rgba(255, 249, 243, 0.82), rgba(255, 249, 243, 0.74)),
-    url("/assets/generated/pattern-route-weave.png");
+    url("/assets/generated/pattern-route-weave.avif");
   background-size: cover;
   background-position: center top;
   opacity: 0.52;
@@ -925,7 +950,7 @@ li {
   padding: 110px 0;
   background:
     linear-gradient(90deg, rgba(255, 249, 243, 0.96), rgba(255, 249, 243, 0.84)),
-    url("/assets/generated/pattern-route-weave.png");
+    url("/assets/generated/pattern-route-weave.avif");
   background-size: cover;
   background-position: center;
 }
