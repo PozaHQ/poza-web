@@ -3,8 +3,6 @@
   --poza-surface: #ffffff;
   --poza-surface-soft: #f7f1eb;
   --poza-primary: #0e5a6e;
-  --poza-accent: #f06a2a;
-  --poza-success: #86c84a;
   --poza-text: #14212b;
   --poza-muted: #61707a;
   --poza-dark: #0e2a36;
@@ -30,10 +28,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(240, 106, 42, 0.08), transparent 28rem),
-    radial-gradient(circle at 80% 8%, rgba(134, 200, 74, 0.08), transparent 24rem),
-    var(--poza-bg);
+  background: var(--poza-bg);
   color: var(--poza-text);
 }
 
@@ -204,15 +199,6 @@ select {
   font-weight: 800;
 }
 
-.eyebrow::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--poza-accent);
-  box-shadow: 12px 0 0 var(--poza-success);
-}
-
 h1,
 h2,
 h3,
@@ -310,15 +296,6 @@ p {
   filter: blur(0.1px);
 }
 
-.mist-signal::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  border-radius: 999px;
-  background: var(--poza-success);
-}
-
 .mist-signal:nth-child(1) {
   top: 36%;
   left: 3%;
@@ -339,10 +316,6 @@ p {
   left: 8%;
   bottom: 20%;
   opacity: 0.54;
-}
-
-.mist-signal:nth-child(4)::before {
-  background: var(--poza-accent);
 }
 
 .phone-stage {
@@ -375,7 +348,7 @@ p {
 }
 
 .status-item span:last-child {
-  color: var(--poza-success);
+  color: var(--poza-primary);
 }
 
 .section {
@@ -470,20 +443,6 @@ p {
   width: 22px;
   height: 22px;
   object-fit: contain;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-}
-
-.dot-green {
-  background: var(--poza-success);
-}
-
-.dot-orange {
-  background: var(--poza-accent);
 }
 
 .universe-section h2 {
@@ -631,13 +590,6 @@ p {
   font-size: 0.85rem;
   font-weight: 720;
   white-space: nowrap;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--poza-success);
 }
 
 .panel-row {
@@ -977,10 +929,6 @@ li {
   margin: 0;
 }
 
-.trust-kicker .eyebrow::before {
-  display: none;
-}
-
 .trust-kicker-icon {
   display: grid;
   place-items: center;
@@ -1062,9 +1010,7 @@ li {
   flex: 0 0 72px;
   border-radius: 50%;
   color: var(--poza-primary);
-  background:
-    radial-gradient(circle at 32% 24%, rgba(134, 200, 74, 0.16), transparent 56%),
-    rgba(14, 90, 110, 0.06);
+  background: rgba(14, 90, 110, 0.06);
 }
 
 .trust-row-icon svg {
@@ -1116,10 +1062,6 @@ li {
   font-size: 1rem;
 }
 
-.early-eyebrow::before {
-  display: none;
-}
-
 .early-copy h2 {
   max-width: 740px;
   margin-bottom: 26px;
@@ -1152,9 +1094,7 @@ li {
   margin-bottom: 28px;
   border-radius: 50%;
   color: var(--poza-primary);
-  background:
-    radial-gradient(circle at 35% 28%, rgba(134, 200, 74, 0.14), transparent 56%),
-    rgba(14, 90, 110, 0.06);
+  background: rgba(14, 90, 110, 0.06);
 }
 
 .early-icon svg,
