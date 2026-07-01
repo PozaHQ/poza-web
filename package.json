@@ -10,8 +10,8 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@aws-sdk/client-sesv2": "^3.1075.0",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "resend": "^6.16.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

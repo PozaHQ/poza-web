@@ -1,5 +1,5 @@
 import express from "express";
-import { SendEmailCommand, SESv2Client } from "@aws-sdk/client-sesv2";
+import { Resend } from "resend";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,11 +7,11 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const port = Number(process.env.PORT ?? 80);
-const sesRegion = process.env.POZA_SES_REGION ?? process.env.AWS_REGION ?? "af-south-1";
 const fromAddress = process.env.POZA_EARLY_ACCESS_FROM ?? "hello@poza.co";
 const toAddress = process.env.POZA_EARLY_ACCESS_TO ?? "george@poza.co";
 const siteUrl = process.env.POZA_SITE_URL ?? "https://poza.co";
-const ses = new SESv2Client({ region: sesRegion });
+const resendApiKey = process.env.POZA_RESEND_API_KEY ?? process.env.RESEND_API_KEY;
+const resend = resendApiKey ? new Resend(resendApiKey) : undefined;
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "16kb" }));
@@ -124,22 +124,22 @@ async function sendEarlyAccessEmail(submission, request) {
     </div>
   `;
 
-  await ses.send(
-    new SendEmailCommand({
-      FromEmailAddress: fromAddress,
-      Destination: { ToAddresses: [toAddress] },
-      ReplyToAddresses: [submission.email],
-      Content: {
-        Simple: {
-          Subject: { Data: subject, Charset: "UTF-8" },
-          Body: {
-            Text: { Data: text, Charset: "UTF-8" },
-            Html: { Data: html, Charset: "UTF-8" },
-          },
-        },
-      },
-    }),
-  );
+  if (!resend) {
+    throw new Error("POZA_RESEND_API_KEY or RESEND_API_KEY is required.");
+  }
+
+  const { error } = await resend.emails.send({
+    from: fromAddress,
+    to: [toAddress],
+    replyTo: submission.email,
+    subject,
+    text,
+    html,
+  });
+
+  if (error) {
+    throw new Error(`Resend early access email failed: ${error.message}`);
+  }
 }
 
 function escapeHtml(value) {
