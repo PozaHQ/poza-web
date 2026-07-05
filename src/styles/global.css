@@ -17,6 +17,7 @@
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: hidden;
   background: var(--poza-bg);
   color: var(--poza-text);
 }
@@ -33,7 +34,7 @@ a {
 
 .site-shell {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .container {
@@ -104,6 +105,10 @@ a {
   gap: clamp(28px, 5vw, 58px);
 }
 
+.hero-grid > * {
+  min-width: 0;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -124,12 +129,18 @@ p {
   margin-top: 0;
 }
 
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
 .hero h1 {
   max-width: 720px;
   margin-bottom: 20px;
   font-size: clamp(3.25rem, 4.85vw, 4.82rem);
   line-height: 0.96;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .lead {
@@ -257,16 +268,27 @@ p {
 }
 
 @media (max-width: 980px) {
+  .hero {
+    align-items: flex-start;
+    min-height: auto;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
+    gap: clamp(22px, 6vw, 42px);
+  }
+
+  .hero-copy {
+    order: 2;
   }
 
   .hero-visual {
-    min-height: 560px;
+    order: 1;
+    min-height: clamp(420px, 90vw, 560px);
   }
 
   .phone-stage {
-    inset: 40px 20px;
+    inset: 0;
   }
 
   .mist-signal {
@@ -276,24 +298,66 @@ p {
 
 @media (max-width: 640px) {
   .container {
-    width: min(100% - 28px, 1180px);
+    width: min(100% - 32px, 1180px);
   }
 
   .hero {
-    padding: 42px 0 34px;
+    padding: 22px 0 30px;
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 16vw, 4.15rem);
+    max-width: 100%;
+    margin-bottom: 12px;
+    font-size: clamp(3.5rem, 18vw, 5.1rem);
+    line-height: 0.92;
+  }
+
+  .eyebrow {
+    max-width: 100%;
+    margin-bottom: 14px;
+    padding-inline: 14px;
+    font-size: clamp(0.78rem, 3.25vw, 0.9rem);
+    line-height: 1.2;
+  }
+
+  .lead {
+    max-width: 100%;
+    font-size: clamp(1rem, 4.6vw, 1.18rem);
+    line-height: 1.45;
+  }
+
+  .hero-actions {
+    margin-top: 22px;
+  }
+
+  .button {
+    width: min(100%, 270px);
+    min-height: 52px;
+    padding-inline: 18px;
+    font-size: 1rem;
+  }
+
+  .hero-proof {
+    gap: 10px 8px;
+    margin-top: 18px;
+  }
+
+  .chip {
+    max-width: 100%;
+    min-height: 42px;
+    padding: 9px 13px;
+    font-size: 0.9rem;
+    line-height: 1.1;
+    white-space: normal;
   }
 
   .hero-visual {
-    min-height: 520px;
-    margin-inline: -12px;
+    min-height: clamp(360px, 92vw, 470px);
+    margin-inline: 0;
   }
 
   .phone-screenshot {
-    width: min(252px, 88vw);
+    width: min(238px, 68vw);
     border-radius: 42px;
   }
 
@@ -301,6 +365,16 @@ p {
     min-height: 40px;
     padding: 0 13px;
     font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: clamp(3.3rem, 17vw, 4rem);
+  }
+
+  .chip {
+    font-size: 0.84rem;
   }
 }
 
