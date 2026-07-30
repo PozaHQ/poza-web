@@ -18,18 +18,6 @@ const trustSignals = [
     description: "Consent, evidence and receipts",
   },
 ];
-
-const capabilities = [
-  { icon: "lucide:credit-card", label: "Cards", color: "#73dff2" },
-  { icon: "lucide:bot", label: "Agentic commerce", color: "#d6a85a" },
-  { icon: "lucide:arrow-left-right", label: "Payments & transfers", color: "#f0885a" },
-  { icon: "lucide:trending-up", label: "Stocks & crypto", color: "#86c84a" },
-  { icon: "lucide:fingerprint", label: "Identity & KYC", color: "#3fc3d4" },
-  { icon: "lucide:receipt-text", label: "Consent & receipts", color: "#e3ba70" },
-  { icon: "lucide:coins", label: "Multi-currency", color: "#f2b13c" },
-  { icon: "lucide:piggy-bank", label: "Savings", color: "#a5e07a" },
-  { icon: "lucide:braces", label: "Developer API", color: "#63d6b3" },
-];
 ---
 
 <section class="outlook" id="product">
@@ -68,21 +56,6 @@ const capabilities = [
         </article>
       ))}
     </div>
-  </div>
-</section>
-
-<section class="capability-band" aria-label="What Poza covers">
-  <div class="container capability-band__track">
-    {capabilities.map(({ icon, label, color }) => (
-      <article class="capability-band__item" style={`--cap-color: ${color}`}>
-        <span class="capability-band__hex" aria-hidden="true">
-          <span class="capability-band__hex-inner">
-            <Icon name={icon} aria-hidden="true" size={24} />
-          </span>
-        </span>
-        <p>{label}</p>
-      </article>
-    ))}
   </div>
 </section>
 
