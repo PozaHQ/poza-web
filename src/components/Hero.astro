@@ -1,63 +1,113 @@
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Global money for Africans</p>
-      <h1>Poza</h1>
-      <p class="lead">
-        Store, spend, and grow across borders with quiet confidence.
-      </p>
-      <div class="hero-actions">
-        <a class="button primary" href="mailto:hello@poza.co?subject=Poza%20early%20access">Request early access</a>
-      </div>
-      <div class="hero-proof" aria-label="Poza product signals">
-        <span class="chip">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="3" y="6" width="18" height="12" rx="2"></rect>
-            <path d="M3 10h18M7 14h4"></path>
-          </svg>
-          <strong>Cards</strong>
-        </span>
-        <span class="chip">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 3 19 6v5c0 4.2-2.7 7.9-7 10-4.3-2.1-7-5.8-7-10V6l7-3Z"></path>
-            <path d="m9 12 2 2 4-5"></path>
-          </svg>
-          <strong>KYC</strong>
-        </span>
-        <span class="chip">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="5" y="10" width="14" height="10" rx="2"></rect>
-            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-          </svg>
-          <strong>Trust</strong>
-        </span>
-      </div>
+---
+import { Icon } from "astro-icon/components";
+
+const trustSignals = [
+  {
+    icon: "lucide:wallet-cards",
+    title: "Your money, together",
+    description: "Balances, cards and investing",
+  },
+  {
+    icon: "lucide:bot",
+    title: "AI tasks, on your terms",
+    description: "Set limits. Stay in control.",
+  },
+  {
+    icon: "lucide:receipt-text",
+    title: "Proof for every action",
+    description: "Consent, evidence and receipts",
+  },
+];
+---
+
+<section class="outlook" id="product">
+  <div class="outlook-stage">
+    <picture>
+      <source srcset="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.avif" type="image/avif" />
+      <img
+        class="outlook-background"
+        src="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.png"
+        alt=""
+        width="1536"
+        height="864"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="outlook-wash" aria-hidden="true"></div>
+
+    <div class="container outlook-copy">
+      <p class="outlook-eyebrow"><Icon name="lucide:plus" aria-hidden="true" size={13} /> Your money, identity and AI — in one app</p>
+      <h1>Money that works for you and your AI.</h1>
+      <p class="outlook-description">Poza brings your money, cards, identity, and AI task controls into one app — so you can pay, invest, and let AI help without giving up control.</p>
     </div>
 
-    <div class="hero-visual" aria-label="Poza product universe preview">
-      <div class="mist-signals" aria-hidden="true">
-        <span class="mist-signal">USD</span>
-        <span class="mist-signal">GBP</span>
-        <span class="mist-signal">USDC</span>
-        <span class="mist-signal">Protected</span>
-      </div>
+    <div class="hero-globe" aria-hidden="true">
+      <canvas class="hero-globe__canvas" data-poza-globe></canvas>
+      <span class="hero-meteor"></span>
+    </div>
 
-      <div class="phone-stage">
-        <picture>
-          <source srcset="/assets/mobile-home/home-app-screenshot-20260630-828.avif" type="image/avif" />
-          <source srcset="/assets/mobile-home/home-app-screenshot-20260630-828.webp" type="image/webp" />
-          <img
-            class="phone-screenshot"
-            src="/assets/mobile-home/home-app-screenshot-20260630-828.avif"
-            alt="Poza app home screen showing cash balance, multi-currency accounts, cards, savings, stocks, and crypto."
-            width="828"
-            height="1800"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-          />
-        </picture>
-      </div>
+    <div class="container hero-trust-bar" aria-label="Poza platform qualities">
+      {trustSignals.map(({ icon, title, description }) => (
+        <article class="hero-trust-bar__item">
+          <Icon name={icon} aria-hidden="true" size={30} />
+          <p><strong>{title}</strong><span>{description}</span></p>
+        </article>
+      ))}
     </div>
   </div>
 </section>
+
+<section class="authorization-intro" id="use-cases" aria-labelledby="authorization-title">
+  <div class="container authorization-intro__content">
+    <p class="section-label">Built for people first</p>
+    <h2 id="authorization-title">A wallet for your money. Clear rules for your AI.</h2>
+    <p>
+      Give AI one task at a time. Choose what it can do, where it can act,
+      which merchants it can use, what it can spend, and when it must ask you.
+      Poza checks only the identity, consent, location, and evidence that task needs.
+    </p>
+  </div>
+  <div class="container product-proof" role="group" aria-label="Poza product screens">
+    <figure class="product-proof__item product-proof__item--home">
+      <picture>
+        <source srcset="/assets/mobile-home/home-app-screenshot-20260630-828.avif" type="image/avif" />
+        <source srcset="/assets/mobile-home/home-app-screenshot-20260630-828.webp" type="image/webp" />
+        <img
+          src="/assets/mobile-home/home-app-screenshot-20260630-828.avif"
+          alt="Poza home showing balances, cards, savings, stocks, and crypto."
+          width="828"
+          height="1800"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption><span>01</span> Your money, cards and investing</figcaption>
+    </figure>
+    <figure class="product-proof__item product-proof__item--authorization">
+      <picture>
+        <source srcset="/assets/generated/task-authorization-concept-v2.avif" type="image/avif" />
+        <img
+          src="/assets/generated/task-authorization-concept-v2.png"
+          alt="Poza task authorization showing a spending limit, approval threshold, privacy controls, and revocation."
+          width="1024"
+          height="1536"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption><span>02</span> One task. Your rules.</figcaption>
+    </figure>
+  </div>
+  <p class="container authorization-horizon">
+    <strong>Every action closes the loop.</strong>
+    Poza records consent, payment, and a clear receipt — with evidence for you
+    if something goes wrong. Over time, that history becomes portable trust
+    you can use across more apps, merchants, and services.
+  </p>
+</section>
+
+<script>
+  import "../scripts/hero-globe";
+</script>

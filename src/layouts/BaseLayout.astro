@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import { Icon } from "astro-icon/components";
 
 interface Props {
   title?: string;
@@ -7,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = "Poza - Global money tools for Africa's next generation",
-  description = "Poza is a warm consumer fintech for globally connected Africans and the diaspora: store securely, spend with control, and grow into global opportunities.",
+  title = "Poza | Money, rebuilt for what comes next",
+  description = "A more reliable way to hold, spend, and grow across borders, with controls designed for you and the AI agents you authorize.",
 } = Astro.props;
 ---
 
@@ -20,7 +22,7 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FFF9F3" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
-    <link rel="preload" as="image" href="/assets/generated/hero-mist-trees.avif" type="image/avif" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.avif" type="image/avif" fetchpriority="high" />
     <link rel="preload" as="image" href="/assets/mobile-home/home-app-screenshot-20260630-828.avif" type="image/avif" fetchpriority="high" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -31,7 +33,28 @@ const {
   </head>
   <body>
     <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="site-logo" href="/" aria-label="Poza home">
+            <img
+              src="/assets/brand/app-icon-foreground-white.png"
+              alt=""
+              width="64"
+              height="64"
+            />
+            <span>Poza</span>
+          </a>
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <a href="#use-cases">Solutions <Icon name="lucide:chevron-down" aria-hidden="true" size={14} /></a>
+            <a href="#about">Company <Icon name="lucide:chevron-down" aria-hidden="true" size={14} /></a>
+          </nav>
+          <a class="header-cta" href="mailto:hello@poza.co?subject=Poza%20account%20access">
+            Sign in
+          </a>
+        </div>
+      </header>
       <slot />
+      <Footer />
     </div>
   </body>
 </html>

@@ -1,0 +1,60 @@
+---
+import { Icon } from "astro-icon/components";
+
+const socialLinks = [
+  { label: "X", href: "https://x.com/PozaHQ", icon: "simple-icons:x" },
+  { label: "Facebook", href: "https://www.facebook.com/PozaHQ", icon: "simple-icons:facebook" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/PozaHQ", icon: "simple-icons:linkedin" },
+  { label: "GitHub", href: "https://github.com/PozaHQ", icon: "simple-icons:github" },
+  { label: "Instagram", href: "https://www.instagram.com/PozaHQ", icon: "simple-icons:instagram" },
+];
+---
+
+<aside class="provider-disclosure" aria-label="Financial product disclosure">
+  <div class="container">
+    <p>
+      <strong>Poza is a financial technology company, not a bank.</strong>
+      Financial products and services are provided by regulated third-party
+      providers where available. Poza has selected
+      <a href="https://alpaca.markets/" target="_blank" rel="noreferrer">Alpaca</a>
+      for brokerage infrastructure and
+      <a href="https://www.airwallex.com/" target="_blank" rel="noreferrer">Airwallex</a>
+      for embedded finance and card issuing, subject to programme, country,
+      customer, and regulatory eligibility. Product availability varies.
+      Investing involves risk.
+    </p>
+  </div>
+</aside>
+
+<footer class="site-footer" id="about">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <img
+        src="/assets/brand/app-icon-foreground-white.png"
+        alt=""
+        width="44"
+        height="44"
+      />
+      <div>
+        <strong>Poza</strong>
+        <span>Global money tools for Africans.</span>
+      </div>
+    </div>
+
+    <nav class="social-links" aria-label="Poza social media">
+      {socialLinks.map(({ label, href, icon }) => (
+        <a
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${label} (opens in a new tab)`}
+          title={label}
+        >
+          <Icon name={icon} aria-hidden="true" size={19} />
+        </a>
+      ))}
+    </nav>
+
+    <p class="footer-meta">© {new Date().getFullYear()} Poza. All rights reserved.</p>
+  </div>
+</footer>
