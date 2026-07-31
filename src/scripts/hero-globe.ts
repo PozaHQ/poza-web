@@ -13,6 +13,12 @@ type Country = Feature<CountryGeometry>;
 
 const canvas = document.querySelector<HTMLCanvasElement>("[data-poza-globe]");
 
+if (!canvas) {
+  // No globe on this page — release the preloader immediately.
+  (window as unknown as { __pozaGlobeReady?: boolean }).__pozaGlobeReady = true;
+  window.dispatchEvent(new CustomEvent("poza:globe-ready"));
+}
+
 if (canvas) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -127,9 +133,9 @@ if (canvas) {
   const globeBody = new THREE.Mesh(
     sphereGeometry,
     new THREE.MeshBasicMaterial({
-      color: 0x0b5064,
+      color: 0x30383d,
       transparent: true,
-      opacity: 0.13,
+      opacity: 0.08,
       depthWrite: false,
     }),
   );
@@ -157,9 +163,9 @@ if (canvas) {
         void main() {
           vec3 viewDirection = normalize(cameraPosition - vWorldPosition);
           float fresnel = pow(1.0 - max(dot(normalize(vNormal), viewDirection), 0.0), 2.2);
-          vec3 edge = vec3(0.45, 0.84, 0.96);
-          vec3 center = vec3(0.08, 0.34, 0.46);
-          gl_FragColor = vec4(mix(center, edge, fresnel), 0.025 + fresnel * 0.34);
+          vec3 edge = vec3(0.88, 0.85, 0.78);
+          vec3 center = vec3(0.27, 0.26, 0.23);
+          gl_FragColor = vec4(mix(center, edge, fresnel), 0.014 + fresnel * 0.24);
         }
       `,
     }),
@@ -170,9 +176,9 @@ if (canvas) {
   const graticule = new THREE.LineSegments(
     graticuleGeometry(),
     new THREE.LineBasicMaterial({
-      color: 0x8bd9ec,
+      color: 0xd8d2c4,
       transparent: true,
-      opacity: 0.13,
+      opacity: 0.09,
       depthWrite: false,
     }),
   );
@@ -221,11 +227,12 @@ if (canvas) {
     return seed / 4294967296;
   };
 
-  const cyan = new THREE.Color(0x73dff2);
-  const worldCyan = new THREE.Color(0x84d6e8);
-  const worldPale = new THREE.Color(0xc9edf3);
-  const gold = new THREE.Color(0xe8b96b);
-  const pale = new THREE.Color(0xdff9ff);
+  // Warm-white/gold palette: distant but legible, matching the sunset grade.
+  const cyan = new THREE.Color(0xf1ece1);
+  const worldCyan = new THREE.Color(0xded7c8);
+  const worldPale = new THREE.Color(0xf5f1e8);
+  const gold = new THREE.Color(0xd8b878);
+  const pale = new THREE.Color(0xf7f4ec);
 
   const dotMaterial = (pointSize: number, edgeStart: number, alpha: number) =>
     new THREE.ShaderMaterial({
@@ -255,8 +262,8 @@ if (canvas) {
         }
       `,
     });
-  const africaPointsMaterial = dotMaterial(2.2, 0.36, 0.74);
-  const worldPointsMaterial = dotMaterial(2.15, 0.34, 0.85);
+  const africaPointsMaterial = dotMaterial(2.3, 0.36, 0.7);
+  const worldPointsMaterial = dotMaterial(2.15, 0.34, 0.66);
 
   const addDots = (
     positions: number[],
@@ -298,9 +305,9 @@ if (canvas) {
     const route = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)),
       new THREE.LineBasicMaterial({
-        color: index % 3 === 0 ? 0xe8b96b : 0x8ce9f5,
+        color: 0xe9dfc9,
         transparent: true,
-        opacity: 0.46,
+        opacity: 0.3,
         depthWrite: false,
       }),
     );
@@ -310,7 +317,7 @@ if (canvas) {
     const packet = new THREE.Mesh(
       packetGeometry,
       new THREE.MeshBasicMaterial({
-        color: index % 3 === 0 ? 0xffcf7c : 0xc8f7ff,
+        color: 0xf6efdd,
       }),
     );
     packet.renderOrder = 7;
@@ -318,12 +325,141 @@ if (canvas) {
     globe.add(packet);
   });
 
+  // Circuit-board traces: Manhattan-routed runs along the lat/long grid
+  // between hub cities, with bright node dots at hubs and corner vias.
+  // Densest over Africa; a few quiet runs on the other continents.
+  const circuitHubs: Record<string, readonly [number, number]> = {
+    dakar: [-17.45, 14.69],
+    accra: [-0.19, 5.56],
+    lagos: [3.38, 6.52],
+    kigali: [30.06, -1.95],
+    nairobi: [36.82, -1.29],
+    addis: [38.75, 9.03],
+    cairo: [31.24, 30.04],
+    lusaka: [28.28, -15.42],
+    harare: [31.05, -17.83],
+    gaborone: [25.9, -24.65],
+    johannesburg: [28.05, -26.2],
+    capetown: [18.42, -33.92],
+    london: [-0.13, 51.51],
+    paris: [2.35, 48.86],
+    frankfurt: [8.68, 50.11],
+    dubai: [55.27, 25.2],
+    mumbai: [72.88, 19.08],
+    singapore: [103.85, 1.35],
+    hongkong: [114.17, 22.32],
+    newyork: [-74.01, 40.71],
+    toronto: [-79.38, 43.65],
+    saopaulo: [-46.63, -23.55],
+    buenosaires: [-58.38, -34.6],
+  };
+  const circuitLinks: ReadonlyArray<readonly [string, string]> = [
+    ["dakar", "accra"],
+    ["accra", "lagos"],
+    ["lagos", "kigali"],
+    ["kigali", "nairobi"],
+    ["nairobi", "addis"],
+    ["addis", "cairo"],
+    ["kigali", "lusaka"],
+    ["lusaka", "harare"],
+    ["harare", "johannesburg"],
+    ["johannesburg", "gaborone"],
+    ["johannesburg", "capetown"],
+    ["london", "paris"],
+    ["paris", "frankfurt"],
+    ["dubai", "mumbai"],
+    ["singapore", "hongkong"],
+    ["newyork", "toronto"],
+    ["saopaulo", "buenosaires"],
+  ];
+
+  const circuitRadius = 1.012;
+  const circuitPositions: number[] = [];
+  const appendCircuitRun = (
+    from: readonly [number, number],
+    to: readonly [number, number],
+  ) => {
+    const push = (a: THREE.Vector3, b: THREE.Vector3) => {
+      circuitPositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    };
+    let previous = toSphere(from[0], from[1], circuitRadius);
+    const lonSteps = Math.max(2, Math.ceil(Math.abs(to[0] - from[0]) / 3));
+    for (let step = 1; step <= lonSteps; step += 1) {
+      const point = toSphere(
+        from[0] + ((to[0] - from[0]) * step) / lonSteps,
+        from[1],
+        circuitRadius,
+      );
+      push(previous, point);
+      previous = point;
+    }
+    const latSteps = Math.max(2, Math.ceil(Math.abs(to[1] - from[1]) / 3));
+    for (let step = 1; step <= latSteps; step += 1) {
+      const point = toSphere(
+        to[0],
+        from[1] + ((to[1] - from[1]) * step) / latSteps,
+        circuitRadius,
+      );
+      push(previous, point);
+      previous = point;
+    }
+  };
+
+  const circuitNodePositions: number[] = [];
+  const circuitNodeColors: number[] = [];
+  const addCircuitNode = (lon: number, lat: number, color: THREE.Color) => {
+    const point = toSphere(lon, lat, circuitRadius + 0.004);
+    circuitNodePositions.push(point.x, point.y, point.z);
+    circuitNodeColors.push(color.r, color.g, color.b);
+  };
+
+  circuitLinks.forEach(([fromKey, toKey]) => {
+    const from = circuitHubs[fromKey];
+    const to = circuitHubs[toKey];
+    appendCircuitRun(from, to);
+    addCircuitNode(to[0], from[1], gold); // corner via
+  });
+  Object.values(circuitHubs).forEach(([lon, lat], index) => {
+    addCircuitNode(lon, lat, index % 3 === 0 ? gold : pale);
+  });
+
+  const circuitGeometry = new THREE.BufferGeometry();
+  circuitGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(circuitPositions, 3),
+  );
+  const circuitTraces = new THREE.LineSegments(
+    circuitGeometry,
+    new THREE.LineBasicMaterial({
+      color: 0xeadfc4,
+      transparent: true,
+      opacity: 0.44,
+      depthWrite: false,
+    }),
+  );
+  circuitTraces.renderOrder = 5;
+  globe.add(circuitTraces);
+
+  const circuitNodeMaterial = dotMaterial(3.4, 0.22, 0.95);
+  const circuitNodeGeometry = new THREE.BufferGeometry();
+  circuitNodeGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(circuitNodePositions, 3),
+  );
+  circuitNodeGeometry.setAttribute(
+    "color",
+    new THREE.Float32BufferAttribute(circuitNodeColors, 3),
+  );
+  const circuitNodes = new THREE.Points(circuitNodeGeometry, circuitNodeMaterial);
+  circuitNodes.renderOrder = 6;
+  globe.add(circuitNodes);
+
   const shieldUniforms = {
     time: { value: 0 },
-    color: { value: new THREE.Color(0x73dff2) },
-    warmColor: { value: new THREE.Color(0xd6a85a) },
-    accentColor: { value: new THREE.Color(0xf06a2a) },
-    successColor: { value: new THREE.Color(0x86c84a) },
+    color: { value: new THREE.Color(0xdcd6c8) },
+    warmColor: { value: new THREE.Color(0xd6bd8c) },
+    accentColor: { value: new THREE.Color(0xc4b294) },
+    successColor: { value: new THREE.Color(0xe4dfd2) },
   };
   const atmosphericShield = new THREE.Mesh(
     new THREE.SphereGeometry(1.26, 128, 96),
@@ -400,16 +536,16 @@ if (canvas) {
           vec3 viewDirection = normalize(cameraPosition - worldPosition);
           float facing = max(dot(normalize(worldNormal), viewDirection), 0.0);
           float fresnel = pow(1.0 - facing, 2.25);
-          float globalMist = 0.038 + cloudNoise * 0.028 + fineNoise * 0.012;
+          float globalMist = 0.024 + cloudNoise * 0.018 + fineNoise * 0.008;
           float alpha = globalMist
-            + broadFlow * 0.09
-            + upperCurrent * 0.055
-            + centerCurrent * 0.075
-            + lowerCurrent * 0.045
-            + fresnel * 0.2;
+            + broadFlow * 0.055
+            + upperCurrent * 0.035
+            + centerCurrent * 0.045
+            + lowerCurrent * 0.028
+            + fresnel * 0.12;
           vec3 coolColor = mix(
             color,
-            vec3(0.86, 0.98, 1.0),
+            vec3(0.92, 0.94, 0.95),
             fresnel * 0.48 + upperCurrent * 0.24 + fineNoise * 0.08
           );
           coolColor = mix(coolColor, successColor, upperCurrent * 0.12);
@@ -484,10 +620,10 @@ if (canvas) {
             abs(latitude - center + 0.14 - sin(longitude * 6.0 - time * 0.03) * 0.065)
           );
           float brokenFlow = mix(0.42, 1.0, fineNoise);
-          float alpha = body * 0.085
-            + upperStrand * brokenFlow * 0.3
-            + lowerStrand * brokenFlow * 0.22;
-          vec3 coolCurrent = mix(color, vec3(0.88, 0.99, 1.0), upperStrand * 0.55);
+          float alpha = body * 0.055
+            + upperStrand * brokenFlow * 0.19
+            + lowerStrand * brokenFlow * 0.14;
+          vec3 coolCurrent = mix(color, vec3(0.93, 0.95, 0.96), upperStrand * 0.55);
           coolCurrent = mix(coolCurrent, successColor, upperStrand * 0.22);
           vec3 warmCurrent = mix(warmColor, accentColor, 0.42);
           vec3 finalColor = mix(coolCurrent, warmCurrent, lowerStrand * 0.52);
@@ -499,22 +635,184 @@ if (canvas) {
   shieldCurrent.renderOrder = 9;
   scene.add(shieldCurrent);
 
-  // "Sphere of influence": one frosted-glass ticker band wrapping the globe
-  // with placeholder symbols across currencies, stocks, crypto, and protocols.
+  // "Sphere of influence": one frosted-glass ticker band wrapping the globe.
+  // Symbols span currencies, equities, crypto, commodities, and an African
+  // index, each with a small drawn icon where one is recognisable.
   const tickerItems = [
-    { symbol: "POZA", change: "+0.54%", tone: "up", brand: true },
-    { symbol: "BTC", change: "+1.23%", tone: "up", brand: false },
-    { symbol: "ETH", change: "+0.85%", tone: "up", brand: false },
-    { symbol: "GBP", change: "+0.32%", tone: "up", brand: false },
-    { symbol: "TSLA", change: "+1.10%", tone: "up", brand: false },
-    { symbol: "ZAR", change: "+0.27%", tone: "gold", brand: false },
-    { symbol: "AAPL", change: "-0.36%", tone: "down", brand: false },
-    { symbol: "USD", change: "+0.18%", tone: "up", brand: false },
-    { symbol: "NGN", change: "-0.15%", tone: "down", brand: false },
-    { symbol: "NVDA", change: "+0.83%", tone: "up", brand: false },
-    { symbol: "APT", change: "-0.21%", tone: "down", brand: false },
-    { symbol: "MPP", change: "+0.12%", tone: "up", brand: false },
+    { symbol: "POZA", change: "+0.54%", tone: "gold", brand: true, icon: "poza" },
+    { symbol: "USD", change: "+0.21%", tone: "up", brand: false, icon: "usd" },
+    { symbol: "EUR", change: "+0.18%", tone: "up", brand: false, icon: "eur" },
+    { symbol: "GBP", change: "+0.12%", tone: "up", brand: false, icon: "gbp" },
+    { symbol: "BTC", change: "+1.23%", tone: "up", brand: false, icon: "btc" },
+    { symbol: "ETH", change: "+0.85%", tone: "up", brand: false, icon: "eth" },
+    { symbol: "AAPL", change: "+0.52%", tone: "up", brand: false, icon: "aapl" },
+    { symbol: "TSLA", change: "+1.10%", tone: "up", brand: false, icon: "tsla" },
+    { symbol: "GOLD", change: "+0.41%", tone: "gold", brand: false, icon: "gold" },
+    { symbol: "MSCI AFRICA", change: "+0.34%", tone: "up", brand: false, icon: null },
   ] as const;
+
+  const drawBadgeIcon = (
+    context: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    r: number,
+    fill: string,
+    glyph: string,
+  ) => {
+    context.save();
+    context.shadowBlur = 0;
+    context.fillStyle = fill;
+    context.beginPath();
+    context.arc(cx, cy, r, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = "#ffffff";
+    context.font = `800 ${Math.round(r * 1.3)}px Arial, sans-serif`;
+    context.textAlign = "center";
+    context.fillText(glyph, cx, cy + 1);
+    context.restore();
+  };
+
+  const drawPozaIcon = (
+    context: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    r: number,
+  ) => {
+    context.save();
+    context.shadowBlur = 0;
+    context.beginPath();
+    for (let i = 0; i < 6; i += 1) {
+      const angle = -Math.PI / 2 + (i * Math.PI) / 3;
+      const x = cx + Math.cos(angle) * r;
+      const y = cy + Math.sin(angle) * r;
+      i === 0 ? context.moveTo(x, y) : context.lineTo(x, y);
+    }
+    context.closePath();
+    context.fillStyle = "rgba(20, 26, 30, 0.85)";
+    context.fill();
+    context.lineWidth = 3;
+    context.strokeStyle = "#e3ba70";
+    context.stroke();
+    context.fillStyle = "#e3ba70";
+    context.font = `800 ${Math.round(r * 1.15)}px Georgia, serif`;
+    context.textAlign = "center";
+    context.fillText("P", cx, cy + 1);
+    context.restore();
+  };
+
+  const drawEthIcon = (
+    context: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    r: number,
+  ) => {
+    context.save();
+    context.shadowBlur = 0;
+    context.fillStyle = "#c9d4ea";
+    context.beginPath();
+    context.moveTo(cx, cy - r);
+    context.lineTo(cx + r * 0.66, cy);
+    context.lineTo(cx, cy + r);
+    context.lineTo(cx - r * 0.66, cy);
+    context.closePath();
+    context.fill();
+    context.fillStyle = "#8fa1c7";
+    context.beginPath();
+    context.moveTo(cx, cy - r);
+    context.lineTo(cx + r * 0.66, cy);
+    context.lineTo(cx, cy + r);
+    context.closePath();
+    context.fill();
+    context.restore();
+  };
+
+  const drawAppleIcon = (
+    context: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    r: number,
+  ) => {
+    // Drawn on a scratch canvas so the bite can be erased without
+    // punching a hole in the band texture underneath.
+    const size = Math.ceil(r * 2.4);
+    const scratch = document.createElement("canvas");
+    scratch.width = size;
+    scratch.height = size;
+    const g = scratch.getContext("2d");
+    if (!g) return;
+    g.fillStyle = "#ffffff";
+    g.beginPath();
+    g.ellipse(size * 0.5, size * 0.6, size * 0.34, size * 0.34, 0, 0, Math.PI * 2);
+    g.fill();
+    g.globalCompositeOperation = "destination-out";
+    g.beginPath();
+    g.arc(size * 0.94, size * 0.52, size * 0.2, 0, Math.PI * 2);
+    g.fill();
+    g.globalCompositeOperation = "source-over";
+    g.beginPath();
+    g.ellipse(size * 0.58, size * 0.18, size * 0.14, size * 0.075, -0.75, 0, Math.PI * 2);
+    g.fill();
+    context.save();
+    context.shadowBlur = 0;
+    context.drawImage(scratch, cx - size / 2, cy - size / 2);
+    context.restore();
+  };
+
+  const drawGoldIcon = (
+    context: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    r: number,
+  ) => {
+    context.save();
+    context.shadowBlur = 0;
+    const ingot = (x: number, y: number, w: number, h: number) => {
+      context.beginPath();
+      context.moveTo(x - w * 0.36, y - h * 0.5);
+      context.lineTo(x + w * 0.36, y - h * 0.5);
+      context.lineTo(x + w * 0.5, y + h * 0.5);
+      context.lineTo(x - w * 0.5, y + h * 0.5);
+      context.closePath();
+      context.fill();
+    };
+    const w = r * 1.3;
+    const h = r * 0.72;
+    context.fillStyle = "#e0b654";
+    ingot(cx - w * 0.55, cy + h * 0.55, w, h);
+    ingot(cx + w * 0.55, cy + h * 0.55, w, h);
+    context.fillStyle = "#eccb74";
+    ingot(cx, cy - h * 0.55, w, h);
+    context.restore();
+  };
+
+  const drawTickerIcon = (
+    context: CanvasRenderingContext2D,
+    icon: string,
+    cx: number,
+    cy: number,
+    r: number,
+  ) => {
+    switch (icon) {
+      case "poza":
+        return drawPozaIcon(context, cx, cy, r);
+      case "usd":
+        return drawBadgeIcon(context, cx, cy, r, "#3d5a99", "$");
+      case "eur":
+        return drawBadgeIcon(context, cx, cy, r, "#4668a8", "\u20ac");
+      case "gbp":
+        return drawBadgeIcon(context, cx, cy, r, "#5b4a9e", "\u00a3");
+      case "btc":
+        return drawBadgeIcon(context, cx, cy, r, "#f7931a", "\u20bf");
+      case "eth":
+        return drawEthIcon(context, cx, cy, r);
+      case "aapl":
+        return drawAppleIcon(context, cx, cy, r);
+      case "tsla":
+        return drawBadgeIcon(context, cx, cy, r, "#c22e2e", "T");
+      case "gold":
+        return drawGoldIcon(context, cx, cy, r);
+    }
+  };
 
   const createInfluenceTexture = () => {
     const bandCanvas = document.createElement("canvas");
@@ -523,15 +821,15 @@ if (canvas) {
     const context = bandCanvas.getContext("2d");
     if (!context) return null;
 
-    // Frosted-glass body: airy cyan-white edges with a faint dark core so
-    // the type keeps contrast without the band reading as solid material.
+    // Neutral charcoal glass: airy gray-white edges with a faint dark core
+    // so the type keeps contrast without the band reading as solid material.
     const background = context.createLinearGradient(0, 0, 0, bandCanvas.height);
-    background.addColorStop(0, "rgba(214, 240, 250, 0.28)");
-    background.addColorStop(0.18, "rgba(110, 160, 182, 0.26)");
-    background.addColorStop(0.4, "rgba(12, 38, 50, 0.55)");
-    background.addColorStop(0.6, "rgba(12, 38, 50, 0.55)");
-    background.addColorStop(0.82, "rgba(110, 160, 182, 0.26)");
-    background.addColorStop(1, "rgba(214, 240, 250, 0.28)");
+    background.addColorStop(0, "rgba(224, 230, 235, 0.28)");
+    background.addColorStop(0.18, "rgba(122, 133, 142, 0.26)");
+    background.addColorStop(0.4, "rgba(16, 21, 26, 0.58)");
+    background.addColorStop(0.6, "rgba(16, 21, 26, 0.58)");
+    background.addColorStop(0.82, "rgba(122, 133, 142, 0.26)");
+    background.addColorStop(1, "rgba(224, 230, 235, 0.28)");
     context.fillStyle = background;
     context.fillRect(0, 0, bandCanvas.width, bandCanvas.height);
 
@@ -546,7 +844,7 @@ if (canvas) {
     context.fillStyle = "rgba(255, 255, 255, 0.85)";
     context.fillRect(0, 0, bandCanvas.width, 3);
     context.fillRect(0, bandCanvas.height - 3, bandCanvas.width, 3);
-    context.fillStyle = "rgba(115, 223, 242, 0.35)";
+    context.fillStyle = "rgba(230, 236, 240, 0.3)";
     context.fillRect(0, 3, bandCanvas.width, 2);
     context.fillRect(0, bandCanvas.height - 5, bandCanvas.width, 2);
 
@@ -597,29 +895,36 @@ if (canvas) {
 
     context.textAlign = "left";
     context.textBaseline = "middle";
-    context.shadowColor = "rgba(8, 28, 38, 0.65)";
-    context.shadowBlur = 10;
+    context.shadowColor = "rgba(10, 16, 22, 0.6)";
+    context.shadowBlur = 6;
+    const iconRadius = 24;
+    const iconGap = 12;
     tickerItems.forEach((item, index) => {
       const middle = slotWidth * index + slotWidth / 2;
-      context.font = "800 40px Arial, sans-serif";
+      context.font = "800 44px Arial, sans-serif";
       const symbolWidth = context.measureText(item.symbol).width;
-      context.font = "600 30px Arial, sans-serif";
+      context.font = "600 28px Arial, sans-serif";
       const changeWidth = context.measureText(item.change).width;
-      const startX = middle - (symbolWidth + 14 + changeWidth) / 2;
+      const iconWidth = item.icon ? iconRadius * 2 + iconGap : 0;
+      const startX = middle - (iconWidth + symbolWidth + 14 + changeWidth) / 2;
 
-      context.font = "800 40px Arial, sans-serif";
+      if (item.icon) {
+        drawTickerIcon(context, item.icon, startX + iconRadius, middleY, iconRadius);
+      }
+      context.font = "800 44px Arial, sans-serif";
       context.fillStyle = item.brand ? "#e3ba70" : "#ffffff";
-      context.fillText(item.symbol, startX, middleY);
-      context.font = "600 30px Arial, sans-serif";
+      context.fillText(item.symbol, startX + iconWidth, middleY);
+      context.font = "600 28px Arial, sans-serif";
       context.fillStyle = toneColors[item.tone];
-      context.fillText(item.change, startX + symbolWidth + 14, middleY);
+      context.fillText(item.change, startX + iconWidth + symbolWidth + 14, middleY);
     });
     return bandCanvas;
   };
 
   const influenceCanvas = createInfluenceTexture();
   const sphereOfInfluence = new THREE.Group();
-  sphereOfInfluence.rotation.set(0.09, 0, -0.018);
+  // Steeper tilt gives the band a clearer elliptical wrap around the planet.
+  sphereOfInfluence.rotation.set(0.16, 0, -0.03);
   scene.add(sphereOfInfluence);
   let influenceTexture: THREE.CanvasTexture | null = null;
   if (influenceCanvas) {
@@ -632,9 +937,9 @@ if (canvas) {
     const influenceBack = new THREE.Mesh(
       influenceGeometry,
       new THREE.MeshBasicMaterial({
-        color: 0xd7ecf4,
+        color: 0xdfe3e6,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.1,
         side: THREE.BackSide,
         depthWrite: false,
       }),
@@ -660,12 +965,12 @@ if (canvas) {
   const sparkleColors: number[] = [];
   const sparklePhases: number[] = [];
   const sparkleScales: number[] = [];
-  const sparkleTeal = new THREE.Color(0x73dff2);
-  const sparkleCyan = new THREE.Color(0xdff9ff);
-  const sparkleGold = new THREE.Color(0xd6a85a);
-  const sparkleOrange = new THREE.Color(0xf06a2a);
-  const sparkleGreen = new THREE.Color(0x86c84a);
-  for (let index = 0; index < 42; index += 1) {
+  const sparkleTeal = new THREE.Color(0xece5d6);
+  const sparkleCyan = new THREE.Color(0xf8f5ec);
+  const sparkleGold = new THREE.Color(0xd8b878);
+  const sparkleOrange = new THREE.Color(0xcdbb98);
+  const sparkleGreen = new THREE.Color(0xefe9dc);
+  for (let index = 0; index < 25; index += 1) {
     const longitude = random() * Math.PI * 2;
     const vertical = random() * 2 - 1;
     const horizontal = Math.sqrt(1 - vertical * vertical);
@@ -715,7 +1020,7 @@ if (canvas) {
     blending: THREE.AdditiveBlending,
     uniforms: {
       time: shieldUniforms.time,
-      pointSize: { value: 8.2 },
+      pointSize: { value: 7.0 },
     },
     vertexShader: `
       uniform float pointSize;
@@ -759,9 +1064,10 @@ if (canvas) {
     renderer.setSize(bounds.width, bounds.height, false);
     camera.aspect = bounds.width / bounds.height;
     camera.updateProjectionMatrix();
-    africaPointsMaterial.uniforms.pointSize.value = 2.2 * pixelRatio;
+    africaPointsMaterial.uniforms.pointSize.value = 2.3 * pixelRatio;
     worldPointsMaterial.uniforms.pointSize.value = 2.15 * pixelRatio;
-    sparkleMaterial.uniforms.pointSize.value = 8.2 * pixelRatio;
+    circuitNodeMaterial.uniforms.pointSize.value = 3.4 * pixelRatio;
+    sparkleMaterial.uniforms.pointSize.value = 7.0 * pixelRatio;
   };
 
   const render = (time: number) => {
@@ -815,15 +1121,11 @@ if (canvas) {
     }
   });
 
-  // Country boundaries and land dots stream in after first paint so the
-  // heavy topology chunk and point-in-polygon sampling stay off the
-  // critical path: the globe, shield, and ticker band render immediately.
-  const scheduleChunk = (task: () => void) => {
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(task, { timeout: 400 });
-    } else {
-      window.setTimeout(task, 32);
-    }
+  // Geography is built in one pass and the page preloader waits for it, so
+  // the globe never shows half-populated continents during first rotations.
+  const announceGlobeReady = () => {
+    (window as unknown as { __pozaGlobeReady?: boolean }).__pozaGlobeReady = true;
+    window.dispatchEvent(new CustomEvent("poza:globe-ready"));
   };
 
   const loadGeography = async () => {
@@ -843,9 +1145,9 @@ if (canvas) {
     const worldBoundaries = new THREE.LineSegments(
       boundaryGeometry(countries.features, 1.008),
       new THREE.LineBasicMaterial({
-        color: 0xc0eef8,
+        color: 0xe8e2d4,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.55,
         depthWrite: false,
       }),
     );
@@ -855,79 +1157,63 @@ if (canvas) {
     const africaBoundaries = new THREE.LineSegments(
       boundaryGeometry(africa, 1.016),
       new THREE.LineBasicMaterial({
-        color: 0xd2f7ff,
+        color: 0xf3eee1,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.72,
         depthWrite: false,
       }),
     );
     africaBoundaries.renderOrder = 5;
     globe.add(africaBoundaries);
-    if (!running) render(0);
 
-    // Sample world land dots in latitude chunks so no task blocks a frame.
     const worldPointPositions: number[] = [];
     const worldPointColors: number[] = [];
-    const latitudes: number[] = [];
     for (let latitude = -58; latitude <= 82; latitude += 1.75) {
-      latitudes.push(latitude);
+      for (let longitude = -180; longitude <= 180; longitude += 1.75) {
+        if (random() > 0.6) continue; // ~40% lower point density
+        const sampleLongitude = longitude + (random() - 0.5) * 0.7;
+        const sampleLatitude = latitude + (random() - 0.5) * 0.7;
+        const country = countries.features.find((candidate) =>
+          pointInCountry(sampleLongitude, sampleLatitude, candidate),
+        );
+        if (!country || africaCountryIds.has(Number(country.id))) continue;
+
+        const point = toSphere(sampleLongitude, sampleLatitude, 1.014);
+        const colorChoice = random();
+        const color =
+          colorChoice < 0.035 ? gold : colorChoice < 0.16 ? worldPale : worldCyan;
+        worldPointPositions.push(point.x, point.y, point.z);
+        worldPointColors.push(color.r, color.g, color.b);
+      }
     }
-    let row = 0;
+    addDots(worldPointPositions, worldPointColors, worldPointsMaterial);
 
-    const finishDots = () => {
-      addDots(worldPointPositions, worldPointColors, worldPointsMaterial);
-
-      const africaPointPositions: number[] = [];
-      const africaPointColors: number[] = [];
-      for (let latitude = -35; latitude <= 38; latitude += 1.35) {
-        for (let longitude = -18; longitude <= 52; longitude += 1.35) {
-          const sampleLongitude = longitude + (random() - 0.5) * 0.44;
-          const sampleLatitude = latitude + (random() - 0.5) * 0.44;
-          if (
-            !africa.some((country) =>
-              pointInCountry(sampleLongitude, sampleLatitude, country),
-            )
-          ) {
-            continue;
-          }
-          const point = toSphere(sampleLongitude, sampleLatitude, 1.022);
-          const colorChoice = random();
-          const color = colorChoice < 0.1 ? gold : colorChoice < 0.2 ? pale : cyan;
-          africaPointPositions.push(point.x, point.y, point.z);
-          africaPointColors.push(color.r, color.g, color.b);
+    const africaPointPositions: number[] = [];
+    const africaPointColors: number[] = [];
+    for (let latitude = -35; latitude <= 38; latitude += 1.35) {
+      for (let longitude = -18; longitude <= 52; longitude += 1.35) {
+        const sampleLongitude = longitude + (random() - 0.5) * 0.44;
+        const sampleLatitude = latitude + (random() - 0.5) * 0.44;
+        if (
+          !africa.some((country) =>
+            pointInCountry(sampleLongitude, sampleLatitude, country),
+          )
+        ) {
+          continue;
         }
+        const point = toSphere(sampleLongitude, sampleLatitude, 1.022);
+        const colorChoice = random();
+        const color = colorChoice < 0.16 ? gold : colorChoice < 0.28 ? pale : cyan;
+        africaPointPositions.push(point.x, point.y, point.z);
+        africaPointColors.push(color.r, color.g, color.b);
       }
-      addDots(africaPointPositions, africaPointColors, africaPointsMaterial);
-      if (!running) render(0);
-    };
-
-    const sampleRows = () => {
-      const limit = Math.min(row + 10, latitudes.length);
-      for (; row < limit; row += 1) {
-        const latitude = latitudes[row];
-        for (let longitude = -180; longitude <= 180; longitude += 1.75) {
-          const sampleLongitude = longitude + (random() - 0.5) * 0.7;
-          const sampleLatitude = latitude + (random() - 0.5) * 0.7;
-          const country = countries.features.find((candidate) =>
-            pointInCountry(sampleLongitude, sampleLatitude, candidate),
-          );
-          if (!country || africaCountryIds.has(Number(country.id))) continue;
-
-          const point = toSphere(sampleLongitude, sampleLatitude, 1.014);
-          const colorChoice = random();
-          const color =
-            colorChoice < 0.035 ? gold : colorChoice < 0.16 ? worldPale : worldCyan;
-          worldPointPositions.push(point.x, point.y, point.z);
-          worldPointColors.push(color.r, color.g, color.b);
-        }
-      }
-      if (row < latitudes.length) {
-        scheduleChunk(sampleRows);
-      } else {
-        finishDots();
-      }
-    };
-    scheduleChunk(sampleRows);
+    }
+    addDots(africaPointPositions, africaPointColors, africaPointsMaterial);
+    if (!running) render(0);
   };
-  loadGeography();
+  loadGeography()
+    .catch((error) => {
+      console.error("Poza globe geography failed to load", error);
+    })
+    .finally(announceGlobeReady);
 }

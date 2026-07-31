@@ -1,21 +1,25 @@
 ---
 import { Icon } from "astro-icon/components";
 
+// Launch flag: everything below the hero is still being edited, so only the
+// hero (plus the site footer) ships for now.
+const SHOW_BELOW_HERO_SECTIONS = false;
+
 const trustSignals = [
   {
     icon: "lucide:wallet-cards",
-    title: "Your money, together",
-    description: "Balances, cards and investing",
+    title: "Unified finances",
+    description: "Balances, cards and investments.",
   },
   {
-    icon: "lucide:bot",
-    title: "AI tasks, on your terms",
-    description: "Set limits. Stay in control.",
+    icon: "lucide:sparkles",
+    title: "AI with your approval",
+    description: "Automation that always asks first.",
   },
   {
-    icon: "lucide:receipt-text",
-    title: "Proof for every action",
-    description: "Consent, evidence and receipts",
+    icon: "lucide:lock",
+    title: "Proof by default",
+    description: "Every action is signed, recorded and verifiable.",
   },
 ];
 ---
@@ -38,9 +42,22 @@ const trustSignals = [
     <div class="outlook-wash" aria-hidden="true"></div>
 
     <div class="container outlook-copy">
-      <p class="outlook-eyebrow"><Icon name="lucide:plus" aria-hidden="true" size={13} /> Your money, identity and AI — in one app</p>
-      <h1>Money that works for you and your AI.</h1>
-      <p class="outlook-description">Poza brings your money, cards, identity, and AI task controls into one app — so you can pay, invest, and let AI help without giving up control.</p>
+      <p class="outlook-eyebrow"><span class="outlook-eyebrow__dot" aria-hidden="true"></span> One app for money, identity &amp; AI</p>
+      <h1>Money that works for you. AI that works with you.</h1>
+      <p class="outlook-description">Manage your money, identity and AI from one secure platform. Pay, invest and automate everyday tasks while staying in control of every decision.</p>
+      <form class="waitlist-form" id="waitlist" data-waitlist-form novalidate>
+        <label class="visually-hidden" for="waitlist-email">Email address</label>
+        <input
+          id="waitlist-email"
+          type="email"
+          name="email"
+          required
+          placeholder="Enter your email"
+          autocomplete="email"
+        />
+        <button class="waitlist-form__submit" type="submit">Get early access</button>
+        <p class="waitlist-form__message" data-waitlist-message role="status"></p>
+      </form>
     </div>
 
     <div class="hero-globe" aria-hidden="true">
@@ -59,6 +76,7 @@ const trustSignals = [
   </div>
 </section>
 
+{SHOW_BELOW_HERO_SECTIONS && (
 <section class="authorization-intro" id="use-cases" aria-labelledby="authorization-title">
   <div class="container authorization-intro__content">
     <p class="section-label">Built for people first</p>
@@ -100,14 +118,16 @@ const trustSignals = [
       <figcaption><span>02</span> One task. Your rules.</figcaption>
     </figure>
   </div>
-  <p class="container authorization-horizon">
+  <p class="container authorization-horizon" id="security">
     <strong>Every action closes the loop.</strong>
     Poza records consent, payment, and a clear receipt — with evidence for you
     if something goes wrong. Over time, that history becomes portable trust
     you can use across more apps, merchants, and services.
   </p>
 </section>
+)}
 
 <script>
   import "../scripts/hero-globe";
+  import "../scripts/waitlist-form";
 </script>

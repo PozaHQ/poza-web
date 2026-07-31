@@ -23,7 +23,6 @@ const {
     <meta name="theme-color" content="#FFF9F3" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
     <link rel="preload" as="image" href="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.avif" type="image/avif" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/mobile-home/home-app-screenshot-20260630-828.avif" type="image/avif" fetchpriority="high" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/assets/generated/og-social-card.png" />
@@ -32,6 +31,25 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    <div class="site-preloader" data-poza-preloader>
+      <div class="site-preloader__inner">
+        <img
+          src="/assets/brand/app-icon-foreground-white.png"
+          alt=""
+          width="72"
+          height="72"
+        />
+        <span class="site-preloader__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden" role="status">Loading Poza</span>
+      </div>
+    </div>
+    <noscript>
+      <style>
+        .site-preloader {
+          display: none;
+        }
+      </style>
+    </noscript>
     <div class="site-shell">
       <header class="site-header">
         <div class="container site-header__inner">
@@ -46,15 +64,41 @@ const {
           </a>
           <nav class="primary-nav" aria-label="Primary navigation">
             <a href="#use-cases">Solutions <Icon name="lucide:chevron-down" aria-hidden="true" size={14} /></a>
+            <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">Developers <Icon name="lucide:chevron-down" aria-hidden="true" size={14} /></a>
+            <a href="#security">Security</a>
             <a href="#about">Company <Icon name="lucide:chevron-down" aria-hidden="true" size={14} /></a>
           </nav>
-          <a class="header-cta" href="mailto:hello@poza.co?subject=Poza%20account%20access">
-            Sign in
+          <a class="header-cta" href="#waitlist">
+            Get early access
           </a>
         </div>
       </header>
       <slot />
       <Footer />
     </div>
+    <script>
+      const preloader = document.querySelector<HTMLElement>("[data-poza-preloader]");
+      if (preloader) {
+        const shownAt = performance.now();
+        const minimumVisibleMs = 500;
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          const wait = Math.max(0, minimumVisibleMs - (performance.now() - shownAt));
+          window.setTimeout(() => {
+            preloader.classList.add("site-preloader--done");
+            window.setTimeout(() => preloader.remove(), 700);
+          }, wait);
+        };
+        if ((window as unknown as { __pozaGlobeReady?: boolean }).__pozaGlobeReady) {
+          finish();
+        } else {
+          window.addEventListener("poza:globe-ready", finish, { once: true });
+        }
+        // Never trap the page behind the loader if the globe fails.
+        window.setTimeout(finish, 7000);
+      }
+    </script>
   </body>
 </html>
