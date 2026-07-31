@@ -69,7 +69,12 @@ const cardStories = [
 ];
 ---
 
-<section class="cards-showcase" id="cards" aria-labelledby="cards-showcase-title" data-card-showcase>
+<section
+  class="cards-showcase"
+  id="cards"
+  aria-labelledby="cards-showcase-title"
+  data-card-showcase
+>
   <div class="container cards-showcase__intro">
     <p class="section-label">Cards, your rules</p>
     <h2 id="cards-showcase-title">One wallet. A card for every purpose.</h2>
@@ -92,6 +97,7 @@ const cardStories = [
             aria-pressed={index === 0 ? "true" : "false"}
             style={`--card-accent: ${story.accent}; --deck-position: ${index};`}
           >
+            <span class="purpose-card__pattern" aria-hidden="true"></span>
             <span class="purpose-card__topline">
               <span class="purpose-card__brand">
                 <img src="/assets/brand/app-icon-foreground-white.png" alt="" width="34" height="34" />
@@ -179,10 +185,12 @@ const cardStories = [
     overflow: hidden;
     color: var(--poza-text);
     background:
-      linear-gradient(rgba(14, 90, 110, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(14, 90, 110, 0.045) 1px, transparent 1px),
+      linear-gradient(30deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
+      linear-gradient(150deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
+      linear-gradient(30deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
       linear-gradient(180deg, #f5f0e7 0%, #fff9f3 36%, #f9f3ea 100%);
-    background-size: 72px 72px, 72px 72px, auto;
+    background-position: 0 0, 0 0, 54px 94px, 0 0;
+    background-size: 108px 188px, 108px 188px, 108px 188px, auto;
   }
 
   .cards-showcase::before {
@@ -199,16 +207,16 @@ const cardStories = [
   .cards-showcase::after {
     content: "";
     position: absolute;
-    top: 0;
+    top: 56px;
     right: -180px;
     width: 620px;
     height: 620px;
-    border: 1px solid rgba(14, 90, 110, 0.07);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 72px rgba(14, 90, 110, 0.025),
-      0 0 0 146px rgba(14, 90, 110, 0.018);
+    opacity: 0.7;
     pointer-events: none;
+    background:
+      repeating-linear-gradient(60deg, transparent 0 58px, rgba(14, 90, 110, 0.07) 59px 60px),
+      rgba(14, 90, 110, 0.02);
+    clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
   }
 
   .cards-showcase__intro,
@@ -271,6 +279,7 @@ const cardStories = [
 
   .purpose-card {
     --deck-position: 0;
+    --card-metal: color-mix(in srgb, var(--card-accent), #b7c8ca 24%);
     position: absolute;
     top: 0;
     left: 0;
@@ -279,13 +288,19 @@ const cardStories = [
     display: block;
     padding: clamp(20px, 2.6vw, 28px);
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(225, 242, 244, 0.34);
     border-radius: 18px;
     color: #fff;
     background:
-      radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--card-accent), white 20%), transparent 38%),
-      linear-gradient(135deg, #0d2c38 4%, var(--card-accent) 62%, #163740 100%);
-    box-shadow: 0 24px 55px rgba(14, 42, 54, 0.15);
+      linear-gradient(112deg, transparent 8%, rgba(255, 255, 255, 0.06) 23%, rgba(224, 244, 245, 0.24) 38%, transparent 52%),
+      repeating-linear-gradient(98deg, rgba(255, 255, 255, 0.018) 0 1px, rgba(1, 19, 25, 0.028) 1px 3px),
+      radial-gradient(circle at 86% 8%, color-mix(in srgb, var(--card-metal), white 30%), transparent 34%),
+      linear-gradient(138deg, #071b23 0%, var(--card-metal) 44%, color-mix(in srgb, var(--card-accent), #071b23 44%) 68%, #102c34 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 12, 18, 0.42),
+      inset 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 24px 55px rgba(14, 42, 54, 0.2);
     appearance: none;
     font: inherit;
     text-align: left;
@@ -304,15 +319,13 @@ const cardStories = [
   .purpose-card::before {
     content: "";
     position: absolute;
-    inset: -55% -30%;
-    background: repeating-radial-gradient(
-      ellipse at 30% 52%,
-      transparent 0 20px,
-      rgba(255, 255, 255, 0.12) 21px 22px,
-      transparent 23px 43px
-    );
-    opacity: 0.55;
-    transform: rotate(-7deg);
+    inset: 1px;
+    border-radius: 16px;
+    background:
+      linear-gradient(118deg, rgba(255, 255, 255, 0.12), transparent 24% 54%, rgba(255, 255, 255, 0.08) 71%, transparent 82%),
+      radial-gradient(ellipse at 46% -14%, rgba(255, 255, 255, 0.3), transparent 46%);
+    box-shadow: inset 0 0 24px rgba(226, 247, 247, 0.04);
+    opacity: 0.9;
   }
 
   .purpose-card::after {
@@ -337,7 +350,36 @@ const cardStories = [
   }
 
   .purpose-card--active {
-    box-shadow: 0 31px 68px rgba(14, 42, 54, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      inset 0 -1px 0 rgba(0, 12, 18, 0.46),
+      inset 1px 0 0 rgba(255, 255, 255, 0.16),
+      0 31px 68px rgba(14, 42, 54, 0.3),
+      0 8px 20px rgba(14, 42, 54, 0.14);
+  }
+
+  .purpose-card__pattern,
+  .purpose-card__pattern::before {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .purpose-card__pattern {
+    inset: 0;
+    background:
+      repeating-linear-gradient(38deg, transparent 0 27px, rgba(236, 252, 253, 0.17) 28px, rgba(0, 23, 31, 0.14) 29px, transparent 30px 57px),
+      repeating-linear-gradient(142deg, transparent 0 37px, rgba(230, 249, 250, 0.11) 38px, rgba(0, 20, 28, 0.12) 39px, transparent 40px 77px);
+    opacity: 0.74;
+  }
+
+  .purpose-card__pattern::before {
+    content: "";
+    inset: 15% 8% 13% 36%;
+    background:
+      radial-gradient(circle, rgba(239, 254, 255, 0.72) 0 1px, rgba(255, 255, 255, 0.2) 1.5px, transparent 2.5px),
+      radial-gradient(circle, rgba(4, 29, 36, 0.22) 0 2px, transparent 2.5px);
+    background-size: 38px 38px;
+    filter: drop-shadow(0 0 3px rgba(222, 250, 252, 0.2));
   }
 
   .purpose-card__topline,
@@ -671,7 +713,6 @@ const cardStories = [
   @media (max-width: 640px) {
     .cards-showcase {
       padding: 76px 0 84px;
-      background-size: 48px 48px, 48px 48px, auto;
     }
 
     .cards-showcase::after {
