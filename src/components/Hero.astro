@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import CardsShowcase from "./CardsShowcase.astro";
 
 // Launch flag: everything below the hero is still being edited, so only the
 // hero (plus the site footer) ships for now.
@@ -75,6 +76,8 @@ const trustSignals = [
     </div>
   </div>
 </section>
+
+<CardsShowcase />
 
 {SHOW_BELOW_HERO_SECTIONS && (
 <section class="authorization-intro" id="use-cases" aria-labelledby="authorization-title">
