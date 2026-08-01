@@ -1,6 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
 import CardsShowcase from "./CardsShowcase.astro";
+import MoneyMovementShowcase from "./MoneyMovementShowcase.astro";
+import StocksShowcase from "./StocksShowcase.astro";
+import WaitlistCta from "./WaitlistCta.astro";
 
 // Launch flag: everything below the hero is still being edited, so only the
 // hero (plus the site footer) ships for now.
@@ -78,14 +81,15 @@ const trustSignals = [
 </section>
 
 <CardsShowcase />
+<MoneyMovementShowcase />
 
 {SHOW_BELOW_HERO_SECTIONS && (
 <section class="authorization-intro" id="use-cases" aria-labelledby="authorization-title">
   <div class="container authorization-intro__content">
     <p class="section-label">Built for people first</p>
-    <h2 id="authorization-title">A wallet for your money. Clear rules for your AI.</h2>
+    <h2 id="authorization-title">A wallet for your money. Clear rules for your AI agents.</h2>
     <p>
-      Give AI one task at a time. Choose what it can do, where it can act,
+      Give your AI agent one task at a time. Choose what it can do, where it can act,
       which merchants it can use, what it can spend, and when it must ask you.
       Poza checks only the identity, consent, location, and evidence that task needs.
     </p>
@@ -127,8 +131,13 @@ const trustSignals = [
     if something goes wrong. Over time, that history becomes portable trust
     you can use across more apps, merchants, and services.
   </p>
+  <div class="container authorization-cta">
+    <WaitlistCta id="waitlist-use-cases" variant="light" lead="Be first in line to put an AI agent to work — on your terms." />
+  </div>
 </section>
 )}
+
+<StocksShowcase />
 
 <script>
   import "../scripts/hero-globe";

@@ -1,0 +1,16 @@
+Cinematic 3D product render for a premium fintech marketing website. A polished
+warm-gold metal coin, embossed with a subtle pointy-top hexagon relief, cleanly
+sliced like a pie into fractional segments — one slice lifted, floating slightly
+above the rest of the coin. The coin sits on a rounded-square pedestal made of
+exploded layers: a brushed deep-teal metal slab at the bottom, a frosted glass
+sheet in the middle with a faint etched upward-trending abstract line, and a
+thin gold ring at the top. Soft warm studio lighting, gentle contact shadows,
+shallow depth of field, slight low-angle heroic perspective.
+
+Materials and palette: brushed dark teal metal (#0E2A36), satin warm gold
+(#D6A85A), frosted glass with a faint teal tint, warm cream seamless studio
+background (#FFF9F3), one restrained burnt-orange accent edge (#F06A2A).
+
+Style: ultra-clean, minimal, high-end product visualisation, octane-render
+quality, calm and confident. Absolutely no text, no numbers, no words, no
+logos, no people, no UI screens, no charts with data labels.

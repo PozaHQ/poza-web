@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import WaitlistCta from "./WaitlistCta.astro";
 
 const cardStories = [
   {
@@ -176,6 +177,10 @@ const cardStories = [
   <div class="container cards-showcase__footnote">
     <p><strong>Built for control now, designed for delegated payments later.</strong> Card availability, limits and features vary by country, eligibility and programme.</p>
   </div>
+
+  <div class="container cards-showcase__cta">
+    <WaitlistCta id="waitlist-cards" variant="light" lead="Be first in line for cards with your rules." />
+  </div>
 </section>
 
 <style>
@@ -183,8 +188,7 @@ const cardStories = [
     position: relative;
     padding: clamp(92px, 11vw, 150px) 0 clamp(82px, 10vw, 132px);
     overflow: hidden;
-    color: var(--poza-text);
-    background:
+    color: var(--poza-text);    background:
       linear-gradient(30deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
       linear-gradient(150deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
       linear-gradient(30deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
@@ -672,6 +676,10 @@ const cardStories = [
 
   .cards-showcase__footnote strong {
     color: var(--poza-text);
+  }
+
+  .cards-showcase__cta {
+    margin-top: clamp(30px, 4vw, 44px);
   }
 
   @media (max-width: 900px) {

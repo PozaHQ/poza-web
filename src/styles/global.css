@@ -830,6 +830,10 @@ p {
   font-size: 1.05em;
 }
 
+.authorization-cta {
+  margin-top: clamp(34px, 5vw, 52px);
+}
+
 @media (max-width: 900px) {
   .site-header__inner {
     width: calc(100% - 48px);

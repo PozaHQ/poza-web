@@ -2,9 +2,9 @@ const API_BASE_URL =
   (import.meta.env.PUBLIC_POZA_API_BASE_URL as string | undefined) ??
   "https://dev.poza.co";
 
-const form = document.querySelector<HTMLFormElement>("[data-waitlist-form]");
+const forms = document.querySelectorAll<HTMLFormElement>("[data-waitlist-form]");
 
-if (form) {
+for (const form of forms) {
   const input = form.querySelector<HTMLInputElement>("input[type='email']");
   const submit = form.querySelector<HTMLButtonElement>("button[type='submit']");
   const message = form.querySelector<HTMLParagraphElement>(

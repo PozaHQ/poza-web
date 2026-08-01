@@ -1,0 +1,20 @@
+Cinematic 3D render for a premium fintech marketing website, on a perfectly
+flat, seamless warm cream studio background (#FFF9F3) with no floor line and no
+horizon. An exploded vertical stack of three floating rounded-square layers,
+evenly spaced, viewed from a three-quarter angle:
+
+1. Bottom layer: brushed deep-teal metal slab (#0E2A36) with softly chamfered
+   edges.
+2. Middle layer: frosted glass sheet with a faint teal tint, holding a small
+   polished gold donut ring split into three arc segments (a portfolio
+   allocation motif) — segments in warm gold (#D6A85A), deep teal (#0E5A6E)
+   and burnt orange (#F06A2A).
+3. Top layer: a thin clear glass sheet with a subtle etched abstract
+   upward-trending line, catching a warm highlight.
+
+Soft warm studio lighting, gentle ambient occlusion between layers, crisp
+reflections, soft contact shadow far below the stack, shallow depth of field.
+Ultra-clean, minimal, high-end product visualisation, octane-render quality.
+
+Absolutely no text, no numbers, no words, no logos, no people, no UI screens.
+The background must be a single flat cream tone (#FFF9F3) edge to edge.
