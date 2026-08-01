@@ -4,7 +4,7 @@ import WaitlistCta from "./WaitlistCta.astro";
 
 const flowSteps = [
   {
-    icon: "lucide:sliders-horizontal",
+    icon: "currency-tag",
     title: "Mandate set",
     detail: "Task, spend ceiling, merchants, expiry",
     state: "done",
@@ -16,19 +16,19 @@ const flowSteps = [
     state: "done",
   },
   {
-    icon: "lucide:shield-check",
+    icon: "guard-badge",
     title: "Rules checked",
     detail: "Limits, merchant scope, credential status",
     state: "done",
   },
   {
-    icon: "lucide:user-check",
+    icon: "fingerprint",
     title: "Your approval",
     detail: "Always before payment",
     state: "current",
   },
   {
-    icon: "lucide:receipt-text",
+    icon: "money-report",
     title: "Paid, with a receipt",
     detail: "Verify, dispute — or revoke the mandate",
     state: "next",
@@ -58,21 +58,21 @@ const flowSteps = [
     <div class="agentic-copy">
       <dl class="agentic-points">
         <div>
-          <dt><Icon name="lucide:sliders-horizontal" aria-hidden="true" size={18} /> One task at a time</dt>
+          <dt><Icon name="currency-tag" aria-hidden="true" size={21} /> One task at a time</dt>
           <dd>Give your AI agent a scoped mandate — the task, a spend ceiling, the merchants it can use and when it expires.</dd>
         </div>
         <div>
-          <dt><Icon name="lucide:user-check" aria-hidden="true" size={18} /> Your approval, always</dt>
+          <dt><Icon name="fingerprint" aria-hidden="true" size={21} /> Your approval, always</dt>
           <dd>The agent pauses before money moves. Nothing is paid until you say so.</dd>
         </div>
         <div>
-          <dt><Icon name="lucide:receipt-text" aria-hidden="true" size={18} /> A receipt you can act on</dt>
+          <dt><Icon name="money-report" aria-hidden="true" size={21} /> A receipt you can act on</dt>
           <dd>Every action returns a clear, signed record — and a mandate you can revoke at any time.</dd>
         </div>
       </dl>
 
       <p class="agentic-proof">
-        <Icon name="lucide:shield-check" aria-hidden="true" size={18} />
+        <Icon name="shield" aria-hidden="true" size={19} />
         Authority you can see, limit and take back.
       </p>
 
@@ -97,7 +97,7 @@ const flowSteps = [
         <ol class="agent-flow">
           {flowSteps.map((step) => (
             <li data-state={step.state}>
-              <span class="agent-flow__icon"><Icon name={step.icon} size={16} /></span>
+              <span class="agent-flow__icon"><Icon name={step.icon} size={18} /></span>
               <span class="agent-flow__copy">
                 <strong>{step.title}</strong>
                 <small>{step.detail}</small>

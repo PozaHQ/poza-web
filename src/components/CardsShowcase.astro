@@ -5,33 +5,33 @@ import WaitlistCta from "./WaitlistCta.astro";
 const cardStories = [
   {
     id: "subscriptions",
-    icon: "lucide:repeat-2",
+    icon: "exchange",
     badge: "Virtual card",
     title: "Global subscriptions",
     number: "4829",
     cadence: "Renews monthly",
     accent: "#0e6977",
     rules: [
-      { icon: "lucide:gauge", label: "Monthly limit", value: "$250" },
-      { icon: "lucide:store", label: "Merchant lock", value: "Streaming & software" },
-      { icon: "lucide:wifi", label: "Usage", value: "Online only" },
-      { icon: "lucide:shield-check", label: "Security", value: "3DS when required" },
+      { icon: "calc", label: "Monthly limit", value: "$250" },
+      { icon: "pos-terminal", label: "Merchant lock", value: "Streaming & software" },
+      { icon: "secure-web", label: "Usage", value: "Online only" },
+      { icon: "secure-pay", label: "Security", value: "3DS when required" },
     ],
     note: "Keep recurring services on their own card. Freeze it without interrupting everyday spending.",
   },
   {
     id: "single-use",
-    icon: "lucide:ticket-check",
+    icon: "currency-tag",
     badge: "Single-use",
     title: "One secure checkout",
     number: "1704",
     cadence: "One successful payment",
     accent: "#bf6d38",
     rules: [
-      { icon: "lucide:circle-dollar-sign", label: "Spend ceiling", value: "$120 total" },
-      { icon: "lucide:hash", label: "Transaction count", value: "One successful debit" },
-      { icon: "lucide:store", label: "Merchant lock", value: "Selected merchant" },
-      { icon: "lucide:shield-off", label: "After payment", value: "Stops automatically" },
+      { icon: "dollar", label: "Spend ceiling", value: "$120 total" },
+      { icon: "check-note", label: "Transaction count", value: "One successful debit" },
+      { icon: "pos-terminal", label: "Merchant lock", value: "Selected merchant" },
+      { icon: "lock", label: "After payment", value: "Stops automatically" },
     ],
     note: "Create card details for one purchase, then prevent the card from being used again.",
   },
@@ -44,9 +44,9 @@ const cardStories = [
     cadence: "Active for your trip",
     accent: "#39785f",
     rules: [
-      { icon: "lucide:gauge", label: "Trip limit", value: "$1,200" },
-      { icon: "lucide:circle-dollar-sign", label: "Currencies", value: "USD, EUR & GBP" },
-      { icon: "lucide:globe-2", label: "Usage", value: "International" },
+      { icon: "calc", label: "Trip limit", value: "$1,200" },
+      { icon: "money-coins", label: "Currencies", value: "USD, EUR & GBP" },
+      { icon: "world-secure", label: "Usage", value: "International" },
       { icon: "lucide:calendar-range", label: "Active dates", value: "12-28 September" },
     ],
     note: "Set the currencies, locations and dates before you leave. Physical and wallet support depends on the card programme.",
@@ -60,10 +60,10 @@ const cardStories = [
     cadence: "One approved task",
     accent: "#735d8f",
     rules: [
-      { icon: "lucide:list-checks", label: "Task scope", value: "Book an approved flight" },
-      { icon: "lucide:gauge", label: "Spend ceiling", value: "$650 all-time" },
+      { icon: "currency-tag", label: "Task scope", value: "Book an approved flight" },
+      { icon: "calc", label: "Spend ceiling", value: "$650 all-time" },
       { icon: "lucide:plane", label: "Merchant scope", value: "Airlines only" },
-      { icon: "lucide:user-check", label: "Human checkpoint", value: "Always before payment" },
+      { icon: "fingerprint", label: "Human checkpoint", value: "Always before payment" },
     ],
     note: "Future Poza agents follow a scoped mandate, pause for approval and return a receipt you can verify or revoke.",
   },
@@ -159,7 +159,7 @@ const cardStories = [
           <dl class="rule-list">
             {story.rules.map((rule) => (
               <div>
-                <dt><Icon name={rule.icon} aria-hidden="true" size={19} />{rule.label}</dt>
+                <dt><Icon name={rule.icon} aria-hidden="true" size={21} />{rule.label}</dt>
                 <dd>{rule.value}</dd>
               </div>
             ))}
