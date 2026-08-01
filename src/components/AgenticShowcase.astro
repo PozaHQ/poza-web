@@ -10,7 +10,7 @@ const flowSteps = [
     state: "done",
   },
   {
-    icon: "lucide:bot",
+    icon: "agent-network",
     title: "Agent prepares the order",
     detail: "Options found within your rules",
     state: "done",
@@ -41,7 +41,7 @@ const flowSteps = [
 
   <header class="container agentic-showcase__intro">
     <p class="section-label agentic-showcase__label">
-      <Icon name="lucide:bot" aria-hidden="true" size={15} />
+      <Icon name="agent-network" aria-hidden="true" size={30} />
       Agentic payments &amp; commerce
     </p>
     <div class="agentic-showcase__headline">
@@ -58,21 +58,21 @@ const flowSteps = [
     <div class="agentic-copy">
       <dl class="agentic-points">
         <div>
-          <dt><Icon name="currency-tag" aria-hidden="true" size={21} /> One task at a time</dt>
+          <dt><Icon name="currency-tag" aria-hidden="true" size={42} /> One task at a time</dt>
           <dd>Give your AI agent a scoped mandate — the task, a spend ceiling, the merchants it can use and when it expires.</dd>
         </div>
         <div>
-          <dt><Icon name="fingerprint" aria-hidden="true" size={21} /> Your approval, always</dt>
+          <dt><Icon name="fingerprint" aria-hidden="true" size={42} /> Your approval, always</dt>
           <dd>The agent pauses before money moves. Nothing is paid until you say so.</dd>
         </div>
         <div>
-          <dt><Icon name="money-report" aria-hidden="true" size={21} /> A receipt you can act on</dt>
+          <dt><Icon name="money-report" aria-hidden="true" size={42} /> A receipt you can act on</dt>
           <dd>Every action returns a clear, signed record — and a mandate you can revoke at any time.</dd>
         </div>
       </dl>
 
       <p class="agentic-proof">
-        <Icon name="shield" aria-hidden="true" size={19} />
+        <Icon name="shield" aria-hidden="true" size={38} />
         Authority you can see, limit and take back.
       </p>
 
@@ -83,7 +83,7 @@ const flowSteps = [
       <div class="mandate-console" aria-hidden="true">
         <div class="mandate-card">
           <header class="mandate-card__top">
-            <span><Icon name="lucide:sparkles" size={15} /> Ask Poza</span>
+            <span><Icon name="diamond" size={24} /> Ask Poza</span>
             <span class="mandate-card__badge">Revocable</span>
           </header>
           <p class="mandate-card__task">"Book my Nairobi flight for under $650."</p>
@@ -97,7 +97,7 @@ const flowSteps = [
         <ol class="agent-flow">
           {flowSteps.map((step) => (
             <li data-state={step.state}>
-              <span class="agent-flow__icon"><Icon name={step.icon} size={18} /></span>
+              <span class="agent-flow__icon"><Icon name={step.icon} size={30} /></span>
               <span class="agent-flow__copy">
                 <strong>{step.title}</strong>
                 <small>{step.detail}</small>
@@ -243,7 +243,7 @@ const flowSteps = [
   .agentic-points dt {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
     font-size: 0.76rem;
     font-weight: 800;
   }
@@ -251,7 +251,7 @@ const flowSteps = [
   .agentic-points dt :global(svg) { flex: none; color: #d6a85a; }
 
   .agentic-points dd {
-    margin: 0 0 0 28px;
+    margin: 0 0 0 56px;
     color: rgba(255, 249, 243, 0.5);
     font-size: 0.7rem;
     line-height: 1.6;
@@ -394,7 +394,7 @@ const flowSteps = [
   .agent-flow li {
     position: relative;
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr) auto;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
     align-items: center;
     gap: 14px;
     padding: 13px 0;
@@ -403,9 +403,9 @@ const flowSteps = [
   .agent-flow li:not(:last-child)::before {
     content: "";
     position: absolute;
-    top: 44px;
-    bottom: -8px;
-    left: 17px;
+    top: 72px;
+    bottom: -6px;
+    left: 27px;
     width: 2px;
     background: repeating-linear-gradient(
       180deg,
@@ -430,8 +430,8 @@ const flowSteps = [
   .agent-flow__icon {
     position: relative;
     z-index: 1;
-    width: 36px;
-    height: 36px;
+    width: 56px;
+    height: 56px;
     display: grid;
     place-items: center;
     border: 1px solid rgba(134, 200, 74, 0.55);
@@ -548,9 +548,9 @@ const flowSteps = [
     .agentic-stage { margin-top: 52px; padding: 54px 0; }
     .mandate-card { padding: 18px; }
     .mandate-card__task { font-size: 1.1rem; }
-    .agent-flow li { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 11px 0; }
-    .agent-flow__icon { width: 30px; height: 30px; }
-    .agent-flow li:not(:last-child)::before { top: 38px; left: 14px; }
+    .agent-flow li { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; padding: 11px 0; }
+    .agent-flow__icon { width: 44px; height: 44px; }
+    .agent-flow li:not(:last-child)::before { top: 58px; left: 21px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
