@@ -361,7 +361,7 @@ p {
   isolation: isolate;
   overflow: hidden;
   color: #fff;
-  background: var(--poza-dark) url("/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.png") center / cover no-repeat;
+  background: var(--poza-dark);
 }
 
 .outlook-background,

@@ -13,6 +13,7 @@
     "@iconify-json/lucide": "^1.2.120",
     "@iconify-json/simple-icons": "^1.2.92",
     "astro-icon": "^1.1.5",
+    "compression": "^1.8.1",
     "express": "^5.2.1",
     "resend": "^6.16.0",
     "three": "^0.185.1",

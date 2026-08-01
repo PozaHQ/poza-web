@@ -1,4 +1,5 @@
 import express from "express";
+import compression from "compression";
 import { Resend } from "resend";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -14,6 +15,7 @@ const resendApiKey = process.env.POZA_RESEND_API_KEY ?? process.env.RESEND_API_K
 const resend = resendApiKey ? new Resend(resendApiKey) : undefined;
 
 app.disable("x-powered-by");
+app.use(compression());
 app.use(express.json({ limit: "16kb" }));
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 
