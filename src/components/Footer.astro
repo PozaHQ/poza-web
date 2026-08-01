@@ -15,7 +15,9 @@ const socialLinks = [
     <p>
       <strong>Poza is a financial technology company, not a bank.</strong>
       Product availability varies by location and eligibility. Investing
-      involves risk.
+      involves risk. Card services are provided through licensed partners;
+      cardholder data is processed by PCI DSS compliant providers and Poza
+      never stores full card numbers.
     </p>
   </div>
 </aside>
@@ -49,6 +51,13 @@ const socialLinks = [
       ))}
     </nav>
 
-    <p class="footer-meta">© {new Date().getFullYear()} Poza. All rights reserved.</p>
+    <div class="footer-meta">
+      <p>© {new Date().getFullYear()} Poza. All rights reserved.</p>
+      <nav class="footer-resources" aria-label="Site resources">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">Developers</a>
+      </nav>
+    </div>
   </div>
 </footer>

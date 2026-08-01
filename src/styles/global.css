@@ -207,6 +207,84 @@ a {
   transform: translateY(-1px);
 }
 
+.header-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 38px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  border: 1px solid rgba(246, 240, 229, 0.5);
+  border-radius: 6px;
+  background: rgba(9, 26, 34, 0.44);
+  cursor: pointer;
+  backdrop-filter: blur(9px);
+}
+
+.nav-toggle span {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: #f2ede2;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.nav-toggle--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle--open span:nth-child(2) { opacity: 0; }
+.nav-toggle--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-nav {
+  width: min(1360px, calc(100% - 48px));
+  display: grid;
+  gap: 0;
+  margin: 14px auto 0;
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 249, 243, 0.16);
+  border-radius: 10px;
+  background: rgba(9, 26, 34, 0.92);
+  box-shadow: 0 30px 70px rgba(1, 15, 22, 0.45);
+  backdrop-filter: blur(18px);
+  pointer-events: auto;
+}
+
+.mobile-nav[hidden] {
+  display: none;
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 2px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.mobile-nav a:not(:first-child) {
+  border-top: 1px solid rgba(255, 249, 243, 0.1);
+}
+
+.mobile-nav__cta {
+  justify-content: center;
+  margin: 10px 0 8px;
+  border: 1px solid rgba(246, 240, 229, 0.9);
+  border-radius: 6px;
+  color: #173039 !important;
+  background: #f2ede2;
+  font-weight: 700;
+}
+
 .provider-disclosure {
   padding: 18px 0;
   color: rgba(20, 33, 43, 0.72);
@@ -305,8 +383,37 @@ a {
 .footer-meta {
   grid-column: 1 / -1;
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
   padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-meta p {
+  margin: 0;
+}
+
+.footer-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-resources a {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.76rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.24);
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+.footer-resources a:hover,
+.footer-resources a:focus-visible {
+  color: #fff;
 }
 
 .visually-hidden {
@@ -842,6 +949,10 @@ p {
 
   .primary-nav {
     display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
   }
 
   .outlook-copy {

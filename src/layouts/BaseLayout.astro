@@ -12,6 +12,34 @@ const {
   title = "Poza | Money, rebuilt for what comes next",
   description = "A more reliable way to hold, spend, and grow across borders, with controls designed for you and the AI agents you authorize.",
 } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://poza.co");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogImageUrl = new URL("/assets/generated/og-social-card.png", siteUrl).href;
+
+const organizationSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Poza",
+  url: siteUrl.href,
+  logo: new URL("/assets/brand/app-icon-foreground.png", siteUrl).href,
+  description:
+    "Money app for globally connected Africans: multi-currency accounts, cards with rules, fractional investing, and scoped AI-agent payments with human approval.",
+  sameAs: [
+    "https://x.com/PozaHQ",
+    "https://www.linkedin.com/company/PozaHQ",
+    "https://github.com/PozaHQ",
+    "https://www.facebook.com/PozaHQ",
+    "https://www.instagram.com/PozaHQ",
+  ],
+});
+
+const navLinks = [
+  { href: "#cards", label: "Cards" },
+  { href: "#payments", label: "Payments" },
+  { href: "#invest", label: "Investing" },
+  { href: "#agentic", label: "AI agents" },
+];
 ---
 
 <!doctype html>
@@ -21,13 +49,24 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FFF9F3" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
     <link rel="preload" as="image" href="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.avif" type="image/avif" fetchpriority="high" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/assets/generated/og-social-card.png" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1693" />
+    <meta property="og:image:height" content="929" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Poza" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@PozaHQ" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={organizationSchema} />
     <title>{title}</title>
   </head>
   <body>
@@ -63,16 +102,30 @@ const {
             <span>Poza</span>
           </a>
           <nav class="primary-nav" aria-label="Primary navigation">
-            <a href="#cards">Cards</a>
-            <a href="#payments">Payments</a>
-            <a href="#invest">Investing</a>
-            <a href="#agentic">AI agents</a>
+            {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
             <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} /></a>
           </nav>
-          <a class="header-cta" href="#waitlist">
-            Get early access
-          </a>
+          <div class="header-actions">
+            <a class="header-cta" href="#waitlist">
+              Get early access
+            </a>
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+              aria-label="Open menu"
+              data-nav-toggle
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden data-mobile-nav>
+          {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+          <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} /></a>
+          <a class="mobile-nav__cta" href="#waitlist">Get early access</a>
+        </nav>
       </header>
       <slot />
       <Footer />
@@ -99,6 +152,24 @@ const {
         }
         // Never trap the page behind the loader if the globe fails.
         window.setTimeout(finish, 7000);
+      }
+
+      const navToggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+      const mobileNav = document.querySelector<HTMLElement>("[data-mobile-nav]");
+      if (navToggle && mobileNav) {
+        const setOpen = (open: boolean) => {
+          mobileNav.hidden = !open;
+          navToggle.setAttribute("aria-expanded", String(open));
+          navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          navToggle.classList.toggle("nav-toggle--open", open);
+        };
+        navToggle.addEventListener("click", () => setOpen(mobileNav.hidden));
+        mobileNav.addEventListener("click", (event) => {
+          if ((event.target as HTMLElement).closest("a")) setOpen(false);
+        });
+        window.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !mobileNav.hidden) setOpen(false);
+        });
       }
     </script>
   </body>
