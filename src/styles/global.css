@@ -1192,3 +1192,118 @@ p {
     display: none;
   }
 }
+
+/* Legal / terms pages */
+.site-header--legal {
+  position: relative;
+  padding: 22px 0 0;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.site-header--legal .site-logo span {
+  color: var(--poza-dark);
+  text-shadow: none;
+}
+
+.site-header--legal .site-logo img {
+  filter: none;
+}
+
+.site-header--legal .primary-nav a {
+  color: rgba(20, 33, 43, 0.78);
+}
+
+.site-header--legal .primary-nav a:hover,
+.site-header--legal .primary-nav a:focus-visible {
+  color: var(--poza-dark);
+}
+
+.site-header--legal .nav-toggle span {
+  background: var(--poza-dark);
+}
+
+.site-shell--legal .mobile-nav {
+  background: #fff9f3;
+  border-color: rgba(14, 42, 54, 0.1);
+}
+
+.site-shell--legal .mobile-nav a {
+  color: var(--poza-dark);
+}
+
+.legal-page {
+  padding: 28px 0 96px;
+}
+
+.legal-page__inner {
+  width: min(760px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.legal-kicker {
+  margin: 0 0 10px;
+  color: var(--poza-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.legal-page h1 {
+  margin: 0;
+  color: var(--poza-dark);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.legal-updated {
+  margin: 12px 0 28px;
+  color: rgba(20, 33, 43, 0.55);
+  font-size: 0.92rem;
+}
+
+.legal-page h2 {
+  margin: 34px 0 12px;
+  color: var(--poza-dark);
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.legal-page p,
+.legal-page li {
+  color: rgba(20, 33, 43, 0.82);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.legal-page p {
+  margin: 0 0 14px;
+}
+
+.legal-page ul {
+  margin: 0 0 14px;
+  padding-left: 1.2rem;
+}
+
+.legal-page li + li {
+  margin-top: 8px;
+}
+
+.legal-page a {
+  color: var(--poza-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(14, 90, 110, 0.35);
+  text-underline-offset: 3px;
+}
+
+.legal-note {
+  margin-top: 36px !important;
+  padding-top: 22px;
+  border-top: 1px solid rgba(14, 42, 54, 0.1);
+  color: rgba(20, 33, 43, 0.58) !important;
+  font-size: 0.92rem !important;
+}

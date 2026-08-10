@@ -6,11 +6,14 @@ import { Icon } from "astro-icon/components";
 interface Props {
   title?: string;
   description?: string;
+  /** Light prose pages (Terms) without the marketing hero header treatment. */
+  variant?: "marketing" | "legal";
 }
 
 const {
   title = "Poza | Money, rebuilt for what comes next",
   description = "A more reliable way to hold, spend, and grow across borders, with controls designed for you and the AI agents you authorize.",
+  variant = "marketing",
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://poza.co");
@@ -48,7 +51,7 @@ const navLinks = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#FFF9F3" />
+    <meta name="theme-color" content={variant === "legal" ? "#FFF9F3" : "#FFF9F3"} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
@@ -89,12 +92,16 @@ const navLinks = [
         }
       </style>
     </noscript>
-    <div class="site-shell">
-      <header class="site-header">
+    <div class:list={["site-shell", variant === "legal" && "site-shell--legal"]}>
+      <header class:list={["site-header", variant === "legal" && "site-header--legal"]}>
         <div class="container site-header__inner">
           <a class="site-logo" href="/" aria-label="Poza home">
             <img
-              src="/assets/brand/app-icon-foreground-white.png"
+              src={
+                variant === "legal"
+                  ? "/assets/brand/app-icon-foreground.png"
+                  : "/assets/brand/app-icon-foreground-white.png"
+              }
               alt=""
               width="64"
               height="64"
@@ -102,11 +109,27 @@ const navLinks = [
             <span>Poza</span>
           </a>
           <nav class="primary-nav" aria-label="Primary navigation">
-            {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-            <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} /></a>
+            {variant === "legal" ? (
+              <>
+                <a href="/#cards">Cards</a>
+                <a href="/#payments">Payments</a>
+                <a href="/#invest">Investing</a>
+                <a href="/#agentic">AI agents</a>
+                <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                  Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+                </a>
+              </>
+            ) : (
+              <>
+                {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+                <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                  Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+                </a>
+              </>
+            )}
           </nav>
           <div class="header-actions">
-            <a class="header-cta" href="#waitlist">
+            <a class="header-cta" href={variant === "legal" ? "/#waitlist" : "#waitlist"}>
               Get early access
             </a>
             <button
@@ -122,9 +145,26 @@ const navLinks = [
           </div>
         </div>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden data-mobile-nav>
-          {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-          <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} /></a>
-          <a class="mobile-nav__cta" href="#waitlist">Get early access</a>
+          {variant === "legal" ? (
+            <>
+              <a href="/#cards">Cards</a>
+              <a href="/#payments">Payments</a>
+              <a href="/#invest">Investing</a>
+              <a href="/#agentic">AI agents</a>
+              <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+              </a>
+              <a class="mobile-nav__cta" href="/#waitlist">Get early access</a>
+            </>
+          ) : (
+            <>
+              {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+              <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+              </a>
+              <a class="mobile-nav__cta" href="#waitlist">Get early access</a>
+            </>
+          )}
         </nav>
       </header>
       <slot />
