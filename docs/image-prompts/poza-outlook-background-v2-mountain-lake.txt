@@ -1,0 +1,19 @@
+Create a cinematic, photorealistic wide website hero background for Poza, a quietly premium African financial technology company.
+
+Scene: an expansive Southern African mountain lake at first light. The viewpoint is low and close to still water, looking across a broad valley toward layered blue-grey mountain ranges. The lake reflects a pale cream-blue dawn sky. Indigenous grasses, reeds, fynbos, and dark rounded stones frame the lower and side edges. A few small warm-orange and fresh-green botanical accents may appear naturally in the vegetation.
+
+Composition requirements:
+- 3:2 landscape composition intended for a full-bleed desktop hero.
+- No pavilion, roof, walls, windows, buildings, or architectural frame.
+- Keep the left half calm and low-detail for a large white HTML headline and supporting copy.
+- Keep the right-center visually open for a tall smartphone product overlay in HTML/CSS.
+- Include a broad, dark, matte stone shelf or natural rock plane across the lower foreground so the overlaid phone appears grounded rather than floating.
+- Place the distant mountain horizon below the vertical midpoint, preserving generous quiet sky behind the navigation and headline.
+- Add atmospheric depth through restrained morning mist between mountain layers, not through blur over the whole image.
+- Premium editorial landscape photography, believable natural light, subtle film grain, crisp but not over-sharpened.
+- Warm cream dawn light balanced with deep teal and charcoal shadows; understated, credible, and calm.
+- The environment should feel recognizably Southern African through the highland landscape and indigenous vegetation, but never touristy, stereotypical, rustic, safari-themed, or like generic Swiss alpine scenery.
+
+Do not include people, chairs, desks, laptops, phones, screens, logos, text, currency symbols, UI, floating objects, city skyline, houses, luxury-resort cues, roads, vehicles, boats, wildlife, or identifiable commercial branding. This must be an original Poza environment, not an imitation of another fintech campaign.
+
+No gradients, surreal geometry, cyberpunk, neon, purple cast, floating coins, crypto imagery, generic office stock photography, illustration, or baked-in interface elements. Output only the finished bitmap background.

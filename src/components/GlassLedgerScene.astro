@@ -1,0 +1,551 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  scene: "keep" | "move" | "follow";
+}
+
+const { scene } = Astro.props;
+---
+
+<div class:list={["glass-scene", `glass-scene--${scene}`]} aria-hidden="true">
+  <div class="glass-scene__mesh"></div>
+  <div class="glass-scene__halo"></div>
+
+  {scene === "keep" && (
+    <div class="account-layers">
+      <div class="account-sheet account-sheet--details">
+        <span class="sheet-kicker">Account details</span>
+        <span class="detail-line detail-line--long"></span>
+        <span class="detail-line"></span>
+        <span class="sheet-note">Ready when eligible</span>
+      </div>
+
+      <div class="account-sheet account-sheet--usd">
+        <div class="account-sheet__topline">
+          <span class="currency-mark currency-mark--usd">$</span>
+          <span>USD account</span>
+          <Icon name="lucide:more-horizontal" size={18} />
+        </div>
+        <div class="account-sheet__balance">
+          <small>Internationally useful</small>
+          <strong>When eligible</strong>
+        </div>
+        <div class="account-sheet__footer">
+          <span>Receive</span><span>Send</span><span>Convert</span>
+        </div>
+      </div>
+
+      <div class="account-sheet account-sheet--zar">
+        <div class="account-sheet__topline">
+          <span class="currency-mark">R</span>
+          <span>ZAR account</span>
+          <span class="account-state"><i></i> Available</span>
+        </div>
+        <div class="account-sheet__balance">
+          <small>Your money, clearly placed</small>
+          <strong>Ready to use</strong>
+        </div>
+        <div class="account-sheet__footer">
+          <span><Icon name="lucide:arrow-down-left" size={15} /> Receive</span>
+          <span><Icon name="lucide:send" size={15} /> Send</span>
+          <span><Icon name="lucide:repeat-2" size={15} /> Convert</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {scene === "move" && (
+    <div class="route-composition">
+      <div class="route-account route-account--origin">
+        <span class="route-account__mark">R</span>
+        <span><small>From</small><strong>ZAR account</strong></span>
+      </div>
+
+      <div class="route-line">
+        <span class="route-line__track"></span>
+        <span class="route-node route-node--start"><i></i><small>Started</small></span>
+        <span class="route-node route-node--checked"><i><Icon name="lucide:check" size={11} /></i><small>Checked</small></span>
+        <span class="route-node route-node--transit"><i></i><small>In transit</small></span>
+        <span class="route-node route-node--received"><i></i><small>Received</small></span>
+        <span class="route-token"><Icon name="lucide:arrow-up-right" size={20} /></span>
+      </div>
+
+      <div class="route-account route-account--recipient">
+        <span class="route-account__mark route-account__mark--recipient"><Icon name="lucide:building-2" size={18} /></span>
+        <span><small>To</small><strong>Nairobi Studio</strong></span>
+        <span class="route-account__amount">Recipient</span>
+      </div>
+
+      <div class="route-caption">
+        <span><Icon name="lucide:shield-check" size={16} /> Route confirmed</span>
+        <span>Next update visible</span>
+      </div>
+    </div>
+  )}
+
+  {scene === "follow" && (
+    <div class="receipt-stack">
+      <article class="glass-receipt glass-receipt--review">
+        <span class="receipt-icon receipt-icon--review"><Icon name="lucide:shield-alert" size={18} /></span>
+        <span class="receipt-copy"><small>Incoming payment</small><strong>Needs attention</strong></span>
+        <span class="receipt-status receipt-status--review">Review</span>
+      </article>
+
+      <article class="glass-receipt glass-receipt--pending">
+        <span class="receipt-icon receipt-icon--pending"><Icon name="lucide:send" size={18} /></span>
+        <span class="receipt-copy"><small>Cross-border transfer</small><strong>Moving to recipient</strong></span>
+        <span class="receipt-status receipt-status--pending">In progress</span>
+        <span class="receipt-progress"><i></i></span>
+      </article>
+
+      <article class="glass-receipt glass-receipt--complete">
+        <span class="receipt-icon receipt-icon--complete"><Icon name="lucide:arrow-down-left" size={18} /></span>
+        <span class="receipt-copy"><small>Account funding</small><strong>Funds available</strong></span>
+        <span class="receipt-status receipt-status--complete"><Icon name="lucide:check" size={12} /> Complete</span>
+      </article>
+
+      <div class="receipt-proof">
+        <Icon name="lucide:receipt-text" size={17} />
+        <span><small>A clear record</small><strong>What happened. What comes next.</strong></span>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .glass-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    overflow: hidden;
+    color: #fff9f3;
+    isolation: isolate;
+  }
+
+  .glass-scene__mesh,
+  .glass-scene__halo {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .glass-scene__mesh {
+    inset: 7% 4%;
+    z-index: -2;
+    opacity: 0.34;
+    background:
+      linear-gradient(120deg, transparent 49.6%, rgba(236, 238, 240, 0.12) 50%, transparent 50.4%) 0 0 / 88px 76px,
+      linear-gradient(60deg, transparent 49.6%, rgba(236, 238, 240, 0.08) 50%, transparent 50.4%) 0 0 / 88px 76px;
+    mask-image: radial-gradient(circle at center, #000, transparent 72%);
+  }
+
+  .glass-scene__halo {
+    top: 9%;
+    left: 18%;
+    z-index: -1;
+    width: 64%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(214, 168, 90, 0.2);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 70px rgba(14, 90, 110, 0.06),
+      0 0 0 140px rgba(240, 106, 42, 0.025);
+  }
+
+  .account-layers,
+  .route-composition,
+  .receipt-stack {
+    position: absolute;
+    inset: 0;
+  }
+
+  .account-sheet {
+    position: absolute;
+    left: 50%;
+    width: min(76%, 460px);
+    min-height: 246px;
+    padding: 26px;
+    border: 1px solid rgba(255, 249, 243, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 38%),
+      rgba(8, 40, 52, 0.68);
+    box-shadow: 0 38px 80px rgba(1, 15, 22, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(22px) saturate(125%);
+    transform-origin: 50% 100%;
+  }
+
+  .account-sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.12) 42%, transparent 58%);
+    transform: translateX(-80%);
+    animation: glass-sheen 7s 1.2s infinite ease-in-out;
+  }
+
+  .account-sheet--details {
+    top: 11%;
+    color: rgba(255, 249, 243, 0.5);
+    background: rgba(8, 32, 42, 0.36);
+    transform: translateX(-50%) scale(0.82) rotate(-5deg);
+  }
+
+  .account-sheet--usd {
+    top: 24%;
+    transform: translateX(-50%) scale(0.91) rotate(3.5deg);
+  }
+
+  .account-sheet--zar {
+    top: 38%;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.19), transparent 38%),
+      linear-gradient(135deg, rgba(14, 90, 110, 0.86), rgba(7, 41, 54, 0.88));
+    transform: translateX(-50%) rotate(-1deg);
+  }
+
+  .sheet-kicker,
+  .sheet-note {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 750;
+  }
+
+  .detail-line {
+    width: 46%;
+    height: 7px;
+    display: block;
+    margin-top: 18px;
+    border-radius: 8px;
+    background: rgba(255, 249, 243, 0.12);
+  }
+
+  .detail-line--long { width: 76%; margin-top: 34px; }
+  .sheet-note { margin-top: 34px; color: rgba(255, 249, 243, 0.32); }
+
+  .account-sheet__topline,
+  .account-sheet__footer {
+    display: flex;
+    align-items: center;
+  }
+
+  .account-sheet__topline {
+    gap: 10px;
+    font-size: 0.76rem;
+    font-weight: 750;
+  }
+
+  .account-sheet__topline > :global(svg) { margin-left: auto; color: rgba(255, 249, 243, 0.48); }
+
+  .currency-mark,
+  .route-account__mark,
+  .receipt-icon {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .currency-mark {
+    width: 34px;
+    height: 34px;
+    color: #0e2a36;
+    background: #f06a2a;
+    font-size: 0.8rem;
+    font-weight: 850;
+  }
+
+  .currency-mark--usd { background: #d6a85a; }
+
+  .account-state {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(255, 249, 243, 0.66);
+    font-size: 0.62rem;
+  }
+
+  .account-state i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #86c84a;
+    box-shadow: 0 0 0 4px rgba(134, 200, 74, 0.12);
+  }
+
+  .account-sheet__balance { margin-top: 48px; }
+  .account-sheet__balance small { display: block; color: rgba(255, 249, 243, 0.54); font-size: 0.67rem; }
+  .account-sheet__balance strong {
+    display: block;
+    margin-top: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.3rem, 5vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .account-sheet__footer {
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 37px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 249, 243, 0.14);
+    color: rgba(255, 249, 243, 0.66);
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+
+  .account-sheet__footer span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .route-composition { display: grid; place-items: center; }
+
+  .route-account {
+    position: absolute;
+    z-index: 2;
+    width: min(60%, 360px);
+    min-height: 92px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 249, 243, 0.18);
+    border-radius: 8px;
+    background: rgba(8, 39, 51, 0.65);
+    box-shadow: 0 24px 70px rgba(1, 15, 22, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(120%);
+  }
+
+  .route-account--origin { top: 11%; left: 8%; }
+  .route-account--recipient { right: 7%; bottom: 12%; }
+
+  .route-account__mark {
+    width: 44px;
+    height: 44px;
+    color: #0e2a36;
+    background: #f06a2a;
+    font-weight: 850;
+  }
+
+  .route-account__mark--recipient { color: #fff9f3; background: #0e5a6e; }
+  .route-account span:nth-child(2) { min-width: 0; display: grid; gap: 4px; }
+  .route-account small { color: rgba(255, 249, 243, 0.45); font-size: 0.58rem; }
+  .route-account strong { overflow: hidden; font-size: 0.76rem; text-overflow: ellipsis; white-space: nowrap; }
+  .route-account__amount { color: rgba(255, 249, 243, 0.68); font-size: 0.67rem; font-weight: 750; }
+
+  .route-line {
+    position: absolute;
+    top: 29%;
+    left: 20%;
+    width: 63%;
+    height: 48%;
+    transform: rotate(27deg);
+  }
+
+  .route-line__track {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #f06a2a 0 28%, #d6a85a 54%, rgba(255, 249, 243, 0.15) 54% 100%);
+    box-shadow: 0 0 20px rgba(214, 168, 90, 0.15);
+  }
+
+  .route-node {
+    position: absolute;
+    top: calc(50% - 7px);
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+  }
+
+  .route-node i {
+    width: 14px;
+    height: 14px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #0e2a36;
+    border-radius: 50%;
+    background: #f06a2a;
+    box-shadow: 0 0 0 3px rgba(240, 106, 42, 0.16);
+  }
+
+  .route-node small {
+    color: rgba(255, 249, 243, 0.46);
+    font-size: 0.55rem;
+    font-style: normal;
+    white-space: nowrap;
+    transform: rotate(-27deg);
+  }
+
+  .route-node--start { left: -1%; }
+  .route-node--checked { left: 28%; }
+  .route-node--transit { left: 56%; }
+  .route-node--received { right: -1%; }
+  .route-node--checked i { color: #0e2a36; background: #d6a85a; box-shadow: 0 0 0 3px rgba(214, 168, 90, 0.15); }
+  .route-node--transit i { border: 4px solid #d6a85a; background: #0e2a36; box-shadow: 0 0 0 5px rgba(214, 168, 90, 0.12); }
+  .route-node--received i { border-color: rgba(255, 249, 243, 0.3); background: #0e2a36; box-shadow: none; }
+
+  .route-token {
+    position: absolute;
+    top: calc(50% - 24px);
+    left: 48%;
+    z-index: 3;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 249, 243, 0.36);
+    border-radius: 50%;
+    color: #0e2a36;
+    background: radial-gradient(circle at 34% 26%, #f7c189, #f06a2a 68%);
+    box-shadow: 0 15px 30px rgba(240, 106, 42, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    animation: token-pulse 2.8s infinite ease-in-out;
+  }
+
+  .route-token :global(svg) { transform: rotate(-27deg); }
+
+  .route-caption {
+    position: absolute;
+    bottom: 6%;
+    left: 8%;
+    display: grid;
+    gap: 8px;
+    color: rgba(255, 249, 243, 0.42);
+    font-size: 0.6rem;
+  }
+
+  .route-caption span:first-child { display: flex; align-items: center; gap: 7px; color: rgba(255, 249, 243, 0.72); }
+  .route-caption :global(svg) { color: #86c84a; }
+
+  .receipt-stack { perspective: 900px; }
+
+  .glass-receipt {
+    position: absolute;
+    left: 50%;
+    width: min(78%, 480px);
+    min-height: 112px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid rgba(255, 249, 243, 0.18);
+    border-radius: 8px;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.13), transparent 42%),
+      rgba(7, 37, 49, 0.66);
+    box-shadow: 0 30px 70px rgba(1, 15, 22, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(20px) saturate(125%);
+  }
+
+  .glass-receipt--review { top: 13%; transform: translateX(-50%) translateZ(-80px) rotate(3deg) scale(0.9); opacity: 0.64; }
+  .glass-receipt--pending { top: 33%; z-index: 2; transform: translateX(-50%) rotate(-2deg); }
+  .glass-receipt--complete { top: 54%; transform: translateX(-50%) translateZ(-40px) rotate(1.4deg) scale(0.94); opacity: 0.82; }
+
+  .receipt-icon {
+    width: 44px;
+    height: 44px;
+    color: #0e2a36;
+  }
+
+  .receipt-icon--review { background: #f06a2a; }
+  .receipt-icon--pending { background: #d6a85a; }
+  .receipt-icon--complete { background: #86c84a; }
+  .receipt-copy { min-width: 0; display: grid; gap: 6px; }
+  .receipt-copy small { overflow: hidden; color: rgba(255, 249, 243, 0.45); font-size: 0.58rem; text-overflow: ellipsis; white-space: nowrap; }
+  .receipt-copy strong { font-size: 0.78rem; }
+
+  .receipt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.57rem;
+    font-weight: 800;
+  }
+
+  .receipt-status--review { color: #ef9c78; }
+  .receipt-status--pending { color: #e3bd72; }
+  .receipt-status--complete { color: #a9d982; }
+
+  .receipt-progress {
+    position: absolute;
+    right: 20px;
+    bottom: 13px;
+    left: 78px;
+    height: 2px;
+    overflow: hidden;
+    background: rgba(255, 249, 243, 0.1);
+  }
+
+  .receipt-progress i { width: 62%; height: 100%; display: block; background: linear-gradient(90deg, #f06a2a, #d6a85a); }
+
+  .receipt-proof {
+    position: absolute;
+    right: 10%;
+    bottom: 8%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 16px;
+    border: 1px solid rgba(214, 168, 90, 0.22);
+    border-radius: 8px;
+    color: #d6a85a;
+    background: rgba(8, 34, 44, 0.72);
+    box-shadow: 0 18px 40px rgba(1, 15, 22, 0.25);
+    backdrop-filter: blur(16px);
+  }
+
+  .receipt-proof span { display: grid; gap: 3px; }
+  .receipt-proof small { color: rgba(255, 249, 243, 0.4); font-size: 0.52rem; }
+  .receipt-proof strong { color: rgba(255, 249, 243, 0.76); font-size: 0.62rem; }
+
+  @keyframes glass-sheen {
+    0%, 70%, 100% { transform: translateX(-80%); }
+    84% { transform: translateX(95%); }
+  }
+
+  @keyframes token-pulse {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.04); }
+  }
+
+  @media (max-width: 640px) {
+    .glass-scene { min-height: 430px; }
+    .glass-scene__mesh { inset: 3%; }
+    .glass-scene__halo { top: 17%; left: 20%; width: 60%; box-shadow: 0 0 0 45px rgba(14, 90, 110, 0.06); }
+    .account-sheet { width: 82%; min-height: 196px; padding: 19px; }
+    .account-sheet--details { top: 8%; }
+    .account-sheet--usd { top: 20%; }
+    .account-sheet--zar { top: 33%; }
+    .account-sheet__balance { margin-top: 32px; }
+    .account-sheet__balance strong { font-size: 2.35rem; }
+    .account-sheet__footer { margin-top: 26px; gap: 8px; }
+    .account-sheet__footer span { font-size: 0.56rem; }
+    .route-account { width: 72%; min-height: 78px; grid-template-columns: 38px minmax(0, 1fr) auto; padding: 14px; }
+    .route-account__mark { width: 38px; height: 38px; }
+    .route-account__amount { display: none; }
+    .route-account--origin { top: 8%; left: 4%; }
+    .route-account--recipient { right: 4%; bottom: 12%; }
+    .route-line { top: 26%; left: 18%; width: 66%; height: 48%; }
+    .route-node small { display: none; }
+    .route-token { width: 42px; height: 42px; top: calc(50% - 21px); }
+    .route-caption { bottom: 2%; left: 4%; }
+    .glass-receipt { width: 88%; min-height: 91px; grid-template-columns: 38px minmax(0, 1fr) auto; padding: 15px; }
+    .receipt-icon { width: 38px; height: 38px; }
+    .glass-receipt--review { top: 9%; }
+    .glass-receipt--pending { top: 31%; }
+    .glass-receipt--complete { top: 53%; }
+    .receipt-proof { right: 5%; bottom: 5%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .account-sheet::after,
+    .route-token { animation: none; }
+  }
+</style>

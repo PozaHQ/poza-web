@@ -1,0 +1,10 @@
+Refine the attached Poza task-authorization mobile screen while preserving its current design, layout, typography, colors, spacing, wording, and overall visual quality.
+
+Make one focused correction only:
+- Remove the duplicated pair of outlined controls beneath the large teal "Authorize task" button. Specifically remove the second bottom instances of "Pause anytime" and "Revoke instantly" and their icons.
+- Keep the original "Pause anytime" and "Revoke instantly" rows inside the main white authorization panel exactly once.
+- After removing the duplicates, leave a clean, balanced warm-cream bottom safe area beneath the primary button. Do not add any replacement controls, labels, navigation bar, decoration, or text there.
+
+Keep every other visible element unchanged and correctly spelled: Task authorization, Prototype, supporting line, birthday-party task, agent status, R 15,000 maximum spend, R 3,000 approval threshold, merchant permission, minimum verified claims, expiration, privacy strip, and Authorize task button.
+
+Output only the polished portrait app screenshot. Do not introduce a new design, additional content, or marketing illustration.

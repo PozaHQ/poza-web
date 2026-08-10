@@ -1,0 +1,31 @@
+Create a premium ultra-wide website hero background for Poza, a modern African fintech.
+
+The scene overlooks the Talek savannah in Kenya during late August or early September, in the comfortable transition between the cooler dry season and the first hints of spring warmth. It is not parched and not rainy-season emerald. The grasslands are a sophisticated mixture of sun-warmed straw gold, pale olive, muted sage, and pockets of fresh green near a gently winding river. Scattered mature acacia trees and a few distant baobabs create a recognizably East African horizon without making the image feel like a safari.
+
+The sun is visible only as warm directional light from the right, not as a blown-out disc. The atmosphere is bright, open, optimistic, and lightly warm rather than hot, dusty, gloomy, orange, or dramatic. Clear late-afternoon light moves across the grasslands, with soft long shadows and delicate atmospheric perspective over low distant hills. The sky is broad, pale blue-cream, lightly diffused, and luminous. The landscape should feel calm, permanent, prosperous, and full of possibility.
+
+The viewpoint is from a minimalist contemporary terrace made from honed natural stone and warm hardwood. The terrace occupies the lower-right foreground and creates a broad, clean, level surface where a real smartphone product mockup will later be overlaid in HTML/CSS. The terrace must be completely empty.
+
+Composition requirements:
+- Ultra-wide 16:9 product-first composition.
+- Use a wider, more distant camera framing than a scenic travel photograph; the landscape must feel expansive and uncompressed.
+- Keep the horizon low and clean, with generous luminous sky.
+- Keep the left 45% calm, spacious, and low-detail for large white HTML typography.
+- The left side may be naturally shaded, but it must retain visible landscape color and detail; do not bake in a heavy black or charcoal gradient.
+- Keep the right-center open and bright enough for a tall smartphone product overlay.
+- Frame only the upper-right edge with a few soft, sparse acacia branches; do not create a dense canopy.
+- Let the river provide a subtle line of depth through the middle distance.
+- Minimal visual noise and restrained detail around the product area.
+
+Art direction:
+- Architectural Digest landscape photography.
+- Apple-style restraint and product hierarchy.
+- Premium editorial realism.
+- Natural color separation, gentle highlights, and open midtones.
+- Slight atmospheric softness in the far landscape while the terrace remains crisply detailed.
+- Bright and inviting without HDR, oversaturation, crushed blacks, excessive amber, heavy haze, or a travel-brochure look.
+- Deep but restrained olive and sage greens, pale straw gold, warm natural stone, honey-toned hardwood, soft blue distant hills, and a luminous cream-blue sky.
+
+This is not a safari scene. Do not include animals, people, vehicles, tents, tourist lodges, roads, cultural artifacts, furniture, phones, screens, devices, UI, text, logos, currency symbols, reflections, or identifiable commercial branding. Do not place a placeholder phone on the terrace. Do not bake any product mockup into the image. No AI artifacts, surreal geometry, illustration, cyberpunk, neon, purple cast, floating objects, or harsh contrast.
+
+Output only the finished extremely photorealistic background image.

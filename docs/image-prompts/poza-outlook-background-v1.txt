@@ -1,0 +1,17 @@
+Create a cinematic, photorealistic wide website hero background for Poza, a quietly premium African financial technology company.
+
+Scene: an original contemporary architectural lookout above the Cape Town coastal landscape at first light. The viewpoint is from inside a sheltered, minimal pavilion looking outward toward a broad ocean horizon, indigenous fynbos, layered mountain contours, and soft morning mist. The architecture should feel warm and modern: pale mineral stone, dark teal-black metal, subtle timber, and a long integrated work ledge in the foreground. Add a few small, natural orange and fresh-green botanical accents that quietly echo Poza's brand colors.
+
+Composition requirements:
+- 3:2 landscape composition intended for a full-bleed desktop hero.
+- A strong, calm horizon and real sense of depth.
+- Keep the central foreground ledge broad, clean, and mostly empty so the website can overlay a smartphone product composition there in HTML/CSS.
+- Keep the left-center sky and landscape visually quiet enough for large white or deep-ink HTML headline text.
+- The right and lower edges may carry richer vegetation and architectural detail.
+- Premium editorial photography, believable natural light, subtle film grain, crisp but not over-sharpened.
+- Warm cream dawn light balanced with deep teal shadows; restrained, credible, and welcoming.
+- The setting should feel recognizably Southern African through landscape and fynbos, but never touristy, stereotypical, rustic, or safari-themed.
+
+Do not include any people, chairs, desks, laptops, phones, screens, logos, text, currency symbols, UI, floating objects, city skyline, luxury mansion cues, roads, vehicles, wildlife, or identifiable commercial branding. Do not imitate Mercury's meadow desk scene. This must be an original Poza environment built around an architectural threshold, coastal outlook, integrated ledge, and indigenous landscape.
+
+No gradients, surreal geometry, cyberpunk, neon, purple cast, floating coins, crypto imagery, generic office stock photography, or illustration. Output only the finished bitmap background.

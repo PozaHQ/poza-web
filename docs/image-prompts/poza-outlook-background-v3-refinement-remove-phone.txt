@@ -1,0 +1,5 @@
+Preserve this premium tropical African savannah scene, golden-hour lighting, river, rainy-season vegetation, distant mountains, atmospheric haze, tree framing, natural-stone terrace, warm hardwood foreground, camera position, color, and composition exactly.
+
+Remove the blank smartphone currently standing on the right side of the terrace. Reconstruct the hardwood terrace surface, natural light, grain, perspective, and shadows realistically where the phone stood. Leave the right-side terrace broad, clean, and completely empty so a real website product mockup can be overlaid there later in HTML/CSS.
+
+Do not add or change any other object. Do not add phones, screens, devices, people, animals, vehicles, furniture, text, logos, UI, reflections, or artifacts. Output only the corrected photorealistic background image.

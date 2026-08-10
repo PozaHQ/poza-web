@@ -1,0 +1,29 @@
+Create a polished portrait mobile fintech product-screen concept for Poza, using the attached Poza home-screen screenshot strictly as the visual design reference.
+
+The result should look like another real screen from the exact same app and design system, not a marketing illustration and not a generic AI dashboard. Match the reference screen's warm cream background, compact white panels, subtle pale route-line texture, crisp dark ink typography, deep teal primary controls, restrained orange and destination-green accents, thin low-contrast borders, modest corner radii, soft shadows, density, spacing, icon weight, and premium calm tone.
+
+Output only the full portrait app screenshot, straight-on, edge to edge. Do not add a phone device frame, hands, scenery, gradients, floating coins, robots, faces, 3D objects, glassmorphism, neon, purple, or dark mode.
+
+Screen purpose: a user reviews and authorizes one AI-agent task while keeping control of money and personal information.
+
+Use this information architecture:
+- Native mobile status bar at top, consistent with the reference.
+- Compact top app bar with a back arrow, exact title "Task authorization", and a small outlined "Prototype" status pill.
+- Supporting line: "Set the boundaries before Poza acts."
+- Main task panel titled "Plan a birthday party" with understated party/calendar iconography and metadata "30 guests · Cape Town · 15 Aug".
+- A small agent row: "Poza Party Planner" and status "Awaiting approval".
+- A prominent but compact financial control panel showing "Maximum spend" and "R 15,000", with "Approval required above R 3,000" beneath it.
+- Three concise permission rows with familiar line icons and clear status treatment:
+  1. "Merchants" — "Approved venues and stores"
+  2. "Personal data" — "Minimum verified claims only"
+  3. "Expires" — "16 Aug · 23:59"
+- A pale green safety strip with shield icon: "Payment details stay private".
+- A compact control row showing "Pause anytime" and "Revoke instantly"; revocation should be visible but not styled as an alarming destructive primary action.
+- Bottom fixed deep-teal primary button labeled "Authorize task".
+- Preserve a believable bottom safe area; do not add the product-wide navigation bar on this focused authorization screen.
+
+Keep all text short, correctly spelled, and legible. Avoid tiny paragraphs. Make the hierarchy immediately understandable at website-hero scale: task, spending boundary, approval threshold, permissions, privacy, revocation, authorize.
+
+The screen should communicate: give AI one task, define hard limits, approve deliberately, and retain the ability to stop it. It must feel consumer-friendly and trustworthy, not like developer infrastructure or enterprise compliance software.
+
+No real provider, bank, card-network, protocol, certification, or regulatory logos or claims. Do not imply the task has already been executed or that money has moved.
