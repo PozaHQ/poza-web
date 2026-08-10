@@ -1,13 +1,14 @@
 # Poza Product Brief For Web Agents
 
-Poza is a warm consumer fintech platform for Sub-Saharan Africa and the African
-diaspora. It helps globally connected Africans move, hold, invest, spend, and
-eventually reuse trusted proof across financial and commerce workflows.
+Poza helps Africans and the diaspora move, hold, invest, and spend money across
+borders with clarity and trust. The money app is the first high-utility wedge;
+portable trust (reusable, consented proof) is the longer-term thesis.
 
 ## Working Positioning
 
-- Global money tools, built with warmth and trust for Africa and the diaspora.
-- Store securely. Spend with control. Grow into global opportunities.
+- Poza helps Africans and the diaspora move, hold, invest, and spend money
+  across borders with clarity and trust.
+- Store your money securely. Spend with control. Grow into global opportunities.
 - Financial access first. Portable trust next.
 
 ## First User
@@ -33,4 +34,5 @@ The first public website should describe the product loop without overclaiming:
 
 The website exists as the real public face of Poza. It should speak to users,
 partners, early advisors, and investors. Do not frame the website around
-internal infrastructure tasks or provider approval workflows.
+internal infrastructure tasks or provider approval workflows. Prefer the
+positioning statements above over internal tone words like “warm fintech.”

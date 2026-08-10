@@ -2,6 +2,13 @@
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import { Icon } from "astro-icon/components";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  ORGANIZATION_DESCRIPTION,
+  PRODUCT_PROMISE,
+  SITE_NAME,
+} from "../data/seo";
 
 interface Props {
   title?: string;
@@ -11,29 +18,54 @@ interface Props {
 }
 
 const {
-  title = "Poza | Money, rebuilt for what comes next",
-  description = "A more reliable way to hold, spend, and grow across borders, with controls designed for you and the AI agents you authorize.",
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
   variant = "marketing",
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://poza.co");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = new URL("/assets/generated/og-social-card.png", siteUrl).href;
+const organizationId = new URL("/#organization", siteUrl).href;
+const websiteId = new URL("/#website", siteUrl).href;
 
-const organizationSchema = JSON.stringify({
+const structuredData = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Poza",
-  url: siteUrl.href,
-  logo: new URL("/assets/brand/app-icon-foreground.png", siteUrl).href,
-  description:
-    "Money app for globally connected Africans: multi-currency accounts, cards with rules, fractional investing, and scoped AI-agent payments with human approval.",
-  sameAs: [
-    "https://x.com/PozaHQ",
-    "https://www.linkedin.com/company/PozaHQ",
-    "https://github.com/PozaHQ",
-    "https://www.facebook.com/PozaHQ",
-    "https://www.instagram.com/PozaHQ",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: SITE_NAME,
+      url: siteUrl.href,
+      logo: new URL("/assets/brand/app-icon-foreground.png", siteUrl).href,
+      description: ORGANIZATION_DESCRIPTION,
+      sameAs: [
+        "https://x.com/PozaHQ",
+        "https://www.linkedin.com/company/PozaHQ",
+        "https://github.com/PozaHQ",
+        "https://www.facebook.com/PozaHQ",
+        "https://www.instagram.com/PozaHQ",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteUrl.href,
+      name: SITE_NAME,
+      description: DEFAULT_DESCRIPTION,
+      publisher: { "@id": organizationId },
+      inLanguage: "en",
+    },
+    {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { "@id": websiteId },
+      about: { "@id": organizationId },
+      inLanguage: "en",
+    },
   ],
 });
 
@@ -51,25 +83,39 @@ const navLinks = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={variant === "legal" ? "#FFF9F3" : "#FFF9F3"} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#FFF9F3" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
-    <link rel="preload" as="image" href="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.avif" type="image/avif" fetchpriority="high" />
+    {
+      variant === "marketing" && (
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.avif"
+          type="image/avif"
+          fetchpriority="high"
+        />
+      )
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1693" />
     <meta property="og:image:height" content="929" />
+    <meta property="og:image:alt" content={`${SITE_NAME} — ${PRODUCT_PROMISE}`} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Poza" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_ZA" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@PozaHQ" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <script type="application/ld+json" set:html={organizationSchema} />
+    <meta name="twitter:image:alt" content={`${SITE_NAME} — ${PRODUCT_PROMISE}`} />
+    <script is:inline type="application/ld+json" set:html={structuredData} />
     <title>{title}</title>
   </head>
   <body>

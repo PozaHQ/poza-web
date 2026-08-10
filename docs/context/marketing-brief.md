@@ -2,12 +2,13 @@
 
 ## Core Narrative
 
-Poza helps globally connected Africans handle money, opportunity, and trusted
-verification with more calm and control.
+Poza helps Africans and the diaspora move, hold, invest, and spend money across
+borders with clarity and trust.
 
 The site should feel closer to Mercury's premium calm, Wise's concrete money
 movement, Grey's cross-border accessibility, and YC's direct seriousness than to
-an enterprise platform site.
+an enterprise platform site. Do not use internal tone words like “warm fintech”
+in public SEO or SERP-facing copy.
 
 ## Homepage Direction
 
@@ -15,7 +16,7 @@ Recommended hero: **The Global Money Cover**.
 
 Hero ingredients:
 
-- warm cream field;
+- cream field and product-led atmosphere;
 - short headline;
 - central phone/product composition;
 - slow ticker rows for currencies, card states, market signals, and trust
@@ -25,12 +26,11 @@ Hero ingredients:
 
 Recommended headline:
 
-> Global money tools for Africa's next generation.
+> Move, hold, invest, and spend across borders.
 
 Recommended supporting promise:
 
-> Store securely, spend with control, and grow into global opportunities with a
-> money app designed for clarity, trust, and cross-border life.
+> Store your money securely. Spend with control. Grow into global opportunities.
 
 ## Page Structure
 

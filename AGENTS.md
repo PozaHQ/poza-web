@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-`poza-web` is Poza's public marketing website. It presents Poza as a premium
-consumer fintech for Africa and the diaspora, with a warm, calm, product-led
-brand experience.
+`poza-web` is Poza's public marketing website. It presents Poza as global money
+tools for Africans and the diaspora—move, hold, invest, and spend across
+borders with clarity and trust.
 
 ## Source Of Truth
 
