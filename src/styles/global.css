@@ -667,9 +667,15 @@ p {
   transform: translateY(-53%);
   isolation: isolate;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
   /* Fade the lower quarter so the globe sinks into the horizon haze. */
   mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.35) 80%, transparent 96%);
   -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.35) 80%, transparent 96%);
+}
+
+.hero-globe--ready {
+  opacity: 1;
 }
 
 .hero-globe__canvas {

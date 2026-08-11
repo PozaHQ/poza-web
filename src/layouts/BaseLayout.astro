@@ -231,13 +231,13 @@ const navLinks = [
             window.setTimeout(() => preloader.remove(), 700);
           }, wait);
         };
-        if ((window as unknown as { __pozaGlobeReady?: boolean }).__pozaGlobeReady) {
-          finish();
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", finish, { once: true });
         } else {
-          window.addEventListener("poza:globe-ready", finish, { once: true });
+          finish();
         }
-        // Never trap the page behind the loader if the globe fails.
-        window.setTimeout(finish, 7000);
+        // Never trap the page behind the loader.
+        window.setTimeout(finish, 5000);
       }
 
       const navToggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");

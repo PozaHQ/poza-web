@@ -13,11 +13,7 @@ type Country = Feature<CountryGeometry>;
 
 const canvas = document.querySelector<HTMLCanvasElement>("[data-poza-globe]");
 
-if (!canvas) {
-  // No globe on this page — release the preloader immediately.
-  (window as unknown as { __pozaGlobeReady?: boolean }).__pozaGlobeReady = true;
-  window.dispatchEvent(new CustomEvent("poza:globe-ready"));
-}
+// Globe mounts only on pages with `[data-poza-globe]` (marketing hero).
 
 if (canvas) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1121,10 +1117,10 @@ if (canvas) {
     }
   });
 
-  // Geography is built in one pass and the page preloader waits for it, so
-  // the globe never shows half-populated continents during first rotations.
+  // Geography is built in one pass before the hero globe fades in, so users
+  // never see half-populated continents during first rotations.
   const announceGlobeReady = () => {
-    (window as unknown as { __pozaGlobeReady?: boolean }).__pozaGlobeReady = true;
+    canvas.closest(".hero-globe")?.classList.add("hero-globe--ready");
     window.dispatchEvent(new CustomEvent("poza:globe-ready"));
   };
 
