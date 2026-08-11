@@ -13,6 +13,14 @@ larger company docs. The mobile app remains the source of truth for the current
 logo, mark, palette, and product visual language until a web-specific brand
 system is approved.
 
+## Repository
+
+- **Canonical GitHub repo:** [github.com/PozaHQ/poza-web](https://github.com/PozaHQ/poza-web)
+- **`origin`** should point at `PozaHQ/poza-web`. Push to `main` there; the
+  `Deploy ECS Express` workflow deploys production to `https://poza.co`.
+- A personal fork may exist as remote `fork`; do not treat it as the deploy
+  source of truth.
+
 ## Development Setup
 
 ```bash
