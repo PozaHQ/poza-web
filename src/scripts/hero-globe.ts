@@ -632,15 +632,15 @@ if (canvas) {
   scene.add(shieldCurrent);
 
   // "Sphere of influence": one frosted-glass ticker band wrapping the globe.
-  // Symbols span currencies, equities, crypto, commodities, and an African
-  // index, each with a small drawn icon where one is recognisable.
+  // Symbols span currencies, equities, commodities, and an African index, each
+  // with a small drawn icon where one is recognisable.
   const tickerItems = [
     { symbol: "POZA", change: "+0.54%", tone: "gold", brand: true, icon: "poza" },
     { symbol: "USD", change: "+0.21%", tone: "up", brand: false, icon: "usd" },
     { symbol: "EUR", change: "+0.18%", tone: "up", brand: false, icon: "eur" },
     { symbol: "GBP", change: "+0.12%", tone: "up", brand: false, icon: "gbp" },
-    { symbol: "BTC", change: "+1.23%", tone: "up", brand: false, icon: "btc" },
-    { symbol: "ETH", change: "+0.85%", tone: "up", brand: false, icon: "eth" },
+    { symbol: "ZAR", change: "+0.27%", tone: "up", brand: false, icon: "zar" },
+    { symbol: "NGN", change: "+0.19%", tone: "up", brand: false, icon: "ngn" },
     { symbol: "AAPL", change: "+0.52%", tone: "up", brand: false, icon: "aapl" },
     { symbol: "TSLA", change: "+1.10%", tone: "up", brand: false, icon: "tsla" },
     { symbol: "GOLD", change: "+0.41%", tone: "gold", brand: false, icon: "gold" },
@@ -693,32 +693,6 @@ if (canvas) {
     context.font = `800 ${Math.round(r * 1.15)}px Georgia, serif`;
     context.textAlign = "center";
     context.fillText("P", cx, cy + 1);
-    context.restore();
-  };
-
-  const drawEthIcon = (
-    context: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    r: number,
-  ) => {
-    context.save();
-    context.shadowBlur = 0;
-    context.fillStyle = "#c9d4ea";
-    context.beginPath();
-    context.moveTo(cx, cy - r);
-    context.lineTo(cx + r * 0.66, cy);
-    context.lineTo(cx, cy + r);
-    context.lineTo(cx - r * 0.66, cy);
-    context.closePath();
-    context.fill();
-    context.fillStyle = "#8fa1c7";
-    context.beginPath();
-    context.moveTo(cx, cy - r);
-    context.lineTo(cx + r * 0.66, cy);
-    context.lineTo(cx, cy + r);
-    context.closePath();
-    context.fill();
     context.restore();
   };
 
@@ -797,10 +771,10 @@ if (canvas) {
         return drawBadgeIcon(context, cx, cy, r, "#4668a8", "\u20ac");
       case "gbp":
         return drawBadgeIcon(context, cx, cy, r, "#5b4a9e", "\u00a3");
-      case "btc":
-        return drawBadgeIcon(context, cx, cy, r, "#f7931a", "\u20bf");
-      case "eth":
-        return drawEthIcon(context, cx, cy, r);
+      case "zar":
+        return drawBadgeIcon(context, cx, cy, r, "#2f7d5a", "R");
+      case "ngn":
+        return drawBadgeIcon(context, cx, cy, r, "#3f7d8c", "\u20a6");
       case "aapl":
         return drawAppleIcon(context, cx, cy, r);
       case "tsla":
