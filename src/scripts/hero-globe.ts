@@ -818,7 +818,7 @@ if (canvas) {
     context.fillRect(0, 3, bandCanvas.width, 2);
     context.fillRect(0, bandCanvas.height - 5, bandCanvas.width, 2);
 
-    // Subtle monochrome chevron line along the lower edge — a quiet nod to
+    // Subtle monochrome chevron line along the lower edge: a quiet nod to
     // Ndebele geometry without adding colour.
     context.strokeStyle = "rgba(255, 255, 255, 0.12)";
     context.lineWidth = 2;

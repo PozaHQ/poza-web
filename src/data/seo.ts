@@ -1,17 +1,17 @@
-/** Canonical public SEO copy — poza-docs positioning, not internal tone words. */
+/** Canonical public SEO copy: poza-docs positioning, not internal tone words. */
 
 export const SITE_NAME = "Poza";
 
-/** ~55–60 chars — primary Google title / SERP headline */
+/** ~55-60 chars: primary Google title / SERP headline */
 export const DEFAULT_TITLE =
   "Poza | Move, hold, invest, and spend across borders";
 
 /**
- * ~150–160 chars — Google snippet. Uses the company positioning statement,
+ * ~150-160 chars: Google snippet. Uses the company positioning statement,
  * not internal phrases like “warm fintech.”
  */
 export const DEFAULT_DESCRIPTION =
-  "Poza helps Africans and the diaspora move, hold, invest, and spend money across borders—with multi-currency accounts, cards with rules, and US stock investing.";
+  "Poza helps Africans and the diaspora move, hold, invest, and spend money across borders, with multi-currency accounts, cards with rules, and US stock investing.";
 
 /** schema.org Organization description */
 export const ORGANIZATION_DESCRIPTION =

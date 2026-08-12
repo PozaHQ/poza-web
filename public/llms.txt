@@ -6,10 +6,10 @@ Poza is a financial technology company, not a bank. Product availability varies 
 
 ## Product
 
-- [Cards, your rules](https://poza.co/#cards): separate virtual cards for subscriptions, travel, one secure checkout or an AI agent task — each with its own spend limits, merchant locks and dates.
+- [Cards, your rules](https://poza.co/#cards): separate virtual cards for subscriptions, travel, one secure checkout or an AI agent task, each with its own spend limits, merchant locks and dates.
 - [Payments & transactions](https://poza.co/#payments): hold, send and follow money across currencies (examples: ZAR, USD, GBP, EUR, CNY) with a clear record from started to settled.
 - [Stocks & investing](https://poza.co/#invest): fractional US stocks and ETFs from where you are. Capital at risk.
-- [Agentic payments & commerce](https://poza.co/#agentic): give an AI agent a scoped mandate — task, spend ceiling, merchants, expiry — with your approval always required before payment and a receipt you can verify or revoke.
+- [Agentic payments & commerce](https://poza.co/#agentic): give an AI agent a scoped mandate (task, spend ceiling, merchants, expiry) with your approval always required before payment and a receipt you can verify or revoke.
 
 ## Company
 

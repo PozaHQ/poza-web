@@ -47,7 +47,7 @@ for (const form of forms) {
       form.reset();
       setMessage("You're on the list. We'll be in touch soon.", "ok");
     } catch {
-      setMessage("Something went wrong — please try again.", "error");
+      setMessage("Something went wrong. Please try again.", "error");
     } finally {
       submit.disabled = false;
       submit.textContent = idleLabel;
