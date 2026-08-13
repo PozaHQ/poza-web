@@ -632,41 +632,39 @@ if (canvas) {
   scene.add(shieldCurrent);
 
   // "Sphere of influence": one frosted-glass ticker band wrapping the globe.
-  // Symbols span currencies, equities, commodities, and an African index, each
-  // with a small drawn icon where one is recognisable.
+  // Symbols span currencies, equities, commodities, and an African index.
+  // Coin icons: Magnific / Flaticon, resized into /assets/globe/.
   const tickerItems = [
     { symbol: "POZA", change: "+0.54%", tone: "gold", brand: true, icon: "poza" },
     { symbol: "USD", change: "+0.21%", tone: "up", brand: false, icon: "usd" },
     { symbol: "EUR", change: "+0.18%", tone: "up", brand: false, icon: "eur" },
     { symbol: "GBP", change: "+0.12%", tone: "up", brand: false, icon: "gbp" },
-    { symbol: "ZAR", change: "+0.27%", tone: "up", brand: false, icon: "zar" },
+    { symbol: "ZAR", change: "+0.27%", tone: "up", brand: false, icon: null },
     { symbol: "NGN", change: "+0.19%", tone: "up", brand: false, icon: "ngn" },
     { symbol: "AAPL", change: "+0.52%", tone: "up", brand: false, icon: "aapl" },
-    { symbol: "TSLA", change: "+1.10%", tone: "up", brand: false, icon: "tsla" },
+    { symbol: "TSLA", change: "+1.10%", tone: "up", brand: false, icon: null },
     { symbol: "GOLD", change: "+0.41%", tone: "gold", brand: false, icon: "gold" },
+    { symbol: "BTC", change: "+1.24%", tone: "gold", brand: false, icon: "btc" },
     { symbol: "MSCI AFRICA", change: "+0.34%", tone: "up", brand: false, icon: null },
   ] as const;
 
-  const drawBadgeIcon = (
-    context: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    r: number,
-    fill: string,
-    glyph: string,
-  ) => {
-    context.save();
-    context.shadowBlur = 0;
-    context.fillStyle = fill;
-    context.beginPath();
-    context.arc(cx, cy, r, 0, Math.PI * 2);
-    context.fill();
-    context.fillStyle = "#ffffff";
-    context.font = `800 ${Math.round(r * 1.3)}px Arial, sans-serif`;
-    context.textAlign = "center";
-    context.fillText(glyph, cx, cy + 1);
-    context.restore();
+  const tickerIconFiles: Record<string, string> = {
+    usd: "/assets/globe/usd.png",
+    eur: "/assets/globe/eur.png",
+    gbp: "/assets/globe/gbp.png",
+    ngn: "/assets/globe/ngn.png",
+    aapl: "/assets/globe/aapl.png",
+    gold: "/assets/globe/gold.png",
+    btc: "/assets/globe/btc.png",
   };
+
+  const loadTickerImage = (src: string) =>
+    new Promise<HTMLImageElement>((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error(`Failed to load ${src}`));
+      image.src = src;
+    });
 
   const drawPozaIcon = (
     context: CanvasRenderingContext2D,
@@ -696,95 +694,7 @@ if (canvas) {
     context.restore();
   };
 
-  const drawAppleIcon = (
-    context: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    r: number,
-  ) => {
-    // Drawn on a scratch canvas so the bite can be erased without
-    // punching a hole in the band texture underneath.
-    const size = Math.ceil(r * 2.4);
-    const scratch = document.createElement("canvas");
-    scratch.width = size;
-    scratch.height = size;
-    const g = scratch.getContext("2d");
-    if (!g) return;
-    g.fillStyle = "#ffffff";
-    g.beginPath();
-    g.ellipse(size * 0.5, size * 0.6, size * 0.34, size * 0.34, 0, 0, Math.PI * 2);
-    g.fill();
-    g.globalCompositeOperation = "destination-out";
-    g.beginPath();
-    g.arc(size * 0.94, size * 0.52, size * 0.2, 0, Math.PI * 2);
-    g.fill();
-    g.globalCompositeOperation = "source-over";
-    g.beginPath();
-    g.ellipse(size * 0.58, size * 0.18, size * 0.14, size * 0.075, -0.75, 0, Math.PI * 2);
-    g.fill();
-    context.save();
-    context.shadowBlur = 0;
-    context.drawImage(scratch, cx - size / 2, cy - size / 2);
-    context.restore();
-  };
-
-  const drawGoldIcon = (
-    context: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    r: number,
-  ) => {
-    context.save();
-    context.shadowBlur = 0;
-    const ingot = (x: number, y: number, w: number, h: number) => {
-      context.beginPath();
-      context.moveTo(x - w * 0.36, y - h * 0.5);
-      context.lineTo(x + w * 0.36, y - h * 0.5);
-      context.lineTo(x + w * 0.5, y + h * 0.5);
-      context.lineTo(x - w * 0.5, y + h * 0.5);
-      context.closePath();
-      context.fill();
-    };
-    const w = r * 1.3;
-    const h = r * 0.72;
-    context.fillStyle = "#e0b654";
-    ingot(cx - w * 0.55, cy + h * 0.55, w, h);
-    ingot(cx + w * 0.55, cy + h * 0.55, w, h);
-    context.fillStyle = "#eccb74";
-    ingot(cx, cy - h * 0.55, w, h);
-    context.restore();
-  };
-
-  const drawTickerIcon = (
-    context: CanvasRenderingContext2D,
-    icon: string,
-    cx: number,
-    cy: number,
-    r: number,
-  ) => {
-    switch (icon) {
-      case "poza":
-        return drawPozaIcon(context, cx, cy, r);
-      case "usd":
-        return drawBadgeIcon(context, cx, cy, r, "#3d5a99", "$");
-      case "eur":
-        return drawBadgeIcon(context, cx, cy, r, "#4668a8", "\u20ac");
-      case "gbp":
-        return drawBadgeIcon(context, cx, cy, r, "#5b4a9e", "\u00a3");
-      case "zar":
-        return drawBadgeIcon(context, cx, cy, r, "#2f7d5a", "R");
-      case "ngn":
-        return drawBadgeIcon(context, cx, cy, r, "#3f7d8c", "\u20a6");
-      case "aapl":
-        return drawAppleIcon(context, cx, cy, r);
-      case "tsla":
-        return drawBadgeIcon(context, cx, cy, r, "#c22e2e", "T");
-      case "gold":
-        return drawGoldIcon(context, cx, cy, r);
-    }
-  };
-
-  const createInfluenceTexture = () => {
+  const createInfluenceTexture = (icons: Map<string, HTMLImageElement>) => {
     const bandCanvas = document.createElement("canvas");
     bandCanvas.width = 4096;
     bandCanvas.height = 128;
@@ -838,6 +748,16 @@ if (canvas) {
       down: "#f58a52",
       gold: "#e3ba70",
     };
+    // Symbol colours rotate through the brand palette so the band does not
+    // read as a single white strip. Teal is lifted so it stays legible on
+    // the dark glass; cream is warmed so it separates from white.
+    const symbolColors = [
+      "#ffffff",
+      "#8fc3d4",
+      "#fff0d6",
+      "#f08a4a",
+      "#e3ba70",
+    ];
 
     // Separators: thin outline diamonds, with a sparse gold triangle accent.
     tickerItems.forEach((_, index) => {
@@ -875,14 +795,29 @@ if (canvas) {
       const symbolWidth = context.measureText(item.symbol).width;
       context.font = "600 28px Arial, sans-serif";
       const changeWidth = context.measureText(item.change).width;
-      const iconWidth = item.icon ? iconRadius * 2 + iconGap : 0;
+      const image = item.icon && item.icon !== "poza" ? icons.get(item.icon) : undefined;
+      const hasIcon = item.icon === "poza" || Boolean(image);
+      const iconWidth = hasIcon ? iconRadius * 2 + iconGap : 0;
       const startX = middle - (iconWidth + symbolWidth + 14 + changeWidth) / 2;
 
-      if (item.icon) {
-        drawTickerIcon(context, item.icon, startX + iconRadius, middleY, iconRadius);
+      if (item.icon === "poza") {
+        drawPozaIcon(context, startX + iconRadius, middleY, iconRadius);
+      } else if (image) {
+        context.save();
+        context.shadowBlur = 0;
+        context.drawImage(
+          image,
+          startX,
+          middleY - iconRadius,
+          iconRadius * 2,
+          iconRadius * 2,
+        );
+        context.restore();
       }
       context.font = "800 44px Arial, sans-serif";
-      context.fillStyle = item.brand ? "#e3ba70" : "#ffffff";
+      context.fillStyle = item.brand
+        ? "#e3ba70"
+        : symbolColors[index % symbolColors.length];
       context.fillText(item.symbol, startX + iconWidth, middleY);
       context.font = "600 28px Arial, sans-serif";
       context.fillStyle = toneColors[item.tone];
@@ -891,13 +826,26 @@ if (canvas) {
     return bandCanvas;
   };
 
-  const influenceCanvas = createInfluenceTexture();
   const sphereOfInfluence = new THREE.Group();
   // Steeper tilt gives the band a clearer elliptical wrap around the planet.
   sphereOfInfluence.rotation.set(0.16, 0, -0.03);
   scene.add(sphereOfInfluence);
   let influenceTexture: THREE.CanvasTexture | null = null;
-  if (influenceCanvas) {
+
+  const mountInfluenceBand = async () => {
+    const icons = new Map<string, HTMLImageElement>();
+    await Promise.all(
+      Object.entries(tickerIconFiles).map(async ([key, src]) => {
+        try {
+          icons.set(key, await loadTickerImage(src));
+        } catch (error) {
+          console.warn("Poza globe ticker icon failed to load", error);
+        }
+      }),
+    );
+    const influenceCanvas = createInfluenceTexture(icons);
+    if (!influenceCanvas) return;
+
     influenceTexture = new THREE.CanvasTexture(influenceCanvas);
     influenceTexture.colorSpace = THREE.SRGBColorSpace;
     influenceTexture.wrapS = THREE.RepeatWrapping;
@@ -929,7 +877,8 @@ if (canvas) {
     );
     influenceBand.renderOrder = 11;
     sphereOfInfluence.add(influenceBand);
-  }
+    if (!running) render(performance.now());
+  };
 
   const sparklePositions: number[] = [];
   const sparkleColors: number[] = [];
@@ -1073,6 +1022,7 @@ if (canvas) {
   resize();
   render(0);
   start();
+  void mountInfluenceBand();
 
   window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", () => {
