@@ -19,6 +19,9 @@ const firstHeading = articleHeadings[0];
 const formatDate = (date: Date) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(date);
 const shareUrl = encodeURIComponent(canonicalUrl);
 const shareTitle = encodeURIComponent(data.title);
+const titleLines = post.id === "agentic-payments-proving-permission"
+  ? ["AI agents can spend", "money. The hard part", "is proving they had", "permission."]
+  : [data.title];
 
 const articleSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -90,7 +93,7 @@ const articleSchema = JSON.stringify({
       <article class="article-main">
         <header class="article-intro">
           {data.seriesNote && <p class="article-series">{data.seriesNote}</p>}
-          <h1>{data.title}</h1>
+          <h1>{titleLines.map((line) => <span>{line}</span>)}</h1>
           <p class="article-deck">Four years after Banking 4.1, agentic payments are here. The challenge now is not capability, it is authority.</p>
           <div class="article-meta">
             <span><Icon name="lucide:clock-3" aria-hidden="true" size={16} /> {data.readingTime} min read</span>
@@ -172,6 +175,7 @@ const articleSchema = JSON.stringify({
   .article-intro { padding: 17px 0 37px; border-bottom: 1px solid rgba(14, 42, 54, .14); }
   .article-series { margin: 0 0 26px; color: #ed6a2f; font-size: .66rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
   .article-intro h1 { max-width: 690px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.15rem, 4.25vw, 5rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+  .article-intro h1 span { display: block; }
   .article-deck { max-width: 620px; margin: 28px 0 0; color: #61737b; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.45; }
   .article-meta { display: flex; flex-wrap: wrap; gap: 22px 34px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(14, 42, 54, .12); color: #4f646d; font-size: .66rem; font-weight: 730; letter-spacing: .05em; text-transform: uppercase; }
   .article-meta span, .article-meta time { display: inline-flex; align-items: center; gap: 10px; }
