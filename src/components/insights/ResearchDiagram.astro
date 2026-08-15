@@ -1,0 +1,160 @@
+---
+const transactionRows = [
+  ["TX 9381", "KE", "NG", "SETTLED"],
+  ["TX 9382", "GH", "US", "SETTLED"],
+  ["TX 9383", "ZA", "KE", "PENDING"],
+];
+---
+
+<figure class="research-board" aria-labelledby="research-board-title research-board-summary">
+  <figcaption id="research-board-title" class="visually-hidden">A systems research board mapping the layers behind cross-border money movement in Africa</figcaption>
+  <p id="research-board-summary" class="visually-hidden">
+    Identity provides a verifiable identity layer. Mandates record user intent and permissions. Settlement uses interoperable rails. Proof provides cryptographic assurance. Three example transaction traces connect Kenya, Nigeria, Ghana, the United States, and South Africa.
+  </p>
+
+  <svg class="research-board__drawing" viewBox="0 0 820 590" fill="none" aria-hidden="true">
+    <defs>
+      <pattern id="board-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="0.75" fill="#355b67" opacity="0.18" />
+      </pattern>
+      <pattern id="map-lines" width="7" height="7" patternUnits="userSpaceOnUse">
+        <path d="M0 1H7" stroke="#7b6556" stroke-width="0.55" opacity="0.24" />
+      </pattern>
+    </defs>
+    <rect x="78" y="30" width="696" height="510" fill="url(#board-dots)" />
+    <path class="registration" d="M78 28V544M158 28V544M238 28V544M318 28V544M398 28V544M478 28V544M558 28V544M638 28V544M718 28V544" />
+    <path class="registration" d="M76 70H776M76 150H776M76 230H776M76 310H776M76 390H776M76 470H776" />
+
+    <g class="africa-map">
+      <path class="africa-fill" d="M371 67L407 60L447 68L488 68L522 78L565 78L603 94L615 118L598 139L586 174L603 201L589 230L564 245L551 286L529 317L512 346L493 377L482 413L463 451L445 485L422 474L411 442L396 415L388 380L370 351L357 317L330 296L312 266L287 246L269 220L253 185L268 155L288 125L316 106L343 82Z" fill="url(#map-lines)" />
+      <path d="M371 67L407 60L447 68L488 68L522 78L565 78L603 94L615 118L598 139L586 174L603 201L589 230L564 245L551 286L529 317L512 346L493 377L482 413L463 451L445 485L422 474L411 442L396 415L388 380L370 351L357 317L330 296L312 266L287 246L269 220L253 185L268 155L288 125L316 106L343 82Z" />
+      <path d="M593 271L609 295L604 337L590 374L580 343L582 306Z" />
+      <path d="M278 158L337 170L382 156L435 176L492 164L560 185M312 266L359 247L409 261L462 241L529 259M357 317L407 302L461 326L512 346M388 380L432 365L482 413M343 82L363 121L337 170M447 68L435 176M565 78L560 185M409 261L411 442" />
+    </g>
+
+    <g class="routes">
+      <path d="M216 113C294 18 476 23 623 115C686 154 713 198 744 247" />
+      <path d="M183 237C291 270 361 247 453 177C549 105 643 117 753 132" />
+      <path d="M202 402C322 398 341 303 443 285C544 267 636 331 759 300" />
+      <path d="M338 521C401 454 490 441 552 373C617 301 661 263 763 265" />
+      <path d="M453 177C473 225 471 261 443 285C418 311 417 354 432 365" />
+      <circle cx="216" cy="113" r="3" /><circle cx="453" cy="177" r="4" /><circle cx="443" cy="285" r="4" />
+      <circle cx="432" cy="365" r="4" /><circle cx="552" cy="373" r="3" /><circle cx="623" cy="115" r="3" />
+      <rect x="344" y="31" width="6" height="6" /><rect x="709" y="153" width="6" height="6" /><rect x="217" y="287" width="6" height="6" />
+    </g>
+
+    <g class="callout-lines">
+      <path d="M112 100H204L245 151" /><path d="M635 95H704L739 62" />
+      <path d="M161 347H263L307 315" /><path d="M606 365H697L742 329" />
+    </g>
+    <g class="reference-numbers">
+      <text x="92" y="72">01</text><text x="746" y="61">02</text>
+      <text x="98" y="353">03</text><text x="765" y="331">04</text>
+    </g>
+  </svg>
+
+  <section class="diagram-label diagram-label--identity" aria-label="Identity: verifiable identity layer">
+    <strong>Identity</strong><span>verifiable<br />identity layer</span>
+  </section>
+  <section class="diagram-label diagram-label--mandate" aria-label="Mandate: user intent and permissions">
+    <strong>Mandate</strong><span>user intent<br />&amp; permissions</span>
+  </section>
+  <section class="diagram-label diagram-label--settlement" aria-label="Settlement: interoperable rails">
+    <strong>Settlement</strong><span>interoperable<br />rails</span>
+  </section>
+  <section class="diagram-label diagram-label--proof" aria-label="Proof: cryptographic assurance">
+    <strong>Proof</strong><span>cryptographic<br />assurance</span>
+  </section>
+
+  <section class="transaction-trace" aria-label="Transaction trace">
+    <strong>Transaction trace</strong>
+    {transactionRows.map((row) => (
+      <span><b>{row[0]}</b><i>→</i>{row[1]}<i>→</i>{row[2]}<em>{row[3]}</em></span>
+    ))}
+  </section>
+
+  <section class="field-note">
+    <strong>Field note · 24.05</strong>
+    <p>Cross-border corridors<br />are systems, not events.</p>
+    <p>Design for verifiability,<br />not velocity.</p>
+    <span class="field-note__signature">Poza / systems</span>
+    <span class="field-note__seal" aria-hidden="true">P</span>
+  </section>
+
+  <section class="systems-ledger">
+    <strong>Systems ledger</strong>
+    <span><b>01</b> Identity <i>OK</i></span>
+    <span><b>02</b> Mandate <i>OK</i></span>
+    <span><b>03</b> Settlement <i>OK</i></span>
+    <span><b>04</b> Proof <i>OK</i></span>
+  </section>
+
+  <section class="flow-index" aria-label="Flow index from quarter one to quarter four">
+    <strong>Flow index</strong>
+    <svg viewBox="0 0 180 85" fill="none" aria-hidden="true">
+      <path class="flow-grid" d="M8 14H174M8 36H174M8 58H174M40 5V70M82 5V70M124 5V70M166 5V70" />
+      <path class="flow-teal" d="M8 56L40 38L70 47L100 32L132 42L160 19L174 23" />
+      <path class="flow-orange" d="M8 68L40 57L70 61L100 51L132 55L160 45L174 50" />
+      <text x="8" y="82">Q1</text><text x="58" y="82">Q2</text><text x="108" y="82">Q3</text><text x="158" y="82">Q4</text>
+    </svg>
+  </section>
+</figure>
+
+<style>
+  .research-board { position: relative; min-height: 590px; margin: 0; color: #18323c; font-family: "Courier New", monospace; }
+  .research-board__drawing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .registration { stroke: #345e69; stroke-width: .45; opacity: .14; stroke-dasharray: 2 6; }
+  .africa-map path { stroke: #745e4e; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; opacity: .78; }
+  .africa-map path:not(.africa-fill) { fill: none; opacity: .32; }
+  .routes path { stroke: #0e5a6e; stroke-width: .8; opacity: .45; }
+  .routes path:nth-child(2n) { stroke: #e8753b; opacity: .38; }
+  .routes circle { fill: #f7f1e8; stroke: #0e5a6e; stroke-width: 1.1; }
+  .routes rect { fill: #0e5a6e; opacity: .85; }
+  .callout-lines { stroke: #55727a; stroke-width: .7; opacity: .58; }
+  .reference-numbers text { fill: #ef6d35; font: 700 14px Inter, sans-serif; }
+  .diagram-label { position: absolute; display: grid; gap: 7px; font-size: 8px; line-height: 1.65; letter-spacing: .02em; text-transform: lowercase; }
+  .diagram-label strong { width: fit-content; padding: 6px 11px 5px; border: 1px solid rgba(31, 70, 79, .3); background: rgba(255, 249, 243, .72); font-size: 7px; letter-spacing: .14em; text-transform: uppercase; }
+  .diagram-label--identity { top: 17%; left: 5%; }
+  .diagram-label--mandate { top: 16%; right: 1%; }
+  .diagram-label--settlement { top: 60%; left: 13%; }
+  .diagram-label--proof { top: 59%; right: 2%; }
+  .transaction-trace { position: absolute; top: 38%; left: 2%; display: grid; gap: 5px; font-size: 7px; text-transform: uppercase; }
+  .transaction-trace strong, .field-note > strong, .systems-ledger > strong, .flow-index > strong { padding-bottom: 5px; border-bottom: 1px solid rgba(31, 70, 79, .25); font-size: 7px; letter-spacing: .08em; text-transform: uppercase; }
+  .transaction-trace span { display: grid; grid-template-columns: 44px 8px 14px 8px 14px 1fr; gap: 3px; }
+  .transaction-trace b, .transaction-trace em { font-weight: 400; font-style: normal; }
+  .transaction-trace em { padding-left: 6px; color: #4d656d; }
+  .field-note, .systems-ledger, .flow-index { position: absolute; z-index: 2; border: 1px solid rgba(37, 65, 71, .2); background: rgba(250, 245, 236, .93); box-shadow: 0 10px 24px rgba(45, 35, 24, .08); }
+  .field-note { bottom: 0; left: 31%; width: 230px; min-height: 190px; padding: 20px 20px 16px; transform: rotate(-.4deg); }
+  .field-note p { margin: 22px 0 0; font-size: 9px; line-height: 1.48; }
+  .field-note p + p { margin-top: 15px; }
+  .field-note__signature { position: absolute; bottom: 20px; left: 20px; font-family: Georgia, serif; font-size: 8px; font-style: italic; }
+  .field-note__seal { position: absolute; right: 18px; bottom: 14px; display: grid; width: 48px; height: 48px; place-items: center; border: 3px double rgba(74, 64, 52, .58); border-radius: 50%; font-family: Georgia, serif; font-size: 21px; transform: rotate(13deg); }
+  .systems-ledger { right: 21%; bottom: 1%; display: grid; width: 180px; min-height: 162px; gap: 0; padding: 18px 17px; }
+  .systems-ledger span { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; border-bottom: 1px dotted rgba(31, 70, 79, .18); font-size: 7px; }
+  .systems-ledger b, .systems-ledger i { font-weight: 400; font-style: normal; }
+  .flow-index { right: 0; bottom: 2%; width: 205px; height: 147px; padding: 16px 13px; }
+  .flow-index svg { width: 100%; margin-top: 7px; }
+  .flow-grid { stroke: #496974; stroke-width: .5; opacity: .2; }
+  .flow-teal { stroke: #0e5a6e; stroke-width: 1.1; }
+  .flow-orange { stroke: #e8753b; stroke-width: 1; }
+  .flow-index text { fill: #52656c; font: 7px "Courier New", monospace; }
+
+  @media (max-width: 1100px) {
+    .research-board { min-height: 510px; transform: scale(.92); transform-origin: top center; }
+    .field-note { left: 28%; }
+    .systems-ledger { right: 20%; }
+  }
+
+  @media (max-width: 760px) {
+    .research-board { min-height: 430px; transform: none; }
+    .research-board__drawing { height: 420px; }
+    .transaction-trace, .systems-ledger, .flow-index, .diagram-label--proof, .diagram-label--settlement { display: none; }
+    .diagram-label--identity { top: 14%; left: 2%; }
+    .diagram-label--mandate { top: 14%; right: 0; }
+    .field-note { right: 6%; bottom: 0; left: auto; width: 190px; min-height: 150px; padding: 15px; }
+    .field-note p { margin-top: 13px; font-size: 8px; }
+    .field-note p + p { margin-top: 8px; }
+    .field-note__signature { bottom: 13px; left: 15px; }
+    .field-note__seal { right: 12px; bottom: 10px; width: 38px; height: 38px; font-size: 17px; }
+  }
+</style>

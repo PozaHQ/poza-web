@@ -42,7 +42,7 @@ The `draft` field prevents an unpublished article from appearing in routes and l
 
 | Route | Purpose |
 | --- | --- |
-| `/insights` | Editorial landing page with a masthead, topic index, lead story, founder archive, editorial lens, and early-access form |
+| `/insights` | Editorial landing page with a systems research hero, inquiry index, lead story, founder archive, editorial position, and early-access form |
 | `/insights/[slug]` | Statically rendered article |
 | `/sitemap-index.xml` | Generated sitemap index |
 | `/llms.txt` | Product and editorial summary for language-model crawlers |
@@ -65,13 +65,16 @@ The first article supplies a dedicated 1200 by 630 social card, a 16 by 9 lead v
 
 ## Editorial design system
 
-The Insights index follows a publication hierarchy rather than extending the product landing-page hero. Its stable sequence is:
+The Insights index follows a research publication hierarchy rather than extending the product landing-page hero. Its stable sequence is:
 
-1. a compact editorial masthead and topic index;
-2. one lead story selected by `featured: true`, with the newest post as fallback;
-3. a latest-analysis grid that appears only when additional Poza articles exist;
-4. the founder archive, which preserves the original 2022 essays;
-5. four recurring inquiry areas and the existing early-access form.
+1. a two-column hero pairing the publication thesis with a code-native Africa systems research board;
+2. a four-column inquiry index for agentic payments, cross-border money, identity and trust, and financial infrastructure;
+3. one lead story selected by `featured: true`, with the newest post as fallback;
+4. a modular field-note grid that appears only when additional Poza articles exist;
+5. the founder archive, which preserves the original 2022 essays;
+6. an editorial position and the existing early-access form.
+
+The research board is semantic HTML and responsive SVG, not a generated raster image. This keeps its transaction labels exact, exposes a text equivalent to assistive technology, and allows small technical fragments to be removed on narrow screens without losing the core message. The active Insights navigation state uses a teal underline instead of a pill.
 
 Do not create empty search, filtering, carousel, or newsletter controls. Add those only when the corresponding behavior and content depth exist.
 
