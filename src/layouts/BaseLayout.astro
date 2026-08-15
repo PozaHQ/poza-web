@@ -38,6 +38,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = new URL(ogImagePath, siteUrl).href;
 const organizationId = new URL("/#organization", siteUrl).href;
 const websiteId = new URL("/#website", siteUrl).href;
+const isInsights = Astro.url.pathname.startsWith("/insights");
 
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
@@ -173,7 +174,7 @@ const navLinks = [
                 <a href="/#payments">Payments</a>
                 <a href="/#invest">Investing</a>
                 <a href="/#agentic">AI agents</a>
-                <a href="/insights">Insights</a>
+                <a class="nav-insights" href="/insights" aria-current={isInsights ? "page" : undefined}>Insights</a>
                 <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
                   Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
                 </a>
@@ -210,7 +211,7 @@ const navLinks = [
               <a href="/#payments">Payments</a>
               <a href="/#invest">Investing</a>
               <a href="/#agentic">AI agents</a>
-              <a href="/insights">Insights</a>
+              <a class="nav-insights" href="/insights" aria-current={isInsights ? "page" : undefined}>Insights</a>
               <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
                 Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
               </a>

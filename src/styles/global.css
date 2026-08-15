@@ -1232,6 +1232,21 @@ p {
   color: var(--poza-dark);
 }
 
+.site-header--legal .primary-nav .nav-insights[aria-current="page"] {
+  position: relative;
+  color: var(--poza-primary);
+}
+
+.site-header--legal .primary-nav .nav-insights[aria-current="page"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 1px;
+  background: var(--poza-primary);
+  content: "";
+}
+
 .site-header--legal .nav-toggle span {
   background: var(--poza-dark);
 }
@@ -1243,6 +1258,10 @@ p {
 
 .site-shell--legal .mobile-nav a {
   color: var(--poza-dark);
+}
+
+.site-shell--legal .mobile-nav .nav-insights[aria-current="page"] {
+  color: var(--poza-primary);
 }
 
 .legal-page {
