@@ -15,17 +15,27 @@ interface Props {
   description?: string;
   /** Light prose pages (Terms) without the marketing hero header treatment. */
   variant?: "marketing" | "legal";
+  ogType?: "website" | "article";
+  ogImagePath?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
 }
 
 const {
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
   variant = "marketing",
+  ogType = "website",
+  ogImagePath = "/assets/generated/og-social-card.png",
+  ogImageAlt = `${SITE_NAME}: ${PRODUCT_PROMISE}`,
+  ogImageWidth = 1693,
+  ogImageHeight = 929,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://poza.co");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const ogImageUrl = new URL("/assets/generated/og-social-card.png", siteUrl).href;
+const ogImageUrl = new URL(ogImagePath, siteUrl).href;
 const organizationId = new URL("/#organization", siteUrl).href;
 const websiteId = new URL("/#website", siteUrl).href;
 
@@ -74,6 +84,7 @@ const navLinks = [
   { href: "#payments", label: "Payments" },
   { href: "#invest", label: "Investing" },
   { href: "#agentic", label: "AI agents" },
+  { href: "/insights", label: "Insights" },
 ];
 ---
 
@@ -86,7 +97,7 @@ const navLinks = [
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#FFF9F3" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
     {
       variant === "marketing" && (
@@ -102,20 +113,21 @@ const navLinks = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1693" />
-    <meta property="og:image:height" content="929" />
-    <meta property="og:image:alt" content={`${SITE_NAME}: ${PRODUCT_PROMISE}`} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_ZA" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@PozaHQ" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={`${SITE_NAME}: ${PRODUCT_PROMISE}`} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <script is:inline type="application/ld+json" set:html={structuredData} />
+    <slot name="head" />
     <title>{title}</title>
   </head>
   <body>
@@ -161,6 +173,7 @@ const navLinks = [
                 <a href="/#payments">Payments</a>
                 <a href="/#invest">Investing</a>
                 <a href="/#agentic">AI agents</a>
+                <a href="/insights">Insights</a>
                 <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
                   Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
                 </a>
@@ -197,6 +210,7 @@ const navLinks = [
               <a href="/#payments">Payments</a>
               <a href="/#invest">Investing</a>
               <a href="/#agentic">AI agents</a>
+              <a href="/insights">Insights</a>
               <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
                 Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
               </a>
