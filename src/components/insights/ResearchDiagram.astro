@@ -1,9 +1,31 @@
 ---
+import countries from "world-atlas/countries-110m.json";
+import { feature } from "topojson-client";
+
 const transactionRows = [
   ["TX 9381", "KE", "NG", "SETTLED"],
   ["TX 9382", "GH", "US", "SETTLED"],
   ["TX 9383", "ZA", "KE", "PENDING"],
 ];
+
+const africaCountryIds = new Set([
+  "12", "24", "72", "108", "120", "132", "140", "148", "174", "178", "180", "204", "226", "231", "232", "262", "266", "270", "288", "324", "384", "404", "426", "430", "434", "450", "454", "466", "478", "480", "504", "508", "516", "562", "566", "624", "646", "678", "686", "690", "694", "706", "710", "716", "728", "729", "732", "748", "768", "788", "800", "834", "854", "894",
+]);
+const africa = feature(countries as any, (countries as any).objects.countries) as any;
+const project = ([longitude, latitude]: [number, number]) => [
+  250 + ((longitude + 18) / 70) * 390,
+  52 + ((38 - latitude) / 73) * 430,
+];
+const ringPath = (ring: [number, number][]) => ring.map((point, index) => {
+  const [x, y] = project(point);
+  return `${index === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`;
+}).join("") + "Z";
+const geometryPath = (geometry: any) => geometry.type === "Polygon"
+  ? geometry.coordinates.map(ringPath).join("")
+  : geometry.coordinates.flatMap((polygon: [number, number][][]) => polygon.map(ringPath)).join("");
+const africaPaths: Array<{ name: string; path: string }> = africa.features
+  .filter((country: any) => africaCountryIds.has(String(Number(country.id))))
+  .map((country: any) => ({ name: country.properties?.name ?? "African country", path: geometryPath(country.geometry) }));
 ---
 
 <figure class="research-board" aria-labelledby="research-board-title research-board-summary">
@@ -26,26 +48,23 @@ const transactionRows = [
     <path class="registration" d="M76 70H776M76 150H776M76 230H776M76 310H776M76 390H776M76 470H776" />
 
     <g class="africa-map">
-      <path class="africa-fill" d="M371 67L407 60L447 68L488 68L522 78L565 78L603 94L615 118L598 139L586 174L603 201L589 230L564 245L551 286L529 317L512 346L493 377L482 413L463 451L445 485L422 474L411 442L396 415L388 380L370 351L357 317L330 296L312 266L287 246L269 220L253 185L268 155L288 125L316 106L343 82Z" fill="url(#map-lines)" />
-      <path d="M371 67L407 60L447 68L488 68L522 78L565 78L603 94L615 118L598 139L586 174L603 201L589 230L564 245L551 286L529 317L512 346L493 377L482 413L463 451L445 485L422 474L411 442L396 415L388 380L370 351L357 317L330 296L312 266L287 246L269 220L253 185L268 155L288 125L316 106L343 82Z" />
-      <path d="M593 271L609 295L604 337L590 374L580 343L582 306Z" />
-      <path d="M278 158L337 170L382 156L435 176L492 164L560 185M312 266L359 247L409 261L462 241L529 259M357 317L407 302L461 326L512 346M388 380L432 365L482 413M343 82L363 121L337 170M447 68L435 176M565 78L560 185M409 261L411 442" />
+      {africaPaths.map((country) => <path d={country.path} data-country={country.name} />)}
     </g>
 
     <g class="routes">
-      <path d="M216 113C294 18 476 23 623 115C686 154 713 198 744 247" />
-      <path d="M183 237C291 270 361 247 453 177C549 105 643 117 753 132" />
-      <path d="M202 402C322 398 341 303 443 285C544 267 636 331 759 300" />
-      <path d="M338 521C401 454 490 441 552 373C617 301 661 263 763 265" />
-      <path d="M453 177C473 225 471 261 443 285C418 311 417 354 432 365" />
-      <circle cx="216" cy="113" r="3" /><circle cx="453" cy="177" r="4" /><circle cx="443" cy="285" r="4" />
-      <circle cx="432" cy="365" r="4" /><circle cx="552" cy="373" r="3" /><circle cx="623" cy="115" r="3" />
+      <path d="M214 116C303 18 445 22 524 99C600 171 678 161 748 247" />
+      <path d="M183 237C269 268 315 263 369 237C433 207 471 166 524 99C585 21 683 91 753 132" />
+      <path d="M202 402C319 399 387 337 555 284C646 255 689 319 759 300" />
+      <path d="M338 521C389 470 447 458 506 429C591 386 661 294 763 265" />
+      <path d="M349 244C400 237 496 251 555 284C582 300 560 374 506 429" />
+      <circle cx="253" cy="189" r="3" /><circle cx="349" cy="244" r="4" /><circle cx="369" cy="237" r="4" />
+      <circle cx="555" cy="284" r="4" /><circle cx="506" cy="429" r="4" /><circle cx="524" cy="99" r="3" />
       <rect x="344" y="31" width="6" height="6" /><rect x="709" y="153" width="6" height="6" /><rect x="217" y="287" width="6" height="6" />
     </g>
 
     <g class="callout-lines">
-      <path d="M112 100H204L245 151" /><path d="M635 95H704L739 62" />
-      <path d="M161 347H263L307 315" /><path d="M606 365H697L742 329" />
+      <path d="M112 100H204L253 189" /><path d="M635 95H704L739 62" />
+      <path d="M161 347H263L349 244" /><path d="M606 365H697L742 329" />
     </g>
     <g class="reference-numbers">
       <text x="92" y="72">01</text><text x="746" y="61">02</text>
@@ -104,8 +123,7 @@ const transactionRows = [
   .research-board { position: relative; min-height: 590px; margin: 0; color: #18323c; font-family: "Courier New", monospace; }
   .research-board__drawing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .registration { stroke: #345e69; stroke-width: .45; opacity: .14; stroke-dasharray: 2 6; }
-  .africa-map path { stroke: #745e4e; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; opacity: .78; }
-  .africa-map path:not(.africa-fill) { fill: none; opacity: .32; }
+  .africa-map path { fill: url(#map-lines); stroke: #745e4e; stroke-width: .72; stroke-linecap: round; stroke-linejoin: round; opacity: .74; vector-effect: non-scaling-stroke; }
   .routes path { stroke: #0e5a6e; stroke-width: .8; opacity: .45; }
   .routes path:nth-child(2n) { stroke: #e8753b; opacity: .38; }
   .routes circle { fill: #f7f1e8; stroke: #0e5a6e; stroke-width: 1.1; }
