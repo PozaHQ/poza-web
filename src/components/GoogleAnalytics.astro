@@ -1,0 +1,230 @@
+---
+const measurementId = "G-ELG4WQVYQX";
+---
+
+<script is:inline define:vars={{ measurementId }}>
+  (() => {
+    const productionHosts = new Set(["poza.co", "www.poza.co"]);
+    const enabled = productionHosts.has(window.location.hostname);
+    const consentKey = "poza.analytics-consent.v1";
+    const validEvents = new Set(["generate_lead", "select_content", "share"]);
+    let loaded = false;
+    let consent = null;
+
+    try {
+      const stored = window.localStorage.getItem(consentKey);
+      if (stored === "granted" || stored === "denied") consent = stored;
+    } catch {
+      consent = null;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+    window.gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      wait_for_update: 500,
+    });
+    window.gtag("set", "ads_data_redaction", true);
+    window.gtag("set", "allow_google_signals", false);
+    window.gtag("set", "allow_ad_personalization_signals", false);
+
+    const loadGoogleTag = () => {
+      if (!enabled || loaded || consent !== "granted") return;
+      loaded = true;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.appendChild(script);
+
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, {
+        send_page_view: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+    };
+
+    const clearAnalyticsCookies = () => {
+      const names = document.cookie
+        .split(";")
+        .map((cookie) => cookie.split("=")[0].trim())
+        .filter((name) => name === "_ga" || name.startsWith("_ga_"));
+      for (const name of names) {
+        document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=.poza.co; SameSite=Lax`;
+      }
+    };
+
+    const setConsent = (choice) => {
+      consent = choice;
+      try {
+        window.localStorage.setItem(consentKey, choice);
+      } catch {
+        // The current page still respects the visitor's choice when storage is unavailable.
+      }
+
+      window.gtag("consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: choice,
+      });
+
+      if (choice === "granted") loadGoogleTag();
+      else clearAnalyticsCookies();
+
+      const banner = document.querySelector("[data-analytics-consent]");
+      if (banner instanceof HTMLElement) banner.hidden = true;
+    };
+
+    const track = (eventName, parameters = {}) => {
+      if (!enabled || consent !== "granted" || !validEvents.has(eventName)) return;
+      loadGoogleTag();
+      window.gtag("event", eventName, parameters);
+    };
+
+    window.pozaAnalytics = { setConsent, track };
+
+    if (consent === "granted") {
+      window.gtag("consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      loadGoogleTag();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const banner = document.querySelector("[data-analytics-consent]");
+      const allow = document.querySelector("[data-analytics-allow]");
+      const deny = document.querySelector("[data-analytics-deny]");
+
+      if (!enabled) return;
+      if (banner instanceof HTMLElement) banner.hidden = consent !== null;
+
+      allow?.addEventListener("click", () => setConsent("granted"));
+      deny?.addEventListener("click", () => setConsent("denied"));
+
+      document.querySelectorAll("[data-analytics-settings]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!(banner instanceof HTMLElement)) return;
+          banner.hidden = false;
+          if (allow instanceof HTMLElement) allow.focus();
+        });
+      });
+
+      document.addEventListener("poza:waitlist-joined", (event) => {
+        const formId = event instanceof CustomEvent && typeof event.detail?.formId === "string"
+          ? event.detail.formId
+          : "waitlist";
+        track("generate_lead", {
+          form_id: formId,
+          page_path: window.location.pathname,
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+
+        const copyButton = event.target.closest("[data-copy-article-url]");
+        if (copyButton) {
+          track("share", {
+            method: "copy_link",
+            content_type: "article",
+            item_id: window.location.pathname,
+          });
+          return;
+        }
+
+        const link = event.target.closest("a[href]");
+        if (!(link instanceof HTMLAnchorElement)) return;
+        const url = new URL(link.href, window.location.href);
+
+        if (url.hash === "#waitlist" || url.pathname === "/" && url.hash.startsWith("#waitlist")) {
+          const section = link.closest("section[id]");
+          track("select_content", {
+            content_type: "waitlist_cta",
+            content_id: section?.id || link.className || "site_cta",
+          });
+          return;
+        }
+
+        if (url.origin === window.location.origin && url.pathname.startsWith("/insights/") && url.pathname !== window.location.pathname) {
+          track("select_content", {
+            content_type: "article",
+            content_id: url.pathname,
+          });
+          return;
+        }
+
+        if (url.hostname === "x.com" && url.pathname.includes("intent")) {
+          track("share", { method: "x", content_type: "article", item_id: window.location.pathname });
+        } else if (url.hostname === "www.linkedin.com" && url.pathname.includes("sharing")) {
+          track("share", { method: "linkedin", content_type: "article", item_id: window.location.pathname });
+        }
+      });
+    }, { once: true });
+  })();
+</script>
+
+<aside class="analytics-consent" data-analytics-consent hidden aria-label="Analytics preferences">
+  <div>
+    <strong>Help Poza improve</strong>
+    <p>
+      Allow privacy-focused analytics so we can understand which pages and essays are useful.
+      We do not send email addresses or form contents to Google Analytics.
+      <a href="/privacy#analytics">Learn more</a>
+    </p>
+  </div>
+  <div class="analytics-consent__actions">
+    <button type="button" data-analytics-deny>Use essential only</button>
+    <button type="button" data-analytics-allow>Allow analytics</button>
+  </div>
+</aside>
+
+<style>
+  .analytics-consent {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    left: 22px;
+    z-index: 30;
+    display: grid;
+    width: min(760px, calc(100% - 44px));
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px;
+    margin-left: auto;
+    padding: 22px;
+    border: 1px solid rgba(255, 249, 243, 0.18);
+    border-radius: 10px;
+    color: #fff9f3;
+    background: rgba(14, 42, 54, 0.97);
+    box-shadow: 0 24px 70px rgba(5, 18, 24, 0.28);
+    backdrop-filter: blur(14px);
+  }
+
+  .analytics-consent[hidden] { display: none; }
+  .analytics-consent strong { font: 400 1.16rem Georgia, "Times New Roman", serif; }
+  .analytics-consent p { max-width: 510px; margin: 8px 0 0; color: rgba(255, 249, 243, 0.68); font-size: 0.72rem; line-height: 1.6; }
+  .analytics-consent a { color: #fff9f3; text-decoration: underline; text-underline-offset: 3px; }
+  .analytics-consent__actions { display: flex; gap: 9px; }
+  .analytics-consent button { min-height: 40px; padding: 0 14px; border: 1px solid rgba(255, 249, 243, 0.28); border-radius: 6px; color: #fff9f3; background: transparent; font-size: 0.68rem; font-weight: 750; cursor: pointer; }
+  .analytics-consent button:last-child { border-color: #fff9f3; color: #0e2a36; background: #fff9f3; }
+  .analytics-consent button:hover, .analytics-consent button:focus-visible { outline: 2px solid rgba(233, 174, 127, 0.8); outline-offset: 2px; }
+
+  @media (max-width: 700px) {
+    .analytics-consent { right: 12px; bottom: 12px; left: 12px; width: calc(100% - 24px); grid-template-columns: 1fr; gap: 18px; padding: 19px; }
+    .analytics-consent__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 430px) {
+    .analytics-consent__actions { grid-template-columns: 1fr; }
+  }
+</style>

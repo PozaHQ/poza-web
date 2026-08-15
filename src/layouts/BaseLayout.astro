@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
+import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import { Icon } from "astro-icon/components";
 import {
   DEFAULT_DESCRIPTION,
@@ -139,6 +140,7 @@ const navLinks = [
     <title>{title}</title>
   </head>
   <body>
+    <GoogleAnalytics />
     <div class="site-preloader" data-poza-preloader>
       <div class="site-preloader__inner">
         <img

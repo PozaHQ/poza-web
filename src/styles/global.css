@@ -409,17 +409,25 @@ a {
   gap: 18px;
 }
 
-.footer-resources a {
+.footer-resources a,
+.footer-resources button {
+  padding: 0;
+  border: 0;
   color: rgba(255, 255, 255, 0.62);
+  background: transparent;
   font-size: 0.76rem;
+  font-family: inherit;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.24);
   text-underline-offset: 3px;
+  cursor: pointer;
   transition: color 180ms ease;
 }
 
 .footer-resources a:hover,
-.footer-resources a:focus-visible {
+.footer-resources a:focus-visible,
+.footer-resources button:hover,
+.footer-resources button:focus-visible {
   color: #fff;
 }
 
