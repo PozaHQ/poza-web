@@ -1,0 +1,135 @@
+---
+import countries from "world-atlas/countries-110m.json";
+import { feature } from "topojson-client";
+
+const africaCountryIds = new Set([
+  "12", "24", "72", "108", "120", "132", "140", "148", "174", "178", "180", "204", "226", "231", "232", "262", "266", "270", "288", "324", "384", "404", "426", "430", "434", "450", "454", "466", "478", "480", "504", "508", "516", "562", "566", "624", "646", "678", "686", "690", "694", "706", "710", "716", "728", "729", "732", "748", "768", "788", "800", "818", "834", "854", "894",
+]);
+const africa = feature(countries as any, (countries as any).objects.countries) as any;
+const project = ([longitude, latitude]: [number, number]) => [
+  168 + ((longitude + 18) / 70) * 300,
+  42 + ((38 - latitude) / 73) * 330,
+];
+const ringPath = (ring: [number, number][]) => ring.map((point, index) => {
+  const [x, y] = project(point);
+  return `${index === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`;
+}).join("") + "Z";
+const geometryPath = (geometry: any) => geometry.type === "Polygon"
+  ? geometry.coordinates.map(ringPath).join("")
+  : geometry.coordinates.flatMap((polygon: [number, number][][]) => polygon.map(ringPath)).join("");
+const africaPaths: Array<{ name: string; path: string }> = africa.features
+  .filter((country: any) => africaCountryIds.has(String(Number(country.id))))
+  .map((country: any) => ({ name: country.properties?.name ?? "African country", path: geometryPath(country.geometry) }));
+---
+
+<aside class="systems-panel" aria-labelledby="systems-view-title">
+  <figure class="systems-map" aria-describedby="systems-view-summary">
+    <figcaption id="systems-view-title">Systems view</figcaption>
+    <p id="systems-view-summary" class="visually-hidden">A geographic systems view of identity, mandates, settlement, and proof across African payment routes.</p>
+    <svg viewBox="0 0 640 420" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="article-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#0e5a6e" opacity=".18" /></pattern>
+      </defs>
+      <rect x="94" y="20" width="494" height="384" fill="url(#article-dots)" />
+      <g class="country-lines">{africaPaths.map((country) => <path d={country.path} data-country={country.name} />)}</g>
+      <g class="system-routes">
+        <path d="M225 163L284 121L340 197L405 236L437 291L423 335" />
+        <path d="M212 196L279 191L340 197L386 146L458 151" />
+        <path d="M237 211C285 244 330 229 405 236C461 241 492 209 524 180" />
+        <path d="M284 121C315 162 326 179 340 197" />
+        <circle cx="225" cy="163" r="3" /><rect x="279" y="116" width="9" height="9" />
+        <circle cx="340" cy="197" r="4" /><rect x="400" y="231" width="10" height="10" />
+        <circle cx="437" cy="291" r="3" /><rect x="418" y="330" width="9" height="9" />
+        <circle cx="279" cy="191" r="3" /><circle cx="386" cy="146" r="3" />
+      </g>
+      <g class="annotation-lines"><path d="M168 75H100V40"/><path d="M468 100H545V73"/><path d="M185 208H76V170"/><path d="M345 278H82V310"/></g>
+    </svg>
+    <span class="map-label map-label-identity"><b>01</b><strong>Identity</strong><small>Verifiable identity<br />layer</small></span>
+    <span class="map-label map-label-mandate"><b>02</b><strong>Mandate</strong><small>User intent &amp;<br />permissions</small></span>
+    <span class="map-label map-label-settlement"><b>03</b><strong>Settlement</strong><small>Interoperable<br />rails</small></span>
+    <span class="map-label map-label-proof"><b>04</b><strong>Proof</strong><small>Cryptographic<br />assurance</small></span>
+  </figure>
+
+  <div class="system-cards">
+    <section class="trace-card">
+      <h2>Transaction trace</h2>
+      <span>TX 9381 <b>KE → NG</b> SETTLED</span>
+      <span>TX 9382 <b>GH → US</b> SETTLED</span>
+      <span>TX 9383 <b>ZA → KE</b> <em>PENDING</em></span>
+      <span>TX 9384 <b>KE → US</b> SETTLED</span>
+    </section>
+    <section class="ledger-card">
+      <h2>Systems ledger</h2>
+      <span><b>01</b> Identity <i>OK</i></span><span><b>02</b> Mandate <i>OK</i></span>
+      <span><b>03</b> Settlement <i>OK</i></span><span><b>04</b> Proof <i>OK</i></span>
+    </section>
+    <section class="note-card">
+      <h2>Field note · 24.05</h2>
+      <p>Cross-border corridors are<br />systems, not events.</p>
+      <p>Design for verifiability,<br />not velocity.</p>
+      <i>Poza</i>
+    </section>
+    <section class="index-card">
+      <h2>Flow index</h2>
+      <p><span></span>Outbound volume</p><p><span></span>Settlement success</p>
+      <svg viewBox="0 0 210 105" fill="none" aria-hidden="true">
+        <path class="chart-grid" d="M12 15H202M12 43H202M12 71H202M35 7V83M80 7V83M125 7V83M170 7V83"/>
+        <path class="chart-teal" d="M12 75L42 50L72 59L102 36L133 33L164 33L195 19"/>
+        <path class="chart-orange" d="M12 91L42 67L72 84L102 78L133 59L164 59L195 50"/>
+        <text x="7" y="101">Q1</text><text x="67" y="101">Q2</text><text x="127" y="101">Q3</text><text x="187" y="101">Q4</text>
+      </svg>
+    </section>
+  </div>
+</aside>
+
+<style>
+  .systems-panel { position: sticky; top: 18px; align-self: start; min-width: 0; }
+  .systems-map { position: relative; min-height: 420px; margin: 0; }
+  .systems-map figcaption { position: absolute; top: 7px; left: 28%; z-index: 2; color: #0e5a6e; font-size: .62rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+  .systems-map > svg { width: 100%; height: auto; }
+  .country-lines path { fill: rgba(255, 249, 243, .42); stroke: #63777e; stroke-width: .52; opacity: .56; vector-effect: non-scaling-stroke; }
+  .system-routes path { stroke: #0e5a6e; stroke-width: 1.05; }
+  .system-routes path:nth-child(2n) { stroke: #ed6a2f; }
+  .system-routes circle { fill: #fff9f3; stroke: #0e5a6e; stroke-width: 1.1; }
+  .system-routes rect { fill: #0e5a6e; }
+  .system-routes rect:nth-of-type(2) { fill: #ed6a2f; }
+  .annotation-lines { stroke: #839399; stroke-width: .55; opacity: .62; }
+  .map-label { position: absolute; display: grid; gap: 5px; color: #526870; font-size: .65rem; line-height: 1.45; }
+  .map-label b { color: #0e2a36; font: 700 .72rem "Courier New", monospace; }
+  .map-label strong { color: #0e5a6e; font-size: .65rem; letter-spacing: .09em; text-transform: uppercase; }
+  .map-label small { font-size: .62rem; }
+  .map-label-identity { top: 32px; right: 0; }
+  .map-label-mandate { top: 144px; right: -2px; }
+  .map-label-settlement { top: 133px; left: 0; }
+  .map-label-proof { top: 275px; left: 9%; }
+  .system-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .system-cards > section { min-height: 136px; padding: 18px 19px; border: 1px solid rgba(14, 42, 54, .13); background: rgba(255, 249, 243, .72); }
+  .system-cards h2 { margin: 0 0 17px; padding-bottom: 8px; border-bottom: 1px solid rgba(14, 42, 54, .15); color: #0e5a6e; font: 800 .61rem Inter, sans-serif; letter-spacing: .11em; text-transform: uppercase; }
+  .trace-card span { display: grid; grid-template-columns: 63px 1fr auto; gap: 5px; margin-top: 8px; color: #42575f; font: .62rem "Courier New", monospace; }
+  .trace-card b, .trace-card em { font-weight: 400; font-style: normal; }
+  .trace-card em { color: #ed6a2f; }
+  .ledger-card span { display: grid; grid-template-columns: 24px 1fr auto; padding: 5px 0; border-bottom: 1px dotted rgba(14, 42, 54, .15); color: #42575f; font: .62rem "Courier New", monospace; }
+  .ledger-card b, .ledger-card i { font-weight: 400; font-style: normal; }
+  .note-card { position: relative; }
+  .note-card p { margin: 13px 0 0; color: #435860; font: italic .86rem/1.5 Georgia, serif; }
+  .note-card > i { position: absolute; right: 18px; bottom: 14px; color: #65787f; font: italic 1rem Georgia, serif; }
+  .index-card > p { display: flex; align-items: center; gap: 7px; margin: 6px 0; color: #586c74; font-size: .6rem; }
+  .index-card > p span { width: 11px; height: 2px; background: #0e5a6e; }
+  .index-card > p:nth-of-type(2) span { background: #ed6a2f; }
+  .index-card svg { width: 100%; margin-top: 4px; }
+  .chart-grid { stroke: #647a82; stroke-width: .45; opacity: .18; }
+  .chart-teal { stroke: #0e5a6e; stroke-width: 1.2; }
+  .chart-orange { stroke: #ed6a2f; stroke-width: 1.15; }
+  .index-card text { fill: #52666e; font: 7px "Courier New", monospace; }
+
+  @media (max-width: 1150px) {
+    .systems-panel { position: static; }
+    .systems-map { min-height: 380px; }
+  }
+  @media (max-width: 700px) {
+    .systems-map { min-height: 330px; }
+    .system-cards { grid-template-columns: 1fr; }
+    .map-label { font-size: .55rem; }
+    .map-label small { display: none; }
+  }
+</style>

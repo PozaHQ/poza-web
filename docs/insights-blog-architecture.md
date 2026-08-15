@@ -76,6 +76,8 @@ The Insights index follows a research publication hierarchy rather than extendin
 
 The research board is semantic HTML and responsive SVG, not a generated raster image. This keeps its transaction labels exact, exposes a text equivalent to assistive technology, and allows small technical fragments to be removed on narrow screens without losing the core message. The active Insights navigation state uses a teal underline instead of a pill.
 
+Article pages use the same research-publication system. The desktop opening is a three-column composition with a sticky thesis and table-of-contents rail, the article title and prose, and an article-specific systems panel. The systems panel uses the same geographic country dataset as the Insights index and combines the Africa network view with transaction trace, systems ledger, field note, and flow-index modules. A sticky continuation bar links to the first article section. On smaller screens, the layout becomes a single reading column and the systems panel moves below the article introduction.
+
 Do not create empty search, filtering, carousel, or newsletter controls. Add those only when the corresponding behavior and content depth exist.
 
 Illustrations use tactile editorial media: technical pen, graphite, dry brush, and imperfect risograph texture on warm paper. Avoid glossy 3D objects, glass, neon, generic robots, coins, and UI mockups. Hand-drawn route lines and construction marks are the recurring motif. Motion is limited to restrained scroll reveals and image scale on hover, with reduced-motion behavior inherited from the global stylesheet.
