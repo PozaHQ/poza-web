@@ -1,0 +1,9 @@
+Use case: style-transfer
+Asset type: Poza Insights inline editorial illustration
+Primary request: Reinterpret the mandate chain as a tactile hand-rendered editorial illustration. Show the sequence from human permission to a bounded rule, a scoped credential, a durable receipt, and a visible recovery path.
+Scene/backdrop: Warm uncoated ivory paper with fine fibers, small graphite smudges, and imperfect print texture.
+Subject: Four connected hand-drawn symbols arranged in a measured horizontal sequence: an open permission ring, a narrow policy gate, a simple key with deliberately limited teeth, and a paper receipt with a verification mark. A burnt-orange thread connects the symbols and curves back underneath as a recovery route ending in a small arrow near the start. Use construction marks and tiny abstract ink annotations, with no readable text.
+Style/medium: Sophisticated newspaper opinion-page illustration using black technical pen, graphite, dry brush, rubber-stamp texture, and imperfect two-color risograph. Visible human line wobble, ink pooling, faint erased guides, and slight registration drift.
+Composition/framing: Wide 8:5 landscape, balanced spacing, generous negative space, clear sequence at article width.
+Color palette: Poza deep navy and teal, burnt orange thread, muted celery green accents, warm ivory paper. Low saturation.
+Constraints: No words, readable letters, numbers, logos, UI panels, photorealism, 3D, glass, metallic surfaces, neon, robots, coins, circuit boards, or watermark.

@@ -1,0 +1,9 @@
+Use case: style-transfer
+Asset type: Poza Insights featured article artwork, wide editorial web image
+Primary request: Reinterpret the concept of an AI signal reaching a human permission checkpoint and then a bounded payment route as a tactile, hand-rendered editorial illustration.
+Scene/backdrop: Warm uncoated ivory paper with subtle fibers, light foxing, and irregular screen-print texture.
+Subject: On the left, an abstract cluster of loose signal marks and tiny dots. In the center, a strong hand-drawn circular permission seal containing a simple open palm. On the right, one disciplined route line passing through a small rectangular policy gate. The orange route should visibly stop at the seal, then continue only after it.
+Style/medium: Sophisticated financial editorial illustration made with black technical pen, soft graphite, dry brush, and imperfect two-color risograph printing. Uneven line pressure, minor ink bleed, hand-painted fills, slight misregistration, visible construction marks.
+Composition/framing: 16:9 landscape, generous negative space, clear left-to-right visual hierarchy, suitable for cropping inside a rounded editorial card.
+Color palette: Poza deep navy and teal ink, burnt orange route, muted celery green accent, warm ivory paper. Low saturation.
+Constraints: No words, letters, numbers, logos, UI card, photorealism, 3D, glass, metallic surfaces, neon glow, robot, coins, circuit board, stock-art polish, or watermark. Preserve conceptual clarity at thumbnail size.
