@@ -13,7 +13,7 @@ tags:
   - Banking 4.1
   - African fintech
   - Payment infrastructure
-readingTime: 8
+readingTime: 10
 featured: true
 draft: false
 ogImage: "/assets/generated/insights/agentic-payments-authority-editorial-og.jpg"
@@ -37,19 +37,49 @@ If banking and transacting can happen everywhere, how do we preserve human autho
 
 That is the question this follow-up addresses.
 
-For most of the internet's history, the person choosing a product, approving a purchase, and making a payment was assumed to be present at the same moment.
+Delegated purchasing is not new.
 
-A click on “Buy” did several jobs at once. It expressed intent. It authorized the merchant. It selected a payment method. It created evidence that the customer had acted.
+Long before AI agents, people relied on other people to act on their behalf. A personal secretary might arrange a trip, book flights, reserve accommodation, purchase supplies, and manage the resulting receipts. Travel agents, brokers, household staff, and procurement teams have performed similar roles for generations.
 
-AI agents separate these actions.
+What was scarce was not delegation itself. It was access to capable assistance.
 
-An agent may discover an option today, compare it with alternatives tomorrow, and prepare a payment later. It may act across several merchants, currencies, accounts, and payment systems. The person may be present for some decisions and absent for others.
+For much of history, having someone continuously available to organize information, coordinate plans, and execute purchases was largely reserved for wealthy individuals and sufficiently large organizations. AI agents could make a version of that assistance available to far more people.
 
-This changes the central question in digital payments.
+A useful way to think about an agent is therefore as a personal secretary. You give it an objective, provide relevant context, and allow it to complete a series of connected tasks on your behalf.
 
-The question is no longer only, “Can this transaction be processed?”
+You might ask it to plan a trip to Nairobi, find a suitable flight and hotel, stay within a total budget, and seek approval before booking anything non-refundable.
 
-It is also, “Who gave this system permission to act, what exactly did they permit, and can every party prove it afterward?”
+A capable secretary would not need instructions for every search, comparison, form, and phone call. They would exercise judgment within the assignment. But their competence would not give them unlimited authority.
+
+Even if you trusted them, you would still define boundaries. You might give them access to a particular account or card, establish a budget, restrict what it could be used for, and identify decisions that required your approval. A more sophisticated secretary might need less procedural guidance, but they would still need to understand the intended outcome and the limits of their mandate.
+
+There is a Shona saying: *kuudza mwana hupedzisira*.
+
+It means that when you give someone an instruction, you must carry the instruction through to its conclusion. You should not assume that the other person will infer every condition, exception, or consequence that exists only in your mind.
+
+The saying places responsibility on the person giving the instruction as well as the person carrying it out. If an important boundary was never communicated, the resulting mistake cannot be understood only as a failure of execution.
+
+This principle becomes especially important when an instruction grants access to money. “Plan my trip to Nairobi” communicates an objective. It does not, by itself, establish how much may be spent, which payment method may be used, whether the booking must be refundable, or which decisions require further approval.
+
+The agent may determine how to achieve the objective. The payment system must determine whether each proposed action remains within the authority granted by the user.
+
+This is where agentic payments differ from the delegation that payment systems have historically tolerated.
+
+A secretary could use an employer's card, but the payment network would usually see only that valid card credentials had been presented. It would not necessarily know who had been delegated the task, what they had been asked to accomplish, or whether the resulting purchase remained within their instructions.
+
+Most consumer payment interfaces similarly collapsed several roles into one moment. The person selecting the product, approving the purchase, entering the payment credentials, and receiving the result was generally treated as the same participant.
+
+AI agents separate those roles more visibly and at a much larger scale.
+
+An agent may discover an option today, compare it with alternatives tomorrow, and prepare a payment later. It may act across several merchants, currencies, accounts, and payment systems. The person may be present when establishing the mandate but absent when the agent encounters the transaction that satisfies it.
+
+The secretary analogy also has limits. A human secretary operates within a continuing relationship shaped by professional expectations, social judgment, and personal accountability. An AI agent has no inherent loyalty or independent duty to protect the user. It may misunderstand an instruction, act on incorrect information, or be influenced by hostile content encountered while completing the task.
+
+Its financial authority must therefore exist outside the model.
+
+The central question is no longer only, “Can this transaction be processed?”
+
+It is also, “Did the user give the agent a sufficiently complete mandate, did this action remain within that mandate, and can every party prove it afterward?”
 
 That is the real infrastructure problem behind agentic payments.
 
