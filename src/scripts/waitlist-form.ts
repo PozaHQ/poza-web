@@ -46,6 +46,9 @@ for (const form of forms) {
       }
       form.reset();
       setMessage("You're on the list. We'll be in touch soon.", "ok");
+      document.dispatchEvent(new CustomEvent("poza:waitlist-joined", {
+        detail: { formId: input.id || "waitlist" },
+      }));
     } catch {
       setMessage("Something went wrong. Please try again.", "error");
     } finally {
