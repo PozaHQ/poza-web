@@ -15,7 +15,7 @@ export const DEFAULT_DESCRIPTION =
 
 /** schema.org Organization description */
 export const ORGANIZATION_DESCRIPTION =
-  "Poza helps Africans and the diaspora move, hold, invest, and spend money across borders with clarity and trust. Multi-currency accounts, cards with rules, fractional US investing, and scoped AI-agent payments with human approval.";
+  "Poza is an African financial technology company helping Africans and the diaspora move, hold, invest, and spend money across borders. Poza offers multi-currency accounts, cards with rules, and fractional US investing, and is developing scoped agentic payments with human approval.";
 
 /** Product promise from poza-docs/company/strategy.md */
 export const PRODUCT_PROMISE =

@@ -6,6 +6,8 @@ const insights = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     excerpt: z.string(),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
