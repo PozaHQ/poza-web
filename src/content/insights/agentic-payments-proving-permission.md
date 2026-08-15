@@ -37,6 +37,8 @@ If banking and transacting can happen everywhere, how do we preserve human autho
 
 That is the question this follow-up addresses.
 
+<span class="article-story-cue" data-story-cue="delegation" aria-hidden="true"></span>
+
 Delegated purchasing is not new.
 
 Long before AI agents, people relied on other people to act on their behalf. A personal secretary might arrange a trip, book flights, reserve accommodation, purchase supplies, and manage the resulting receipts. Travel agents, brokers, household staff, and procurement teams have performed similar roles for generations.
@@ -53,6 +55,8 @@ A capable secretary would not need instructions for every search, comparison, fo
 
 Even if you trusted them, you would still define boundaries. You might give them access to a particular account or card, establish a budget, restrict what it could be used for, and identify decisions that required your approval. A more sophisticated secretary might need less procedural guidance, but they would still need to understand the intended outcome and the limits of their mandate.
 
+<span class="article-story-cue" data-story-cue="instruction" aria-hidden="true"></span>
+
 There is a Shona saying: *kuudza mwana hupedzisira*.
 
 It means that when you give someone an instruction, you must carry the instruction through to its conclusion. You should not assume that the other person will infer every condition, exception, or consequence that exists only in your mind.
@@ -62,6 +66,8 @@ The saying places responsibility on the person giving the instruction as well as
 This principle becomes especially important when an instruction grants access to money. “Plan my trip to Nairobi” communicates an objective. It does not, by itself, establish how much may be spent, which payment method may be used, whether the booking must be refundable, or which decisions require further approval.
 
 The agent may determine how to achieve the objective. The payment system must determine whether each proposed action remains within the authority granted by the user.
+
+<span class="article-story-cue" data-story-cue="roles" aria-hidden="true"></span>
 
 This is where agentic payments differ from the delegation that payment systems have historically tolerated.
 
@@ -126,7 +132,7 @@ This distinction matters because the risk is not limited to a malicious agent. A
 
 The payment system must remain safe even when the model is wrong.
 
-<figure class="article-visual">
+<figure class="article-visual" data-story-figure="requirements">
   <img src="/assets/generated/insights/agentic-payments-mandate-chain-editorial.webp" alt="A hand-drawn permission ring, policy gate, scoped key, and receipt connected by a reversible orange thread" loading="lazy" width="1440" height="900" />
   <figcaption>A payment mandate needs bounded authority, deterministic enforcement, a scoped credential, and a path back to the person who granted permission.</figcaption>
 </figure>
@@ -202,7 +208,7 @@ This is where the opportunity for Africa becomes specific. The continent does no
 
 An agent can simplify complexity for the user. The underlying system must still account for that complexity precisely.
 
-<figure class="article-visual">
+<figure class="article-visual" data-story-figure="cross-border">
   <img src="/assets/generated/insights/agentic-payments-cross-border-editorial.webp" alt="A hand-drawn verified transaction passing through three policy gates while retaining its authorization seal" loading="lazy" width="1440" height="900" />
   <figcaption>Cross-border execution becomes safer when identity and permission context travel with the transaction instead of being reconstructed at every boundary.</figcaption>
 </figure>

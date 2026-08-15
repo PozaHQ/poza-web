@@ -126,9 +126,9 @@ const articleSchema = JSON.stringify({
     {firstHeading && (
       <nav class="article-progress" aria-label="Continue reading">
         <div class="article-shell">
-          <a href={`#${firstHeading.slug}`}><span>Next in this essay</span><strong>{firstHeading.text}</strong></a>
+          <a href={`#${firstHeading.slug}`} data-article-next-link><span>Next in this essay</span><strong data-article-next-title>{firstHeading.text}</strong></a>
           <Icon name="lucide:chevron-down" aria-hidden="true" size={24} />
-          <a class="article-progress__button" href={`#${firstHeading.slug}`}>Continue reading <Icon name="lucide:arrow-down" aria-hidden="true" size={15} /></a>
+          <a class="article-progress__button" href={`#${firstHeading.slug}`} data-article-next-link><span data-article-next-button-label>Continue reading</span> <Icon name="lucide:arrow-down" aria-hidden="true" size={15} /></a>
         </div>
       </nav>
     )}
@@ -166,6 +166,8 @@ const articleSchema = JSON.stringify({
   .article-toc > span { margin-bottom: 7px; }
   .article-toc a { color: #5f727a; font-size: .67rem; line-height: 1.45; transition: color 180ms ease; }
   .article-toc a:hover, .article-toc a:focus-visible { color: #0e5a6e; }
+  .article-toc a[aria-current="true"] { position: relative; padding-left: 12px; color: #0e5a6e; font-weight: 750; }
+  .article-toc a[aria-current="true"]::before { position: absolute; top: .35em; bottom: .35em; left: 0; width: 2px; background: #ed6a2f; content: ""; }
   .article-share { padding: 16px; border: 1px solid rgba(14, 42, 54, .13); }
   .article-share p { display: flex; align-items: center; gap: 8px; margin: 0; color: #0e5a6e; font-size: .64rem; font-weight: 760; }
   .article-share > div { display: flex; gap: 8px; margin-top: 14px; }
@@ -194,6 +196,7 @@ const articleSchema = JSON.stringify({
   .article-prose .article-visual { margin: 3em 0; }
   .article-prose .article-visual img { width: 100%; height: auto; border: 1px solid rgba(14, 42, 54, .12); background: #eee4d4; }
   .article-prose .article-visual figcaption { margin-top: 10px; color: #6f7f85; font-size: .7rem; line-height: 1.5; }
+  .article-story-cue { display: block; width: 1px; height: 1px; margin: 0; overflow: hidden; opacity: 0; pointer-events: none; }
   .article-disclosure { display: flex; gap: 13px; margin-top: 50px; padding: 19px; border: 1px solid rgba(14, 42, 54, .13); color: #60737b; font-size: .72rem; line-height: 1.5; }
   .article-disclosure svg { flex: none; color: #0e5a6e; }
   .article-disclosure p { margin: 0; }
@@ -209,13 +212,18 @@ const articleSchema = JSON.stringify({
   .article-end-cta p { margin: 0 0 9px; color: #0e5a6e; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
   .article-end-cta h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 4.8rem); font-weight: 400; letter-spacing: -.05em; }
   .article-end-cta a { display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; background: #0e5a6e; color: #fff; font-size: .78rem; font-weight: 750; }
-  .article-progress { position: sticky; z-index: 8; bottom: 0; border-top: 1px solid rgba(14, 42, 54, .15); background: rgba(255, 249, 243, .96); backdrop-filter: blur(12px); }
+  .article-progress { --article-progress: 0%; position: sticky; z-index: 8; bottom: 0; border-top: 1px solid rgba(14, 42, 54, .15); background: rgba(255, 249, 243, .96); backdrop-filter: blur(12px); }
+  .article-progress::before { position: absolute; top: -1px; left: 0; width: var(--article-progress); height: 1px; background: #ed6a2f; content: ""; transition: width 240ms ease; }
   .article-progress > div { display: grid; min-height: 64px; grid-template-columns: 1fr auto 1fr; align-items: center; }
   .article-progress a:first-child { display: grid; gap: 4px; }
   .article-progress a:first-child span { color: #0e5a6e; font-size: .57rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
   .article-progress a:first-child strong { font-size: .72rem; font-weight: 600; }
   .article-progress > div > svg { color: #0e5a6e; }
   .article-progress__button { justify-self: end; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 208px; padding: 13px 18px; background: #0e5a6e; color: #fff; font-size: .72rem; font-weight: 750; }
+
+  @media (min-width: 1261px) {
+    .article-prose .article-visual[data-story-figure] { display: none; }
+  }
 
   @media (max-width: 1260px) {
     .article-shell { width: min(100% - 48px, 1400px); }
@@ -245,5 +253,8 @@ const articleSchema = JSON.stringify({
     .article-end-cta > div { grid-template-columns: 1fr; gap: 28px; }
     .article-progress__button { min-width: 150px; }
     .article-progress a:first-child strong { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .article-progress::before { transition: none; }
   }
 </style>
