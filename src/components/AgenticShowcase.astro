@@ -75,6 +75,11 @@ const flowSteps = [
         Authority you can see, limit and take back.
       </p>
 
+      <a class="agentic-insight-link" href="/insights/agentic-payments-proving-permission">
+        Read Poza's field note on agentic payments in Africa
+        <Icon name="lucide:arrow-right" aria-hidden="true" size={16} />
+      </a>
+
       <WaitlistCta id="waitlist-agentic" variant="dark" lead="Get early access to scoped AI agent payments." />
     </div>
 
@@ -267,6 +272,21 @@ const flowSteps = [
   }
 
   .agentic-proof :global(svg) { color: #86c84a; }
+
+  .agentic-insight-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    color: #fff9f3;
+    font-size: 0.72rem;
+    font-weight: 750;
+    text-decoration: underline;
+    text-decoration-color: rgba(233, 174, 127, 0.55);
+    text-underline-offset: 5px;
+  }
+
+  .agentic-insight-link :global(svg) { flex: none; color: #e9ae7f; }
 
   .agentic-copy :global(.waitlist-cta) { margin-top: 36px; }
 

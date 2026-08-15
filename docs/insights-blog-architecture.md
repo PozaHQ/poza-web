@@ -30,6 +30,7 @@ Article requests do not query a database. Express serves the generated files in 
 Every Insights article must declare:
 
 - title, description, and short excerpt;
+- optional search-specific title and description when the editorial headline needs a clearer search intent;
 - publication date and optional update date;
 - author name and role;
 - category, tags, and estimated reading time;
@@ -52,12 +53,18 @@ The `draft` field prevents an unpublished article from appearing in routes and l
 The implementation includes:
 
 - canonical URLs;
-- article-specific Open Graph metadata;
-- Article and CollectionPage JSON-LD;
+- article-specific search, Open Graph, and social metadata;
+- Article, BreadcrumbList, WebPage, WebSite, Organization, and CollectionPage JSON-LD;
 - publication and update dates;
 - semantic headings and a generated table of contents;
 - automatic sitemap generation;
-- links from the primary navigation, mobile navigation, and footer.
+- links from the primary navigation, mobile navigation, footer, and related homepage sections;
+- explicit crawler access for OAI-SearchBot, ChatGPT-User, and GPTBot;
+- a concise `llms.txt` entity and content guide for Poza, agentic payments, and agentic payments in Africa.
+
+Search-specific fields must accurately summarize visible article content. They are not a place for keyword lists. Topic language should appear naturally in the title, headings, opening answers, image alternatives, and descriptive internal links where it helps a reader understand the page.
+
+`llms.txt` is a proposed convention, not an indexing or citation guarantee. It complements crawlable semantic HTML, canonical URLs, structured data, sitemaps, and clear entity language. The public article remains the source of truth.
 
 The default Poza social card remains the fallback. A later article can provide a dedicated image through `ogImage` frontmatter without changing the page template.
 

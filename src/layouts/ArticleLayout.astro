@@ -13,7 +13,8 @@ const modified = (data.updatedAt ?? data.publishedAt).toISOString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://poza.co").href;
 const ogImagePath = data.ogImage ?? "/assets/generated/og-social-card.png";
 const ogImageUrl = new URL(ogImagePath, Astro.site ?? "https://poza.co").href;
-const pageTitle = `${data.title} | Poza Insights`;
+const pageTitle = data.seoTitle ?? `${data.title} | Poza Insights`;
+const pageDescription = data.seoDescription ?? data.description;
 const articleHeadings = headings.filter(({ depth }) => depth === 2);
 const firstHeading = articleHeadings[0];
 const formatDate = (date: Date) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(date);
@@ -26,22 +27,35 @@ const titleLines = post.id === "agentic-payments-proving-permission"
 const articleSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": `${canonicalUrl}#article`,
   headline: data.title,
-  description: data.description,
+  description: pageDescription,
   datePublished: published,
   dateModified: modified,
-  mainEntityOfPage: canonicalUrl,
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
   image: ogImageUrl,
   author: { "@type": "Person", name: data.author.name, jobTitle: data.author.role, url: "https://medium.com/@kudzigeorge" },
-  publisher: { "@type": "Organization", name: "Poza", url: "https://poza.co", logo: { "@type": "ImageObject", url: new URL("/assets/brand/app-icon-foreground.png", Astro.site ?? "https://poza.co").href } },
-  about: data.tags,
+  publisher: { "@id": new URL("/#organization", Astro.site ?? "https://poza.co").href },
+  isPartOf: { "@id": new URL("/#website", Astro.site ?? "https://poza.co").href },
+  keywords: data.tags.join(", "),
+  about: data.tags.map((name) => ({ "@type": "Thing", name })),
   inLanguage: "en",
+});
+
+const breadcrumbSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Poza", item: new URL("/", Astro.site ?? "https://poza.co").href },
+    { "@type": "ListItem", position: 2, name: "Poza Insights", item: new URL("/insights", Astro.site ?? "https://poza.co").href },
+    { "@type": "ListItem", position: 3, name: data.title, item: canonicalUrl },
+  ],
 });
 ---
 
 <BaseLayout
   title={pageTitle}
-  description={data.description}
+  description={pageDescription}
   variant="legal"
   ogType="article"
   ogImagePath={ogImagePath}
@@ -56,6 +70,7 @@ const articleSchema = JSON.stringify({
     <meta property="article:section" content={data.category} />
     {data.tags.map((tag) => <meta property="article:tag" content={tag} />)}
     <script is:inline type="application/ld+json" set:html={articleSchema} />
+    <script is:inline type="application/ld+json" set:html={breadcrumbSchema} />
   </Fragment>
 
   <main class="insight-article">

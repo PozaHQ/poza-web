@@ -1,6 +1,8 @@
 ---
 title: "AI agents can spend money. The hard part is proving they had permission."
 description: "Four years after the Banking 4.1 prediction, AI agents are becoming participants in commerce. Their payments require clear authority, hard limits, scoped credentials, and recovery."
+seoTitle: "Agentic Payments in Africa: Proving AI Permission | Poza"
+seoDescription: "Poza explains why agentic payments in Africa need verified identity, bounded mandates, deterministic controls, scoped credentials, and recovery."
 excerpt: "Agentic payments will depend less on how intelligent an AI system appears and more on whether its authority is bounded, visible, and recoverable."
 publishedAt: 2026-08-15
 author:
@@ -10,9 +12,14 @@ category: "Agentic payments"
 seriesNote: "A four-year follow-up to the Banking 4.1 thesis"
 tags:
   - Agentic payments
+  - Agentic payments in Africa
+  - Agentic commerce
+  - AI payments
   - Banking 4.1
   - African fintech
+  - Cross-border payments
   - Payment infrastructure
+  - Poza
 readingTime: 10
 featured: true
 draft: false
@@ -186,7 +193,9 @@ The responsible starting point for consequential consumer payments is clear huma
 
 Convenience should not require users to surrender visibility.
 
-## Cross-border payments make the problem harder
+## Why agentic payments are harder in Africa
+
+Agentic payments in Africa are harder because a single transaction may cross currencies, jurisdictions, payment providers, identity systems, and regulatory boundaries before it settles.
 
 Much of the agentic commerce discussion starts with a familiar shopper, a familiar card, and a familiar merchant. That is a narrow version of the problem.
 
