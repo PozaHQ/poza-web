@@ -11,6 +11,11 @@ Poza is a financial technology company, not a bank. Product availability varies 
 - [Stocks & investing](https://poza.co/#invest): fractional US stocks and ETFs from where you are. Capital at risk.
 - [Agentic payments & commerce](https://poza.co/#agentic): give an AI agent a scoped mandate (task, spend ceiling, merchants, expiry) with your approval always required before payment and a receipt you can verify or revoke.
 
+## Insights
+
+- [Poza Insights](https://poza.co/insights): research and arguments about cross-border money, accountable AI, portable trust, and financial infrastructure for Africans and the diaspora.
+- [AI agents can spend money. The hard part is proving they had permission.](https://poza.co/insights/agentic-payments-proving-permission): a four-year follow-up to the Banking 4.1 thesis on bounded mandates, deterministic controls, scoped credentials, and recovery.
+
 ## Company
 
 - [Website](https://poza.co/)

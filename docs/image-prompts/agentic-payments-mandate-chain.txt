@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: Landscape editorial illustration inside a thought leadership article
+Primary request: Visualize the chain from a bounded mandate to proof and recovery without showing proprietary technology.
+Scene/backdrop: Minimal dark teal editorial stage with soft cream light and a subtle woven route texture.
+Subject: A sequence of four sculptural objects: a closed permission ring, a narrow policy gate, a single-use translucent key, and a durable receipt tile. A thin orange thread connects them. A small reverse path from the receipt returns toward the permission ring to suggest revocation and recovery.
+Style/medium: Refined 3D conceptual illustration, physical and tactile rather than a software diagram.
+Composition/framing: Horizontal landscape, objects evenly spaced, slightly elevated camera, calm negative space for responsive cropping.
+Lighting/mood: Precise, quiet, dependable.
+Color palette: Poza dark teal, cream, muted green, one orange signal.
+Constraints: No text, no letters, no numbers, no logos, no people, no faces, no card details, no UI, no watermark.
+Avoid: Chain links, blockchain symbolism, locks as the dominant object, robots, excessive glow, clutter.

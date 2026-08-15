@@ -1,0 +1,695 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  post: CollectionEntry<"insights">;
+  headings: Heading[];
+}
+
+const { post, headings } = Astro.props;
+const { data } = post;
+const published = data.publishedAt.toISOString();
+const modified = (data.updatedAt ?? data.publishedAt).toISOString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://poza.co").href;
+const ogImagePath = data.ogImage ?? "/assets/generated/og-social-card.png";
+const ogImageUrl = new URL(ogImagePath, Astro.site ?? "https://poza.co").href;
+const pageTitle = `${data.title} | Poza Insights`;
+const articleHeadings = headings.filter(({ depth }) => depth === 2);
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+
+const articleSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: data.title,
+  description: data.description,
+  datePublished: published,
+  dateModified: modified,
+  mainEntityOfPage: canonicalUrl,
+  image: ogImageUrl,
+  author: {
+    "@type": "Person",
+    name: data.author.name,
+    jobTitle: data.author.role,
+    url: "https://medium.com/@kudzigeorge",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Poza",
+    url: "https://poza.co",
+    logo: {
+      "@type": "ImageObject",
+      url: new URL("/assets/brand/app-icon-foreground.png", Astro.site ?? "https://poza.co").href,
+    },
+  },
+  about: data.tags,
+  inLanguage: "en",
+});
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={data.description}
+  variant="legal"
+  ogType="article"
+  ogImagePath={ogImagePath}
+  ogImageAlt={data.title}
+  ogImageWidth={data.ogImage ? 1200 : 1693}
+  ogImageHeight={data.ogImage ? 630 : 929}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={published} />
+    <meta property="article:modified_time" content={modified} />
+    <meta property="article:author" content={data.author.name} />
+    <meta property="article:section" content={data.category} />
+    {data.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    <script is:inline type="application/ld+json" set:html={articleSchema} />
+  </Fragment>
+
+  <main class="insight-article">
+    <header class="article-hero">
+      <div class="article-hero__pattern" aria-hidden="true"></div>
+      <div class="container article-hero__inner">
+        <nav class="article-breadcrumb" aria-label="Breadcrumb">
+          <a href="/insights">Insights</a>
+          <Icon name="lucide:chevron-right" aria-hidden="true" size={14} />
+          <span>{data.category}</span>
+        </nav>
+        {data.seriesNote && <p class="article-series">{data.seriesNote}</p>}
+        <h1>{data.title}</h1>
+        <p class="article-deck">{data.excerpt}</p>
+        <div class="article-byline">
+          <span class="article-byline__mark" aria-hidden="true">KZ</span>
+          <div>
+            <strong>{data.author.name}</strong>
+            <span>{data.author.role}</span>
+          </div>
+          <span class="article-byline__separator" aria-hidden="true"></span>
+          <div class="article-byline__meta">
+            <time datetime={published}>{formatDate(data.publishedAt)}</time>
+            <span>{data.readingTime} min read</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {data.heroImage && (
+      <figure class="container article-lead-visual">
+        <img
+          src={data.heroImage}
+          alt={data.heroImageAlt ?? ""}
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+      </figure>
+    )}
+
+    <div class="container article-layout">
+      <aside class="article-rail">
+        <div class="article-thesis">
+          <span>Core thesis</span>
+          <p>AI can be probabilistic. Financial authority cannot.</p>
+        </div>
+        {articleHeadings.length > 0 && (
+          <nav class="article-toc" aria-label="On this page">
+            <span>On this page</span>
+            {articleHeadings.map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+          </nav>
+        )}
+      </aside>
+
+      <article class="article-prose">
+        <slot />
+
+        <aside class="article-disclosure" aria-label="Product disclosure">
+          <Icon name="lucide:info" aria-hidden="true" size={19} />
+          <p>
+            Poza agent payment features discussed here are concepts in development, not a promise of current availability. Product availability varies by location, eligibility, and programme.
+          </p>
+        </aside>
+
+        <section class="article-author" aria-label="About the author">
+          <span class="article-author__mark" aria-hidden="true">KZ</span>
+          <div>
+            <p>Written by</p>
+            <h2>{data.author.name}</h2>
+            <span>{data.author.role}</span>
+          </div>
+          <a href="https://medium.com/@kudzigeorge" target="_blank" rel="noreferrer">
+            Earlier essays <Icon name="lucide:arrow-up-right" aria-hidden="true" size={15} />
+          </a>
+        </section>
+      </article>
+    </div>
+
+    <section class="insights-cta">
+      <div class="container insights-cta__inner">
+        <div>
+          <span>Built for a borderless future</span>
+          <h2>Move globally. Keep control.</h2>
+          <p>Join the early access list for Poza's global money tools.</p>
+        </div>
+        <a href="/#waitlist">Get early access <Icon name="lucide:arrow-right" aria-hidden="true" size={17} /></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .insight-article {
+    background: #fff9f3;
+  }
+
+  .article-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 164px 0 92px;
+    background:
+      radial-gradient(circle at 78% 28%, rgba(134, 200, 74, 0.2), transparent 24%),
+      linear-gradient(145deg, #0e2a36 0%, #0e4658 58%, #0e5a6e 100%);
+    color: #fff;
+  }
+
+  .article-hero__pattern {
+    position: absolute;
+    inset: 0;
+    background: url("/assets/generated/pattern-route-weave.avif") center / cover;
+    opacity: 0.12;
+    mix-blend-mode: screen;
+  }
+
+  .article-hero::after {
+    position: absolute;
+    inset: auto -8% -160px;
+    height: 260px;
+    border-radius: 50% 50% 0 0;
+    background: #fff9f3;
+    content: "";
+  }
+
+  .article-hero__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+  }
+
+  .article-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 54px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .article-breadcrumb a:hover {
+    color: #fff;
+  }
+
+  .article-series {
+    display: inline-flex;
+    margin: 0 0 22px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #d9efcf;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .article-hero h1 {
+    max-width: 900px;
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 580;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .article-deck {
+    max-width: 760px;
+    margin: 30px 0 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: clamp(1.08rem, 2vw, 1.35rem);
+    line-height: 1.58;
+  }
+
+  .article-byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 42px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.86rem;
+  }
+
+  .article-byline__mark,
+  .article-author__mark {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: #f06a2a;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+  }
+
+  .article-byline div {
+    display: grid;
+    gap: 3px;
+  }
+
+  .article-byline strong {
+    color: #fff;
+  }
+
+  .article-lead-visual {
+    position: relative;
+    z-index: 3;
+    margin-top: -72px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 30px;
+    background: #0e2a36;
+    box-shadow: 0 34px 90px rgba(14, 42, 54, 0.18);
+  }
+
+  .article-lead-visual img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .article-byline__separator {
+    width: 1px;
+    height: 34px;
+    margin-inline: 4px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .article-byline__meta {
+    grid-template-columns: auto auto;
+    gap: 5px 16px !important;
+  }
+
+  .article-layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(180px, 230px) minmax(0, 720px);
+    gap: clamp(54px, 8vw, 112px);
+    justify-content: center;
+    padding-top: 38px;
+    padding-bottom: 110px;
+  }
+
+  .article-rail {
+    align-self: start;
+    position: sticky;
+    top: 32px;
+    display: grid;
+    gap: 34px;
+  }
+
+  .article-thesis {
+    padding: 22px;
+    border: 1px solid rgba(14, 90, 110, 0.14);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.64);
+    box-shadow: 0 18px 55px rgba(14, 42, 54, 0.06);
+  }
+
+  .article-thesis span,
+  .article-toc > span {
+    color: #0e5a6e;
+    font-size: 0.7rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .article-thesis p {
+    margin: 12px 0 0;
+    color: #0e2a36;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .article-toc {
+    display: grid;
+    gap: 12px;
+    padding-left: 4px;
+  }
+
+  .article-toc > span {
+    margin-bottom: 4px;
+  }
+
+  .article-toc a {
+    color: #61707a;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .article-toc a:hover {
+    color: #0e5a6e;
+  }
+
+  .article-prose {
+    min-width: 0;
+    color: #25343e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+    line-height: 1.86;
+  }
+
+  .article-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .article-prose p,
+  .article-prose ul,
+  .article-prose ol {
+    margin: 0 0 1.55em;
+  }
+
+  .article-prose h2,
+  .article-prose h3 {
+    color: #0e2a36;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    scroll-margin-top: 30px;
+  }
+
+  .article-prose h2 {
+    margin: 3.2em 0 0.85em;
+    font-size: clamp(1.8rem, 4vw, 2.55rem);
+    line-height: 1.08;
+  }
+
+  .article-prose h3 {
+    margin: 2.2em 0 0.7em;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .article-prose a {
+    color: #0e5a6e;
+    text-decoration: underline;
+    text-decoration-color: rgba(14, 90, 110, 0.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .article-prose a:hover {
+    text-decoration-color: #0e5a6e;
+  }
+
+  .article-prose blockquote {
+    margin: 2.4em 0;
+    padding: 26px 30px;
+    border: 0;
+    border-left: 4px solid #86c84a;
+    border-radius: 0 20px 20px 0;
+    background: #edf4e7;
+    color: #0e2a36;
+    font-size: clamp(1.28rem, 2.6vw, 1.7rem);
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .article-prose blockquote p {
+    margin: 0;
+  }
+
+  .article-prose li {
+    padding-left: 0.35em;
+    margin-bottom: 0.55em;
+  }
+
+  .article-prose li::marker {
+    color: #f06a2a;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+  }
+
+  .article-prose hr {
+    margin: 3em 0;
+    border: 0;
+    border-top: 1px solid rgba(14, 42, 54, 0.12);
+  }
+
+  .article-prose .article-visual {
+    margin: 3.2em 0;
+  }
+
+  .article-prose .article-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    background: #0e2a36;
+    box-shadow: 0 24px 70px rgba(14, 42, 54, 0.12);
+  }
+
+  .article-prose .article-visual figcaption {
+    margin-top: 13px;
+    color: #728087;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+
+  .article-disclosure {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 54px;
+    padding: 20px 22px;
+    border: 1px solid rgba(14, 90, 110, 0.14);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #61707a;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .article-disclosure svg {
+    flex: 0 0 auto;
+    color: #0e5a6e;
+  }
+
+  .article-disclosure p {
+    margin: 0;
+  }
+
+  .article-author {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 18px;
+    align-items: center;
+    margin-top: 34px;
+    padding: 26px;
+    border-radius: 24px;
+    background: #0e2a36;
+    color: #fff;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .article-author__mark {
+    width: 52px;
+    height: 52px;
+  }
+
+  .article-author p,
+  .article-author h2 {
+    margin: 0;
+    color: inherit;
+  }
+
+  .article-author p {
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .article-author h2 {
+    margin-top: 2px;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .article-author span {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.78rem;
+  }
+
+  .article-author a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #d9efcf;
+    font-size: 0.76rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .insights-cta {
+    padding: 0 0 90px;
+  }
+
+  .insights-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(30px, 5vw, 54px);
+    border-radius: 30px;
+    background: #e5f0dc;
+  }
+
+  .insights-cta span {
+    color: #0e5a6e;
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .insights-cta h2 {
+    margin: 8px 0 5px;
+    color: #0e2a36;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: -0.05em;
+  }
+
+  .insights-cta p {
+    margin: 0;
+    color: #61707a;
+  }
+
+  .insights-cta a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border-radius: 999px;
+    background: #0e5a6e;
+    color: #fff;
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+
+  @media (max-width: 820px) {
+    .article-lead-visual {
+      margin-top: -36px;
+      border-radius: 20px;
+    }
+    .article-hero {
+      padding: 132px 0 70px;
+    }
+
+    .article-hero::after {
+      display: none;
+    }
+
+    .article-breadcrumb {
+      margin-bottom: 34px;
+    }
+
+    .article-hero h1 {
+      font-size: clamp(2.7rem, 12vw, 4.5rem);
+    }
+
+    .article-layout {
+      grid-template-columns: 1fr;
+      padding-top: 56px;
+      padding-bottom: 76px;
+    }
+
+    .article-rail {
+      position: static;
+      grid-template-columns: 1fr;
+    }
+
+    .article-toc {
+      display: none;
+    }
+
+    .article-author {
+      grid-template-columns: auto 1fr;
+    }
+
+    .article-author a {
+      grid-column: 2;
+    }
+
+    .insights-cta__inner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .article-series {
+      border: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    .article-byline {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .article-byline__separator {
+      display: none;
+    }
+
+    .article-byline__meta {
+      grid-template-columns: 1fr;
+      width: calc(100% - 60px);
+      margin-left: 58px;
+      margin-top: -9px;
+    }
+
+    .article-prose {
+      font-size: 1.02rem;
+      line-height: 1.78;
+    }
+
+    .article-prose blockquote {
+      padding: 22px;
+    }
+  }
+</style>

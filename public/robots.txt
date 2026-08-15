@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://poza.co/sitemap.xml
+Sitemap: https://poza.co/sitemap-index.xml

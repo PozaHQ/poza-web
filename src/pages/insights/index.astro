@@ -1,0 +1,615 @@
+---
+import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { FOUNDER_ARCHIVE } from "../../data/founder-archive";
+
+const posts = (await getCollection("insights", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+const [featuredPost, ...remainingPosts] = posts;
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+const description =
+  "Ideas from Poza on cross-border money, agentic payments, identity, trust, and the infrastructure Africans and the diaspora need to participate globally.";
+const collectionSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Poza Insights",
+  description,
+  url: new URL("/insights", Astro.site ?? "https://poza.co").href,
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Poza",
+    url: "https://poza.co",
+  },
+});
+---
+
+<BaseLayout title="Poza Insights | Money, trust, and agentic commerce" description={description} variant="legal">
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={collectionSchema} />
+  </Fragment>
+
+  <main class="insights-page">
+    <section class="insights-hero">
+      <div class="insights-hero__pattern" aria-hidden="true"></div>
+      <div class="container insights-hero__inner">
+        <p class="insights-kicker">Poza Insights</p>
+        <h1>Ideas for the next financial system.</h1>
+        <p>
+          Research and arguments about cross-border money, accountable AI, portable trust, and building financial infrastructure for Africans and the diaspora.
+        </p>
+      </div>
+    </section>
+
+    {featuredPost && (
+      <section class="container featured-insight" aria-labelledby="featured-insight-title">
+        <a class="featured-insight__card" href={`/insights/${featuredPost.id}`}>
+          <div class="featured-insight__copy">
+            <div class="insight-meta">
+              <span>{featuredPost.data.category}</span>
+              <time datetime={featuredPost.data.publishedAt.toISOString()}>{formatDate(featuredPost.data.publishedAt)}</time>
+              <span>{featuredPost.data.readingTime} min read</span>
+            </div>
+            {featuredPost.data.seriesNote && <p class="featured-insight__series">{featuredPost.data.seriesNote}</p>}
+            <h2 id="featured-insight-title">{featuredPost.data.title}</h2>
+            <p>{featuredPost.data.excerpt}</p>
+            <span class="featured-insight__link">
+              Read the argument <Icon name="lucide:arrow-right" aria-hidden="true" size={17} />
+            </span>
+          </div>
+          <div class="featured-insight__visual" aria-hidden="true">
+            <img
+              src={featuredPost.data.heroImage ?? "/assets/generated/insights/agentic-payments-authority-hero.webp"}
+              alt=""
+              width="1600"
+              height="900"
+              loading="eager"
+            />
+            <span class="policy-orbit policy-orbit--one"></span>
+            <span class="policy-orbit policy-orbit--two"></span>
+            <div class="policy-card">
+              <div class="policy-card__top">
+                <span>Agent mandate</span>
+                <strong>Active</strong>
+              </div>
+              <p>Book an approved Nairobi flight</p>
+              <dl>
+                <div><dt>Limit</dt><dd>$650</dd></div>
+                <div><dt>Scope</dt><dd>Airlines</dd></div>
+                <div><dt>Approval</dt><dd>Required</dd></div>
+              </dl>
+              <div class="policy-card__status"><Icon name="lucide:shield-check" aria-hidden="true" size={16} /> Authority verified</div>
+            </div>
+          </div>
+        </a>
+      </section>
+    )}
+
+    {remainingPosts.length > 0 && (
+      <section class="container recent-insights" aria-labelledby="recent-insights-title">
+        <div class="section-heading">
+          <p>Latest</p>
+          <h2 id="recent-insights-title">More from Poza</h2>
+        </div>
+        <div class="insight-grid">
+          {remainingPosts.map((post) => (
+            <a href={`/insights/${post.id}`}>
+              <span>{post.data.category}</span>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.excerpt}</p>
+              <small>{formatDate(post.data.publishedAt)} · {post.data.readingTime} min</small>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="container founder-archive" aria-labelledby="founder-archive-title">
+      <div class="section-heading">
+        <p>Founder archive</p>
+        <h2 id="founder-archive-title">The ideas that led here.</h2>
+        <span>Earlier essays by Kudzaishe George Zharare, preserved on Medium as the original record.</span>
+      </div>
+      <div class="archive-list">
+        {FOUNDER_ARCHIVE.map((article, index) => (
+          <a href={article.href} target="_blank" rel="noreferrer">
+            <span class="archive-list__number">0{index + 1}</span>
+            <div>
+              <small>{article.publishedAt}</small>
+              <h3>{article.title}</h3>
+              <p>{article.description}</p>
+            </div>
+            <Icon name="lucide:arrow-up-right" aria-hidden="true" size={20} />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="container insights-principles" aria-labelledby="insights-principles-title">
+      <div class="section-heading">
+        <p>Our editorial lens</p>
+        <h2 id="insights-principles-title">Systems before slogans.</h2>
+      </div>
+      <div class="principles-grid">
+        <article>
+          <span>01</span>
+          <h3>Access</h3>
+          <p>How financial infrastructure expands real participation across borders.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Authority</h3>
+          <p>How people retain control when software begins acting on their behalf.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Accountability</h3>
+          <p>How identity, records, controls, and recovery make innovation usable.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .insights-page {
+    padding-bottom: 110px;
+    background: #fff9f3;
+  }
+
+  .insights-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 92px 0 168px;
+  }
+
+  .insights-hero::after {
+    position: absolute;
+    top: 28px;
+    right: -8vw;
+    width: min(530px, 42vw);
+    aspect-ratio: 1;
+    border: 1px solid rgba(14, 90, 110, 0.09);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 70px rgba(14, 90, 110, 0.025),
+      0 0 0 140px rgba(240, 106, 42, 0.018);
+    content: "";
+  }
+
+  .insights-hero__pattern {
+    position: absolute;
+    inset: 0;
+    background: url("/assets/generated/pattern-route-weave.avif") right center / min(850px, 78vw) auto no-repeat;
+    opacity: 0.09;
+  }
+
+  .insights-hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .insights-kicker,
+  .section-heading > p {
+    margin: 0 0 13px;
+    color: #0e5a6e;
+    font-size: 0.74rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .insights-hero h1 {
+    max-width: 780px;
+    margin: 0;
+    color: #0e2a36;
+    font-size: clamp(3.4rem, 8vw, 7.4rem);
+    font-weight: 590;
+    letter-spacing: -0.075em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+
+  .insights-hero__inner > p:last-child {
+    max-width: 690px;
+    margin: 30px 0 0;
+    color: #61707a;
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    line-height: 1.65;
+  }
+
+  .featured-insight {
+    position: relative;
+    z-index: 2;
+    margin-top: -86px;
+  }
+
+  .featured-insight__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+    min-height: 550px;
+    overflow: hidden;
+    border: 1px solid rgba(14, 42, 54, 0.1);
+    border-radius: 32px;
+    background: #fff;
+    box-shadow: 0 34px 90px rgba(14, 42, 54, 0.1);
+  }
+
+  .featured-insight__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(34px, 6vw, 70px);
+  }
+
+  .insight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    color: #7a878e;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .insight-meta span:first-child {
+    color: #0e5a6e;
+  }
+
+  .featured-insight__series {
+    margin: 56px 0 13px;
+    color: #f06a2a;
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .featured-insight h2 {
+    max-width: 660px;
+    margin: 0;
+    color: #0e2a36;
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    font-weight: 620;
+    letter-spacing: -0.065em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .featured-insight__copy > p:not(.featured-insight__series) {
+    max-width: 600px;
+    margin: 24px 0 0;
+    color: #61707a;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .featured-insight__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 38px;
+    color: #0e5a6e;
+    font-size: 0.84rem;
+    font-weight: 850;
+  }
+
+  .featured-insight__visual {
+    position: relative;
+    display: grid;
+    min-height: 100%;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 70% 20%, rgba(134, 200, 74, 0.3), transparent 31%),
+      linear-gradient(145deg, #0e2a36, #0e5a6e);
+  }
+
+  .featured-insight__visual::before {
+    position: absolute;
+    inset: 0;
+    background: url("/assets/generated/pattern-route-weave.avif") center / cover;
+    content: "";
+    opacity: 0.12;
+    mix-blend-mode: screen;
+  }
+
+  .featured-insight__visual > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.82;
+  }
+
+  .featured-insight__visual::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 42, 54, 0.06), rgba(14, 42, 54, 0.46));
+    content: "";
+  }
+
+  .policy-orbit {
+    position: absolute;
+    z-index: 1;
+    width: 440px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+  }
+
+  .policy-orbit--two {
+    width: 290px;
+  }
+
+  .policy-card {
+    position: relative;
+    z-index: 2;
+    width: min(82%, 350px);
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.93);
+    box-shadow: 0 35px 80px rgba(2, 15, 20, 0.28);
+    transform: rotate(-2deg);
+  }
+
+  .policy-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #61707a;
+    font-size: 0.7rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .policy-card__top strong {
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #e5f0dc;
+    color: #3d6e24;
+    font-size: 0.62rem;
+  }
+
+  .policy-card > p {
+    margin: 28px 0;
+    color: #0e2a36;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.55rem;
+    line-height: 1.2;
+  }
+
+  .policy-card dl {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .policy-card dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(14, 42, 54, 0.08);
+  }
+
+  .policy-card dt,
+  .policy-card dd {
+    margin: 0;
+    font-size: 0.76rem;
+  }
+
+  .policy-card dt {
+    color: #7a878e;
+  }
+
+  .policy-card dd {
+    color: #0e2a36;
+    font-weight: 800;
+  }
+
+  .policy-card__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #0e5a6e;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: #0e2a36;
+    font-size: clamp(2rem, 5vw, 3.9rem);
+    font-weight: 620;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  .section-heading > span {
+    display: block;
+    max-width: 610px;
+    margin-top: 16px;
+    color: #61707a;
+    line-height: 1.6;
+  }
+
+  .recent-insights,
+  .founder-archive,
+  .insights-principles {
+    padding-top: 120px;
+  }
+
+  .insight-grid,
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 42px;
+  }
+
+  .insight-grid a,
+  .principles-grid article {
+    padding: 28px;
+    border: 1px solid rgba(14, 42, 54, 0.1);
+    border-radius: 23px;
+    background: rgba(255, 255, 255, 0.68);
+  }
+
+  .insight-grid h3,
+  .principles-grid h3 {
+    margin: 14px 0 8px;
+    color: #0e2a36;
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
+  }
+
+  .insight-grid p,
+  .principles-grid p {
+    margin: 0;
+    color: #61707a;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .insight-grid span,
+  .insight-grid small,
+  .principles-grid article > span {
+    color: #0e5a6e;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .insight-grid small {
+    display: block;
+    margin-top: 24px;
+    color: #7a878e;
+  }
+
+  .archive-list {
+    margin-top: 44px;
+    border-top: 1px solid rgba(14, 42, 54, 0.12);
+  }
+
+  .archive-list a {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 31px 6px;
+    border-bottom: 1px solid rgba(14, 42, 54, 0.12);
+  }
+
+  .archive-list__number {
+    color: #f06a2a;
+    font-size: 0.76rem;
+    font-weight: 850;
+  }
+
+  .archive-list small {
+    color: #7a878e;
+    font-size: 0.7rem;
+  }
+
+  .archive-list h3 {
+    margin: 7px 0 5px;
+    color: #0e2a36;
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+    letter-spacing: -0.035em;
+  }
+
+  .archive-list p {
+    max-width: 720px;
+    margin: 0;
+    color: #61707a;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .archive-list svg {
+    color: #0e5a6e;
+  }
+
+  .principles-grid article:first-child {
+    background: #e5f0dc;
+  }
+
+  .principles-grid article:nth-child(2) {
+    background: #e5f1f4;
+  }
+
+  .principles-grid article:nth-child(3) {
+    background: #fff0e7;
+  }
+
+  @media (max-width: 880px) {
+    .featured-insight__card {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-insight__visual {
+      min-height: 470px;
+    }
+
+    .insight-grid,
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .insights-page {
+      padding-bottom: 76px;
+    }
+
+    .insights-hero {
+      padding: 66px 0 130px;
+    }
+
+    .insights-hero h1 {
+      font-size: clamp(3.1rem, 16vw, 5rem);
+    }
+
+    .featured-insight__card {
+      border-radius: 25px;
+    }
+
+    .featured-insight__copy {
+      padding: 29px 24px 34px;
+    }
+
+    .featured-insight__series {
+      margin-top: 42px;
+    }
+
+    .featured-insight__visual {
+      min-height: 390px;
+    }
+
+    .recent-insights,
+    .founder-archive,
+    .insights-principles {
+      padding-top: 88px;
+    }
+
+    .archive-list a {
+      grid-template-columns: 38px 1fr auto;
+      gap: 12px;
+      padding: 25px 0;
+    }
+
+    .archive-list p {
+      display: none;
+    }
+  }
+</style>

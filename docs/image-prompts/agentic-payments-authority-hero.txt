@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: 16:9 website article hero and social sharing image
+Primary request: Create a premium editorial illustration about human authority over AI initiated payments.
+Scene/backdrop: Deep dark teal spatial field with subtle layered routes and faint African-inspired geometric line rhythm, abstract rather than literal.
+Subject: A luminous human permission token at the center, formed from a warm cream circular seal and an orange approval pulse. A restrained translucent AI sphere approaches from one side, while a payment route continues only after passing through the human permission token.
+Style/medium: Sophisticated 3D editorial illustration with restrained glass, matte paper, and soft metallic materials. Clean enough for a financial technology publication.
+Composition/framing: Wide landscape, central-right focal point, generous calm negative space on the left and upper area for website cropping. Clear depth, limited objects.
+Lighting/mood: Calm, precise, trustworthy, subtle cinematic lighting.
+Color palette: Poza dark teal, petrol blue, warm cream, muted green, controlled orange accent.
+Constraints: No text, no letters, no numbers, no logos, no card numbers, no currency symbols, no maps, no flags, no people or faces, no interface screenshots, no watermark.
+Avoid: Futuristic neon overload, crypto coins, robots, circuit-board clichés, busy networks, generic stock imagery.

@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: Landscape editorial illustration inside a thought leadership article
+Primary request: Visualize a cross-border payment carrying its permission context intact across several financial boundaries.
+Scene/backdrop: Warm cream background fading into dark teal at the edges, with a small set of elegant geographic route arcs crossing layered translucent gateways.
+Subject: One glowing orange transaction pulse traveling through three distinct policy gates, carrying a visible cream seal alongside it. Each gate accepts the pulse without losing the seal, ending at a calm receipt-like object.
+Style/medium: Premium editorial 3D illustration, minimal and architectural, with matte stone, translucent glass, and fine metal details.
+Composition/framing: Wide landscape, left-to-right movement, no more than five major elements, ample breathing room.
+Lighting/mood: Clear, controlled, accountable, softly illuminated.
+Color palette: Warm ivory, dark teal, muted forest green, restrained orange.
+Constraints: No text, no letters, no numbers, no logos, no flags, no country outlines, no banknotes, no crypto coins, no interface screenshot, no watermark.
+Avoid: Tangled routes, glowing cyberpunk, crowded city skylines, literal airports, generic globe imagery.

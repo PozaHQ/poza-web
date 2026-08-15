@@ -1,0 +1,93 @@
+# Poza Insights architecture
+
+## Decision
+
+Poza Insights lives in the public `poza-web` repository and ships as statically rendered Astro pages through the existing AWS ECS deployment. The first version does not add a database, CMS service, or new runtime API.
+
+This keeps the editorial surface close to the marketing site, makes every article reviewable in GitHub, and reduces the attack surface for a public publishing feature.
+
+## Current deployment map
+
+| Surface | Repository | Runtime | Deployment |
+| --- | --- | --- | --- |
+| Public website and Insights | `PozaHQ/poza-web` | Astro static output served by Express | GitHub Actions builds a Docker image, pushes it to ECR, and updates ECS in `af-south-1` |
+| Authenticated product | `PozaHQ/poza-webapp` | Vue 3 single-page application | GitHub Actions publishes to S3 and invalidates CloudFront in `us-east-1` |
+
+Neither repository currently contains a Vercel project configuration. Vercel is therefore not part of the production path for this feature.
+
+## Request and publishing flow
+
+1. An author adds or edits a Markdown file in `src/content/insights/`.
+2. Astro validates frontmatter against the collection schema in `src/content.config.ts`.
+3. `src/pages/insights/[slug].astro` creates one static route for each published article.
+4. The production build creates the article HTML, collection page, metadata, JSON-LD, and sitemap files.
+5. The existing Docker and ECS workflow deploys the resulting site after the change reaches `main`.
+
+Article requests do not query a database. Express serves the generated files in `dist/`, alongside the existing early-access API.
+
+## Content model
+
+Every Insights article must declare:
+
+- title, description, and short excerpt;
+- publication date and optional update date;
+- author name and role;
+- category, tags, and estimated reading time;
+- featured and draft states;
+- optional series note and social image.
+
+The `draft` field prevents an unpublished article from appearing in routes and listings. The `featured` field is available for editorial ordering, while the index currently leads with the newest published article.
+
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/insights` | Editorial landing page, newest article, founder archive, and editorial lens |
+| `/insights/[slug]` | Statically rendered article |
+| `/sitemap-index.xml` | Generated sitemap index |
+| `/llms.txt` | Product and editorial summary for language-model crawlers |
+
+## Search and sharing
+
+The implementation includes:
+
+- canonical URLs;
+- article-specific Open Graph metadata;
+- Article and CollectionPage JSON-LD;
+- publication and update dates;
+- semantic headings and a generated table of contents;
+- automatic sitemap generation;
+- links from the primary navigation, mobile navigation, and footer.
+
+The default Poza social card remains the fallback. A later article can provide a dedicated image through `ogImage` frontmatter without changing the page template.
+
+The first article supplies a dedicated 1200 by 630 social card, a 16 by 9 lead visual, and two inline editorial illustrations. Optimised WebP files are used inside the page. The JPEG social card is retained for broad link-preview compatibility. Reproduction prompts live in `docs/image-prompts/`.
+
+## Editorial safety gate
+
+Before publication, reviewers should confirm that an article:
+
+- distinguishes current capabilities from concepts or future possibilities;
+- contains no private roadmap dates, unreleased partner names, internal architecture, security controls, pricing strategy, or regulatory interpretation presented as fact;
+- uses public sources for market claims and links directly to them;
+- describes principles and user outcomes instead of proprietary implementation details;
+- retains the product disclosure when discussing agent payments in development.
+
+## When to add a CMS
+
+Keep the Git-backed model while the founding team is the primary author and publishing remains deliberate. Consider a headless CMS only when at least one of these conditions becomes persistent:
+
+- nontechnical authors need to publish without GitHub;
+- scheduled releases and multi-stage approvals become frequent;
+- localisation requires editors to manage many language variants;
+- publication volume makes pull-request authoring a bottleneck.
+
+If a CMS is added, fetch content at build time and preserve static delivery. Avoid introducing a public runtime content database unless a product requirement needs live, personalised, or user-generated content.
+
+## Authoring a new article
+
+1. Copy an existing file in `src/content/insights/` and choose a descriptive lowercase filename.
+2. Complete every required frontmatter field and keep `draft: true` during review.
+3. Write the article in Markdown using level-two headings for the generated table of contents.
+4. Run `npm run build` to validate the schema and routes.
+5. Change `draft` to `false` only in the publication pull request.
