@@ -42,7 +42,7 @@ The `draft` field prevents an unpublished article from appearing in routes and l
 
 | Route | Purpose |
 | --- | --- |
-| `/insights` | Editorial landing page, newest article, founder archive, and editorial lens |
+| `/insights` | Editorial landing page with a masthead, topic index, lead story, founder archive, editorial lens, and early-access form |
 | `/insights/[slug]` | Statically rendered article |
 | `/sitemap-index.xml` | Generated sitemap index |
 | `/llms.txt` | Product and editorial summary for language-model crawlers |
@@ -62,6 +62,20 @@ The implementation includes:
 The default Poza social card remains the fallback. A later article can provide a dedicated image through `ogImage` frontmatter without changing the page template.
 
 The first article supplies a dedicated 1200 by 630 social card, a 16 by 9 lead visual, and two inline editorial illustrations. Optimised WebP files are used inside the page. The JPEG social card is retained for broad link-preview compatibility. Reproduction prompts live in `docs/image-prompts/`.
+
+## Editorial design system
+
+The Insights index follows a publication hierarchy rather than extending the product landing-page hero. Its stable sequence is:
+
+1. a compact editorial masthead and topic index;
+2. one lead story selected by `featured: true`, with the newest post as fallback;
+3. a latest-analysis grid that appears only when additional Poza articles exist;
+4. the founder archive, which preserves the original 2022 essays;
+5. four recurring inquiry areas and the existing early-access form.
+
+Do not create empty search, filtering, carousel, or newsletter controls. Add those only when the corresponding behavior and content depth exist.
+
+Illustrations use tactile editorial media: technical pen, graphite, dry brush, and imperfect risograph texture on warm paper. Avoid glossy 3D objects, glass, neon, generic robots, coins, and UI mockups. Hand-drawn route lines and construction marks are the recurring motif. Motion is limited to restrained scroll reveals and image scale on hover, with reduced-motion behavior inherited from the global stylesheet.
 
 ## Editorial safety gate
 

@@ -16,8 +16,8 @@ tags:
 readingTime: 8
 featured: true
 draft: false
-ogImage: "/assets/generated/insights/agentic-payments-authority-og.jpg"
-heroImage: "/assets/generated/insights/agentic-payments-authority-hero.webp"
+ogImage: "/assets/generated/insights/agentic-payments-authority-editorial-og.jpg"
+heroImage: "/assets/generated/insights/agentic-payments-authority-editorial.webp"
 heroImageAlt: "An AI signal passing through a human permission seal before continuing to a payment route"
 ---
 
@@ -97,7 +97,7 @@ This distinction matters because the risk is not limited to a malicious agent. A
 The payment system must remain safe even when the model is wrong.
 
 <figure class="article-visual">
-  <img src="/assets/generated/insights/agentic-payments-mandate-chain.webp" alt="A permission ring, policy gate, scoped key, and receipt connected by a reversible orange thread" loading="lazy" width="1440" height="900" />
+  <img src="/assets/generated/insights/agentic-payments-mandate-chain-editorial.webp" alt="A hand-drawn permission ring, policy gate, scoped key, and receipt connected by a reversible orange thread" loading="lazy" width="1440" height="900" />
   <figcaption>A payment mandate needs bounded authority, deterministic enforcement, a scoped credential, and a path back to the person who granted permission.</figcaption>
 </figure>
 
@@ -173,7 +173,7 @@ This is where the opportunity for Africa becomes specific. The continent does no
 An agent can simplify complexity for the user. The underlying system must still account for that complexity precisely.
 
 <figure class="article-visual">
-  <img src="/assets/generated/insights/agentic-payments-cross-border.webp" alt="A verified transaction passing through three transparent policy gates while retaining its authorization seal" loading="lazy" width="1440" height="900" />
+  <img src="/assets/generated/insights/agentic-payments-cross-border-editorial.webp" alt="A hand-drawn verified transaction passing through three policy gates while retaining its authorization seal" loading="lazy" width="1440" height="900" />
   <figcaption>Cross-border execution becomes safer when identity and permission context travel with the transaction instead of being reconstructed at every boundary.</figcaption>
 </figure>
 

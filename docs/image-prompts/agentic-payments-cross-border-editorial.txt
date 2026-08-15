@@ -1,0 +1,9 @@
+Use case: style-transfer
+Asset type: Poza Insights inline editorial illustration
+Primary request: Reinterpret the cross-border authorization concept as a hand-drawn editorial illustration showing one payment instruction crossing several jurisdictions while carrying verifiable permission.
+Scene/backdrop: Warm uncoated ivory paper with visible fibers and subtle age marks.
+Subject: A single burnt-orange route line travels horizontally through three distinct hand-drawn policy gates. Small stamped permission seals remain attached to the route before and after every gate. Each gate has a different abstract pattern suggesting a different jurisdiction without flags or national symbols. A small receipt-like mark sits at the far right.
+Style/medium: Black technical pen, graphite shading, dry-brush blocks, imperfect two-color risograph, and hand-cut collage edges. Uneven ink density, slight misregistration, visible pencil guides.
+Composition/framing: Wide 8:5 landscape, calm visual rhythm, generous margins, clearly legible at web article width.
+Color palette: Poza deep navy and teal, burnt orange route, muted celery green, warm ivory paper. Low saturation.
+Constraints: No text, letters, numbers, logos, flags, UI, photorealism, 3D, glass, metallic materials, neon, robots, coins, circuit boards, or watermark.
