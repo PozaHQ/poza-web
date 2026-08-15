@@ -45,7 +45,7 @@ const collectionSchema = JSON.stringify({
       <div class="editorial-shell insights-hero__grid">
         <div class="insights-hero__copy">
           <p class="publication-line"><strong>Poza Insights</strong><i></i><span>Field notes from Poza</span></p>
-          <h1 id="insights-title">The systems behind how money moves.</h1>
+          <h1 id="insights-title"><span>The systems</span><span>behind how</span><span>money moves.</span></h1>
           <p class="insights-hero__intro">Essays on cross-border money, accountable AI, portable trust, and financial infrastructure for Africans and the diaspora.</p>
           {featuredPost && <a class="latest-link" href="#lead-story">Read the latest essay <span aria-hidden="true">→</span></a>}
         </div>
@@ -124,6 +124,7 @@ const collectionSchema = JSON.stringify({
   .publication-line span { color: #586d77; }
   .publication-line i { width: 1px; height: 16px; background: rgba(14, 42, 54, .25); }
   .insights-hero h1 { max-width: 550px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(4rem, 5.25vw, 5.35rem); font-weight: 400; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
+  .insights-hero h1 span { display: block; }
   .insights-hero__intro { max-width: 540px; margin: 32px 0 27px; color: #566b75; font-size: 1rem; line-height: 1.55; }
   .latest-link { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0 9px; border-bottom: 1px solid #0e5a6e; color: #0e5a6e; font-size: .78rem; font-weight: 760; transition: gap 220ms ease; }
   .latest-link:hover, .latest-link:focus-visible { gap: 16px; outline: none; }
