@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
+import ArticleAudioPlayer from "../components/insights/ArticleAudioPlayer.astro";
 import ArticleSystemsPanel from "../components/insights/ArticleSystemsPanel.astro";
 import BaseLayout from "./BaseLayout.astro";
 
@@ -13,6 +14,9 @@ const modified = (data.updatedAt ?? data.publishedAt).toISOString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://poza.co").href;
 const ogImagePath = data.ogImage ?? "/assets/generated/og-social-card.png";
 const ogImageUrl = new URL(ogImagePath, Astro.site ?? "https://poza.co").href;
+const audioUrl = data.audio
+  ? new URL(data.audio.src, Astro.site ?? "https://poza.co").href
+  : undefined;
 const pageTitle = data.seoTitle ?? `${data.title} | Poza Insights`;
 const pageDescription = data.seoDescription ?? data.description;
 const articleHeadings = headings.filter(({ depth }) => depth === 2);
@@ -40,6 +44,18 @@ const articleSchema = JSON.stringify({
   keywords: data.tags.join(", "),
   about: data.tags.map((name) => ({ "@type": "Thing", name })),
   inLanguage: "en",
+  ...(data.audio && audioUrl
+    ? {
+        audio: {
+          "@type": "AudioObject",
+          contentUrl: audioUrl,
+          encodingFormat: data.audio.mimeType,
+          ...(data.audio.durationMinutes
+            ? { duration: `PT${data.audio.durationMinutes}M` }
+            : {}),
+        },
+      }
+    : {}),
 });
 
 const breadcrumbSchema = JSON.stringify({
@@ -115,6 +131,14 @@ const breadcrumbSchema = JSON.stringify({
             <time datetime={published}><Icon name="lucide:calendar-days" aria-hidden="true" size={16} /> {formatDate(data.publishedAt)}</time>
             <span><Icon name="lucide:tag" aria-hidden="true" size={16} /> {data.category}</span>
           </div>
+          {data.audio && (
+            <ArticleAudioPlayer
+              src={data.audio.src}
+              title={data.title}
+              durationMinutes={data.audio.durationMinutes}
+              mimeType={data.audio.mimeType}
+            />
+          )}
         </header>
 
         <div class="article-prose"><slot /></div>
