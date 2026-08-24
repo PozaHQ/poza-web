@@ -3,11 +3,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
-const [, , slug, requestedProvider] = process.argv;
+const rawArgs = process.argv.slice(2);
+const publish = rawArgs.includes("--publish");
+const [slug, requestedProvider] = rawArgs.filter((argument) => argument !== "--publish");
 const provider = requestedProvider ?? process.env.ARTICLE_AUDIO_PROVIDER ?? "elevenlabs";
 
 if (!slug) {
-  console.error("Usage: npm run generate:article-audio -- <article-slug> [elevenlabs|openai]");
+  console.error("Usage: npm run generate:article-audio -- <article-slug> [elevenlabs|openai] [--publish]");
   process.exit(1);
 }
 
@@ -41,9 +43,40 @@ if (provider === "elevenlabs") {
 }
 
 const estimatedMinutes = Math.max(1, Math.ceil(narration.split(/\s+/).length / 150));
+const audioFrontmatter = `audio:\n  src: "/assets/audio/insights/${basename(outputPath)}"\n  durationMinutes: ${estimatedMinutes}\n  mimeType: "audio/mpeg"`;
+
 console.log(`Generated ${outputPath}`);
-console.log("Add this frontmatter to the article:");
-console.log(`audio:\n  src: "/assets/audio/insights/${basename(outputPath)}"\n  durationMinutes: ${estimatedMinutes}\n  mimeType: "audio/mpeg"`);
+
+if (publish) {
+  publishAudioMetadata(sourcePath, audioFrontmatter);
+  console.log(`Enabled audio in ${sourcePath}`);
+} else {
+  console.log("Add this frontmatter to the article:");
+  console.log(audioFrontmatter);
+}
+
+function publishAudioMetadata(path, audioFrontmatter) {
+  const source = readFileSync(path, "utf8");
+  const frontmatterEnd = source.indexOf("\n---", 4);
+
+  if (frontmatterEnd === -1) {
+    throw new Error(`Could not find frontmatter in ${path}`);
+  }
+
+  const frontmatter = source.slice(0, frontmatterEnd);
+  if (/^audio:\s*$/m.test(frontmatter)) return;
+
+  const updatedFrontmatter = frontmatter.replace(
+    /^readingTime:\s*\d+\s*$/m,
+    (line) => `${line}\n${audioFrontmatter}`,
+  );
+
+  if (updatedFrontmatter === frontmatter) {
+    throw new Error(`Could not find readingTime in ${path}`);
+  }
+
+  writeFileSync(path, updatedFrontmatter + source.slice(frontmatterEnd));
+}
 
 function markdownToNarration(value) {
   const body = value.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
