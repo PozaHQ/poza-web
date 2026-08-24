@@ -24,6 +24,11 @@ const insights = defineCollection({
     ogImage: z.string().optional(),
     heroImage: z.string().optional(),
     heroImageAlt: z.string().optional(),
+    audio: z.object({
+      src: z.string(),
+      durationMinutes: z.number().int().positive().optional(),
+      mimeType: z.string().default("audio/mpeg"),
+    }).optional(),
   }),
 });
 

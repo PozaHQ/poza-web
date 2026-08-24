@@ -21,6 +21,10 @@ tags:
   - Payment infrastructure
   - Poza
 readingTime: 10
+audio:
+  src: "/assets/audio/insights/agentic-payments-proving-permission.mp3"
+  durationMinutes: 16
+  mimeType: "audio/mpeg"
 featured: true
 draft: false
 ogImage: "/assets/generated/insights/agentic-payments-authority-editorial-og.jpg"
