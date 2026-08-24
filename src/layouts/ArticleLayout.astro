@@ -123,7 +123,17 @@ const breadcrumbSchema = JSON.stringify({
 
       <article class="article-main">
         <header class="article-intro">
-          {data.seriesNote && <p class="article-series">{data.seriesNote}</p>}
+          <div class="article-intro__topline">
+            {data.seriesNote && <p class="article-series">{data.seriesNote}</p>}
+            {data.audio && (
+              <ArticleAudioPlayer
+                src={data.audio.src}
+                title={data.title}
+                durationMinutes={data.audio.durationMinutes}
+                mimeType={data.audio.mimeType}
+              />
+            )}
+          </div>
           <h1>{titleLines.map((line) => <span>{line}</span>)}</h1>
           <p class="article-deck">Four years after Banking 4.1, agentic payments are here. The challenge now is not capability, it is authority.</p>
           <div class="article-meta">
@@ -131,14 +141,6 @@ const breadcrumbSchema = JSON.stringify({
             <time datetime={published}><Icon name="lucide:calendar-days" aria-hidden="true" size={16} /> {formatDate(data.publishedAt)}</time>
             <span><Icon name="lucide:tag" aria-hidden="true" size={16} /> {data.category}</span>
           </div>
-          {data.audio && (
-            <ArticleAudioPlayer
-              src={data.audio.src}
-              title={data.title}
-              durationMinutes={data.audio.durationMinutes}
-              mimeType={data.audio.mimeType}
-            />
-          )}
         </header>
 
         <div class="article-prose"><slot /></div>
@@ -214,7 +216,8 @@ const breadcrumbSchema = JSON.stringify({
   .article-share > span { display: block; min-height: 15px; margin-top: 5px; color: #687a81; font-size: .58rem; }
   .article-main { min-width: 0; }
   .article-intro { padding: 17px 0 37px; border-bottom: 1px solid rgba(14, 42, 54, .14); }
-  .article-series { margin: 0 0 26px; color: #ed6a2f; font-size: .66rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+  .article-intro__topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+  .article-series { margin: 0; padding-top: 10px; color: #ed6a2f; font-size: .66rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
   .article-intro h1 { max-width: 690px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.15rem, 4.25vw, 5rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
   .article-intro h1 span { display: block; }
   .article-deck { max-width: 620px; margin: 28px 0 0; color: #61737b; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.45; }
@@ -283,7 +286,8 @@ const breadcrumbSchema = JSON.stringify({
     .article-breadcrumb { margin-top: 10px; }
     .article-grid { padding-top: 22px; gap: 26px; }
     .article-thesis p br { display: none; }
-    .article-series { font-size: .6rem; line-height: 1.5; }
+    .article-intro__topline { align-items: stretch; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .article-series { padding-top: 0; font-size: .6rem; line-height: 1.5; }
     .article-intro h1 { font-size: clamp(2.7rem, 13vw, 3.9rem); }
     .article-meta { align-items: start; flex-direction: column; }
     .article-prose { padding-top: 40px; font-size: .94rem; }
