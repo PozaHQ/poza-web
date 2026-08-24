@@ -16,7 +16,12 @@ const {
 } = Astro.props;
 ---
 
-<section class="article-audio" aria-labelledby="article-audio-title">
+<section
+  class="article-audio"
+  aria-labelledby="article-audio-title"
+  data-article-audio
+  data-audio-source={src}
+>
   <div class="article-audio__heading">
     <span class="article-audio__icon" aria-hidden="true">
       <Icon name="lucide:headphones" size={18} />
@@ -30,11 +35,64 @@ const {
     </div>
   </div>
 
-  <audio controls preload="metadata" aria-label={`Audio narration of ${title}`}>
-    <source src={src} type={mimeType} />
+  <button
+    class="article-audio__play"
+    type="button"
+    aria-controls="article-audio-player"
+    data-audio-play
+  >
+    <Icon name="lucide:play" size={16} aria-hidden="true" />
+    Play narration
+  </button>
+
+  <audio
+    id="article-audio-player"
+    controls
+    preload="none"
+    aria-label={`Audio narration of ${title}`}
+    data-audio-player
+    data-audio-type={mimeType}
+    hidden
+  >
     Your browser does not support embedded audio.
   </audio>
+
+  <p class="article-audio__status" aria-live="polite" data-audio-status></p>
+
+  <noscript>
+    <audio controls preload="none" aria-label={`Audio narration of ${title}`}>
+      <source src={src} type={mimeType} />
+      Your browser does not support embedded audio.
+    </audio>
+  </noscript>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-article-audio]").forEach((container) => {
+    const button = container.querySelector<HTMLButtonElement>("[data-audio-play]");
+    const audio = container.querySelector<HTMLAudioElement>("[data-audio-player]");
+    const status = container.querySelector<HTMLElement>("[data-audio-status]");
+    const source = container.dataset.audioSource;
+
+    if (!button || !audio || !source || button.dataset.audioBound === "true") return;
+    button.dataset.audioBound = "true";
+
+    button.addEventListener("click", async () => {
+      button.hidden = true;
+      audio.hidden = false;
+      audio.src = source;
+      audio.load();
+      if (status) status.textContent = "Loading narration";
+
+      try {
+        await audio.play();
+        if (status) status.textContent = "";
+      } catch {
+        if (status) status.textContent = "Audio ready. Press play to continue.";
+      }
+    }, { once: true });
+  });
+</script>
 
 <style>
   .article-audio {
@@ -82,11 +140,47 @@ const {
     text-transform: uppercase;
   }
 
+  .article-audio__play {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 999px;
+    background: #0e5a6e;
+    color: #fff;
+    font: inherit;
+    font-size: .72rem;
+    font-weight: 760;
+    cursor: pointer;
+  }
+
+  .article-audio__play:hover {
+    background: #0b4b5c;
+  }
+
+  .article-audio__play:focus-visible {
+    outline: 3px solid rgba(237, 106, 47, .45);
+    outline-offset: 3px;
+  }
+
   .article-audio audio {
     display: block;
     width: 100%;
     height: 40px;
     accent-color: #0e5a6e;
+  }
+
+  .article-audio audio[hidden],
+  .article-audio__play[hidden] {
+    display: none;
+  }
+
+  .article-audio .article-audio__status {
+    min-height: 1em;
+    margin-top: -7px;
+    text-transform: none;
   }
 
   @media (max-width: 560px) {
