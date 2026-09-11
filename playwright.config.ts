@@ -7,7 +7,7 @@ export default defineConfig({
   retries: 0,
   workers: process.env.CI ? 4 : undefined,
   timeout: 60_000,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['github'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:4321',
     reducedMotion: 'reduce',

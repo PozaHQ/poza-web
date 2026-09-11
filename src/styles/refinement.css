@@ -130,28 +130,6 @@ body .article-prose>p:first-child::first-letter { float: none; margin: 0; font: 
 body .article-breadcrumb>div { white-space: normal; padding-block: 12px; flex-wrap: wrap; }
 body .article-breadcrumb span:last-child { overflow: visible; }
 
-/* Intrinsic storyboard height prevents enlarged labels and long scenes clipping. */
-body .story-stage { display: grid; height: auto; min-height: 0; overflow: visible; }
-body .story-scene { position: relative; grid-area: 1 / 1; overflow: visible; min-width: 0; visibility: hidden; }
-body .story-scene.is-active { visibility: visible; }
-body .systems-map { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; min-height: 0; }
-body .systems-map figcaption { position: static; grid-column: 1 / -1; padding-block: 8px; }
-body .systems-map>svg { grid-column: 1 / -1; }
-body .map-label { position: static; max-width: none; padding: 12px; background: #fffcf8; border-top: 1px solid var(--line); }
-body .map-label small { display: block; }
-body .overview-ledger { margin-top: 18px; }
-body .overview-ledger article, body .story-index, body .story-index>strong,
-body .axis, body .final-ledger span, body .final-ledger strong { font-size: .75rem; }
-body .overview-ledger article { grid-template-columns: minmax(0,1fr); }
-body .overview-ledger b, body .overview-ledger strong, body .overview-ledger em { grid-row: auto; }
-body .story-index { min-height: 44px; height: auto; padding-block: 12px; }
-body .document-head, body .document-card footer { flex-wrap: wrap; gap: 10px; }
-body .axis { flex-wrap: wrap; }
-body .role-flow article { grid-template-columns: 25px minmax(0,1fr); gap: 6px 12px; }
-body .role-flow article strong { grid-column: 2; }
-body .ladder li { grid-template-columns: 24px minmax(0,1fr); gap: 10px; }
-body .ladder em { grid-column: 2; }
-
 @media (max-width: 1250px) {
   body .article-grid { grid-template-columns: 160px minmax(0,1fr); }
   body .article-grid>.systems-panel { grid-column: 2; position: static; }
@@ -172,13 +150,13 @@ body .ladder em { grid-column: 2; }
   .opening-product { padding-bottom: 0; }
   .opening-landscape { inset: 45px -20px 130px; }
   .product-gallery { padding: 14px; }
-  .product-gallery .product-shot, .tour-panel .product-shot { height: auto; max-height: 440px; }
+  .product-gallery .product-shot, .tour-panel .product-shot { height: auto; max-height: none; }
   .product-gallery .product-shot img, .tour-panel .product-shot img { width: 1000px; max-width: none; margin: 0; }
   .product-shot picture { width: max-content; min-width: 100%; }
   .product-shot { scrollbar-width: auto; }
   .product-gallery figcaption { padding: 12px; font-size: .8125rem; }
   .product-gallery figcaption a { display: block; margin: 8px 0 0; }
-  .tour-panel figcaption { padding: 16px 18px; font-size: .9375rem; min-height: 82px; }
+  .tour-panel figcaption { padding: 16px 18px; font-size: .9375rem; min-height: calc(4.5rem + 32px); }
   .tour-controls { flex-wrap: wrap; padding-bottom: 14px; gap: 14px; }
   .tour-tabs { flex-basis: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
   .tour-tabs button { display: grid; gap: 3px; padding-block: 14px; font-size: .8125rem; }
@@ -226,3 +204,6 @@ body .ladder em { grid-column: 2; }
   .tour-panel:not([hidden]) .product-shot { animation: tour-reveal .5s ease-out; }
   @keyframes tour-reveal { from { opacity: .65; } to { opacity: 1; } }
 }
+
+body .article-series, body .article-prose li::marker { color: #9d4828; }
+body .article-prose .article-visual figcaption, body .article-author p, body .article-author small { color: #52666d; }

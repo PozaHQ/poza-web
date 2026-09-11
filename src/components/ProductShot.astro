@@ -20,3 +20,16 @@ const { src, alt, width, height, class: className = "", loading = "lazy", focus 
     <img src={src + ".png"} alt={alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={loading === "eager" ? "high" : "auto"} />
   </picture>
 </div>
+<script>
+  const narrowScreen = window.matchMedia('(max-width: 700px)');
+  const frameObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting || !narrowScreen.matches) return;
+      const frame = entry.target as HTMLElement;
+      // Begin at the main workspace; the sidebar remains reachable by swiping back.
+      frame.scrollLeft = Math.min(175, frame.scrollWidth - frame.clientWidth);
+      frameObserver.unobserve(frame);
+    });
+  });
+  document.querySelectorAll('.product-gallery .product-shot, .product-tour .product-shot').forEach(frame => frameObserver.observe(frame));
+</script>

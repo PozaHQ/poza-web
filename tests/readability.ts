@@ -5,6 +5,8 @@ import { expect, type Page } from '@playwright/test';
  * This cannot judge composition or read the pixels inside a screenshot.
  */
 export async function expectReadableLayout(page: Page) {
+  // Measure the document at its origin; scrolling visibility is tested separately.
+  await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
   const issues = await page.evaluate(() => {
     type Box = { left: number; top: number; right: number; bottom: number; text: string; owner: Element };
     const found = new Set<string>();
@@ -18,6 +20,7 @@ export async function expectReadableLayout(page: Page) {
       if (!text || !owner || owner.closest('script,style,svg,.visually-hidden,.sr-only,.skip-link')) continue;
       let visible = true;
       for (let el: Element | null = owner; el; el = el.parentElement) {
+        if (el instanceof HTMLDetailsElement && !el.open && !el.querySelector('summary')?.contains(owner)) { visible = false; break; }
         const style = getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < .05) { visible = false; break; }
       }
@@ -71,6 +74,7 @@ export async function expectUnobscuredWhileScrolling(page: Page) {
         if(!owner || !text || owner.closest('script,style,svg,.visually-hidden,.sr-only,.article-story-cue')) continue;
         let visible=true;
         for(let el:Element|null=owner;el;el=el.parentElement) {
+          if(el instanceof HTMLDetailsElement && !el.open && !el.querySelector('summary')?.contains(owner)) {visible=false;break;}
           const s=getComputedStyle(el);
           if(s.display==='none'||s.visibility==='hidden'||Number(s.opacity)<.05) {visible=false;break;}
         }

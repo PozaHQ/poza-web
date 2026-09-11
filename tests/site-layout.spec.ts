@@ -22,7 +22,7 @@ for (const route of routes) {
       const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
       expect(results.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})), 'Accessibility and text contrast').toEqual([]);
     }
-    await page.screenshot({path:testInfo.outputPath('full-page.png'),fullPage:true,animations:'disabled'});
+    await page.screenshot({path:testInfo.outputPath('full-page.jpg'),fullPage:true,type:'jpeg',quality:75,animations:'disabled'});
   });
 }
 
@@ -92,4 +92,31 @@ test('large text keeps the main reading flow intact', async ({page})=>{
   await page.goto('/early-access/');
   await page.addStyleTag({content:'html { font-size: 200% !important; }'});
   await expectReadableLayout(page);
+});
+
+test('readability guard detects a clipped sentence', async ({page})=>{
+  await page.goto('/404.html');
+  await page.evaluate(()=>{
+    const box=document.createElement('div');
+    box.style.cssText='width:60px;height:12px;overflow:hidden;white-space:nowrap;font-size:16px;';
+    box.textContent='This deliberately clipped sentence must fail the layout guard.';
+    document.querySelector('main')!.append(box);
+  });
+  await expect(expectReadableLayout(page)).rejects.toThrow('Rendered text must fit and remain separate');
+});
+
+test('cookie preferences remain usable on small screens', async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Cookie preferences',exact:true}).click();
+  const panel=page.getByRole('complementary',{name:'Cookie preferences'});
+  await expect(panel).toBeVisible();
+  const fits=await panel.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight;
+  });
+  expect(fits).toBe(true);
+  const result=await new AxeBuilder({page}).include('.analytics-consent').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+  await page.getByRole('button',{name:'Essential only',exact:true}).click();
+  await expect(panel).toBeHidden();
 });
