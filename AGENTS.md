@@ -42,10 +42,18 @@ npm run build
 
 ## Testing
 
-Run:
+Run before publishing (install the test browsers once with
+`npx playwright install --with-deps chromium webkit`):
 
 ```bash
-npm run build
+npm run verify
 ```
 
 Also search public pages for banned operational terms before wrapping work.
+
+The quality workflow builds and tests every route at 320, 390, 768, 1024 and
+1440 pixels, plus mobile WebKit. It checks text clipping, overlap, obscured
+copy, contrast, images and interactive states. Review the captured screenshots
+when changing visual composition. Passing geometric checks is not a guarantee
+that image text or artwork is visually effective. Deployment depends on this
+workflow succeeding.

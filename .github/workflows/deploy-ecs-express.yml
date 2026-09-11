@@ -23,7 +23,13 @@ env:
   LOG_GROUP: /ecs/poza-web
 
 jobs:
+  quality:
+    uses: ./.github/workflows/site-quality.yml
+    permissions:
+      contents: read
+
   deploy:
+    needs: quality
     runs-on: ubuntu-latest
 
     steps:

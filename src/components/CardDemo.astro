@@ -3,8 +3,9 @@ interface Props { id?: string; }
 const { id = "card-example" } = Astro.props;
 ---
 <div class="card-example" data-card-demo>
-  <div class="sample-card weave">
-    <div class="sample-card-top"><img src="/assets/brand/poza-mark.svg" width="36" height="36" alt="" /><span>Virtual card</span></div>
+  <div class="card-sculpture" aria-hidden="true"><img src="/assets/generated/brand/frosted-cards-v1.webp" width="1536" height="1024" alt="" loading="lazy" /></div>
+  <div class="sample-card">
+    <div class="sample-card-top"><img src="/assets/brand/app-icon-foreground.png" width="36" height="36" alt="" /><span>Virtual card</span></div>
     <div class="sample-card-name">Your subscriptions</div>
     <div class="sample-card-number">•••• &nbsp; 4281</div>
     <div class="sample-card-bottom"><span>Monthly limit</span><strong data-card-limit>$100.00</strong></div>

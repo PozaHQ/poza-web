@@ -5,3 +5,4 @@ dist/
 .env.*
 tmp/
 test-results/
+playwright-report/

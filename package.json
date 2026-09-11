@@ -8,6 +8,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:layout": "playwright test",
+    "verify": "npm run build && npm run test:layout",
     "generate:article-audio": "node scripts/generate-article-audio.mjs"
   },
   "dependencies": {
@@ -24,6 +26,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
     "@types/three": "^0.185.1",
     "@types/topojson-client": "^3.1.5",
     "astro": "^5.12.0",

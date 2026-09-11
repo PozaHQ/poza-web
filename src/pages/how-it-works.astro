@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
-import ProductShot from "../components/ProductShot.astro";
+import ProductTour from "../components/ProductTour.astro";
 import EarlyAccess from "../components/EarlyAccess.astro";
 ---
 <BaseLayout title="How Poza works | One place for your global money" description="Get to know Poza’s web app: account setup, balances, virtual card controls and money activity. Start with early access.">
@@ -13,7 +13,7 @@ import EarlyAccess from "../components/EarlyAccess.astro";
     <article class="trust-row"><span class="step-number">03</span><div><h2>Get a clear view of your money.</h2><p>See the currencies available to your account and understand what is available, held or pending. Review the details before a conversion or transfer.</p><a class="text-link" href="/money">Explore money <span aria-hidden="true">↗</span></a></div></article>
     <article class="trust-row"><span class="step-number">04</span><div><h2>Give your spending some structure.</h2><p>Keep card purposes, limits and activity together. Choose the controls available to your card and return to them when plans change.</p><a class="text-link" href="/cards">Explore cards <span aria-hidden="true">↗</span></a></div></article>
   </section>
-  <section class="page-width second-gallery" aria-label="Poza web app overview"><figure class="product-gallery weave"><ProductShot src="/assets/webapp/home-dashboard-desktop" alt="Poza web app home view bringing account activity and product shortcuts together." width={1600} height={1000} /><figcaption>The Poza web app, with sample data. <a href="/assets/webapp/home-dashboard-desktop.png" target="_blank" rel="noopener">Open full image <span aria-hidden="true">↗</span></a></figcaption></figure></section>
+  <section class="page-width second-gallery" aria-label="Poza web app overview"><ProductTour id="how-it-works-tour" /></section>
   <EarlyAccess id="how-access" />
 </main>
 </BaseLayout>

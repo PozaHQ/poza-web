@@ -13,7 +13,7 @@ interface Props {
 }
 const { src, alt, width, height, class: className = "", loading = "lazy", focus = "full" } = Astro.props;
 ---
-<div class:list={["product-shot", "product-shot--" + focus, className]}>
+<div class:list={["product-shot", "product-shot--" + focus, className]} tabindex="0" role="region" aria-label="Web app screenshot. Scroll horizontally to explore on a small screen.">
   <picture>
     <source srcset={src + ".avif"} type="image/avif" />
     <source srcset={src + ".webp"} type="image/webp" />
