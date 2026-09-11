@@ -1019,7 +1019,7 @@ body .waitlist-form input[type=email] {
   color: var(--ink);
   box-shadow: none;
   backdrop-filter: none;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
