@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import "../styles/brand.css";
+import "../styles/refinement.css";
 import Footer from "../components/Footer.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import {
@@ -99,6 +100,7 @@ const structuredData = JSON.stringify({
     <meta name="description" content={description} />
     <meta name="robots" content={Astro.url.pathname.startsWith("/404") ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta name="theme-color" content="#FFF9F3" />
+    <meta name="poza-release" content="2026-09-art-and-readability" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
@@ -123,13 +125,13 @@ const structuredData = JSON.stringify({
     <slot name="head" />
     <title>{title}</title>
   </head>
-  <body>
+  <body data-page={Astro.url.pathname.split("/").filter(Boolean)[0] || "home"}>
     <GoogleAnalytics />
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class:list={["site-shell", variant === "legal" && "site-shell--legal"]}>
       <header class="site-header">
         <div class="site-header__inner">
-          <a class="site-logo" href="/" aria-label="Poza home"><img src="/assets/brand/poza-mark.svg" alt="" width="38" height="38" /><span>Poza</span></a>
+          <a class="site-logo" href="/" aria-label="Poza home"><img src="/assets/brand/app-icon-foreground.png" alt="" width="38" height="38" /><span>Poza</span></a>
           <nav class="primary-nav" aria-label="Primary navigation">
             <details class="product-nav" data-product-nav><summary>Product</summary><div class="product-menu"><a href="/cards">Cards<span>Spending, with your rules.</span></a><a href="/money">Money<span>Your balances and activity.</span></a><a href="/investing">Investing<span>Explore what is in development.</span></a><a href="/ask-poza">Ask Poza<span>Assistance. With your approval.</span></a></div></details>
             <a href="/how-it-works" aria-current={Astro.url.pathname.startsWith("/how-it-works") ? "page" : undefined}>How it works</a>
@@ -164,7 +166,7 @@ const structuredData = JSON.stringify({
           if ((event.target as HTMLElement).closest("a")) setOpen(false);
         });
         window.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && !mobileNav.hidden) setOpen(false);
+          if (event.key === "Escape" && !mobileNav.hidden) { setOpen(false); navToggle.focus(); }
         });
       }
     </script>

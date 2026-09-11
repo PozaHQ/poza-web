@@ -7,10 +7,11 @@ const groups = [
 ---
 <footer class="brand-footer weave">
   <div class="page-width footer-top">
-    <a class="footer-brand" href="/" aria-label="Poza home"><img src="/assets/brand/poza-mark.svg" width="44" height="44" alt="" /><span>Poza</span></a>
+    <a class="footer-brand" href="/" aria-label="Poza home"><img src="/assets/brand/app-icon-foreground.png" width="44" height="44" alt="" /><span>Poza</span></a>
     <p>Global money.<br /><em>Made for your world.</em></p>
     <div class="footer-columns">{groups.map(group => <nav aria-label={group.title + " links"}><h2>{group.title}</h2>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>)}</div>
   </div>
   <div class="page-width footer-disclosure"><p>Poza is a financial technology company, not a bank. Financial products are provided through partners where required. Access, currencies, routes, fees and features depend on your country, eligibility and programme. Investing involves risk. Product screens use sample data.</p></div>
   <div class="page-width footer-bottom"><span>© {new Date().getFullYear()} Poza</span><nav aria-label="Legal and resources"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><button type="button" data-analytics-settings>Cookie settings</button><a href="https://github.com/PozaHQ">GitHub</a></nav></div>
+  <div class="footer-art" aria-hidden="true"><img src="/assets/generated/brand/editorial-paper-v1.webp" width="1536" height="1024" alt="" loading="lazy" /></div>
 </footer>

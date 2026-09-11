@@ -1,5 +1,5 @@
 ---
-import ProductShot from "./ProductShot.astro";
+import ProductTour from "./ProductTour.astro";
 ---
 <section class="opening weave" aria-labelledby="home-title">
   <div class="page-width opening-copy">
@@ -16,11 +16,8 @@ import ProductShot from "./ProductShot.astro";
       <p class="quiet">Access and features depend on your country and eligibility.</p>
     </div>
   </div>
-  <figure class="page-width opening-product">
+  <div class="page-width opening-product">
     <div class="opening-landscape" aria-hidden="true"></div>
-    <div class="opening-screen">
-      <ProductShot src="/assets/webapp/wallet-overview-desktop" alt="Poza web app showing balances by currency, money actions and recent activity." width={1600} height={1000} loading="eager" />
-    </div>
-    <figcaption>One view of your balances and activity. Product screen with sample data. <a href="/assets/webapp/wallet-overview-desktop.png" target="_blank" rel="noopener">Open full image <span aria-hidden="true">↗</span></a></figcaption>
-  </figure>
+    <ProductTour id="home-tour" eager />
+  </div>
 </section>

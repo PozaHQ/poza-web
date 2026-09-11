@@ -105,8 +105,7 @@ const measurementId = "G-ELG4WQVYQX";
       const allow = document.querySelector("[data-analytics-allow]");
       const deny = document.querySelector("[data-analytics-deny]");
 
-      if (!enabled) return;
-      if (banner instanceof HTMLElement) banner.hidden = consent !== null;
+      if (banner instanceof HTMLElement) banner.hidden = !enabled || consent !== null;
 
       allow?.addEventListener("click", () => setConsent("granted"));
       deny?.addEventListener("click", () => setConsent("denied"));
