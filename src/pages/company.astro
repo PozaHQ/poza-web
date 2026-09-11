@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import EarlyAccess from "../components/EarlyAccess.astro";
+---
+<BaseLayout title="About Poza | Built for a world that moves" description="Poza is building financial tools for Africans and the diaspora, starting with everyday money and a longer-term ambition for portable trust.">
+<main id="main-content">
+  <PageIntro label="About Poza" title="Life crosses borders. Your possibilities should, too." description="Work, family, ideas and ambition rarely fit in one place. We are building Poza for Africans and the diaspora whose lives reach further." />
+  <section class="prose-width prose-section" id="explore"><p class="eyebrow">Why we are here</p><h2>Global lives deserve thoughtful financial tools.</h2><p>Paying for a subscription, keeping money in another currency or planning for the future should feel understandable. You should be able to see your money, follow its movement and choose how it is used.</p><p>Poza begins with that everyday need: a web app that brings money across currencies and virtual card controls together.</p><p>Our longer-term ambition reaches into investing and portable trust: useful proof that people can choose to reuse, with consent. Those ideas need the same care as the first product, and we will distinguish what is available from what is still taking shape.</p></section>
+  <section class="editorial-band weave"><div class="page-width editorial-band-inner"><div><p class="eyebrow">Built with perspective</p><h2>African in origin.<br />Global in outlook.</h2></div><div><p>We are interested in the systems behind better financial access, as well as the experience in front of you.</p><p>Our essays explore cross-border money, accountable AI and the role of trust.</p><a class="text-link" href="/insights">Read Poza Insights <span aria-hidden="true">↗</span></a><p class="quiet">For conversations about Poza, write to <a href="mailto:hello@poza.co">hello@poza.co</a>.</p></div></div></section>
+  <EarlyAccess id="company-access" />
+</main>
+</BaseLayout>

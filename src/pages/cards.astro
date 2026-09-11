@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ProductShot from "../components/ProductShot.astro";
+import CardDemo from "../components/CardDemo.astro";
+import Faq from "../components/Faq.astro";
+import EarlyAccess from "../components/EarlyAccess.astro";
+const questions = [
+  {question:"What is a virtual card?",answer:"A card that lives in your account, with details you can use for eligible online payments. Poza’s web app brings its spending rules and activity into the same view."},
+  {question:"Can I set different rules for different cards?",answer:"The card experience is built around individual purposes, such as subscriptions or online shopping. Available controls and limits depend on your account and card programme."},
+  {question:"Can I get a card today?",answer:"Join early access to hear when access is available for you. Eligibility, verification and country availability apply. Joining the list does not issue a card."}
+];
+---
+<BaseLayout title="Poza Cards | Spending, with your rules" description="Explore Poza’s virtual card experience: separate spending purposes, set limits and follow activity in the web app. Join early access.">
+<main id="main-content">
+  <PageIntro label="Poza Cards" title="A card for what you have in mind." description="Subscriptions. Shopping. The next trip. Give your spending a purpose, with virtual cards and rules you can see and manage in one place." note="Cards and controls are subject to eligibility and programme availability." />
+  <section class="page-width" id="explore" aria-label="The card experience">
+    <figure class="product-gallery weave"><ProductShot src="/assets/webapp/cards-details-desktop" alt="Poza web app showing a subscriptions card, its monthly limit, spending policy and recent transactions." width={1600} height={1000} loading="eager" /><figcaption>Your card, its rules and its activity. Web app shown with sample data. <a href="/assets/webapp/cards-details-desktop.png" target="_blank" rel="noopener">Open full image <span aria-hidden="true">↗</span></a></figcaption></figure>
+  </section>
+  <section class="split-story page-width">
+    <div><p class="eyebrow">Room for your own rules</p><h2>Start with a limit.<br />Change it when you need to.</h2><p>Keep recurring payments in their own place. Check what a card can spend, see recent activity, and pause it when you need a moment.</p><p class="quiet">Try the example: adjust the monthly limit or freeze the card. This illustration does not change an account.</p></div>
+    <div class="feature-canvas weave"><CardDemo id="cards-page-example" /></div>
+  </section>
+  <section class="editorial-band weave"><div class="page-width editorial-band-inner"><div><p class="eyebrow">The details stay together</p><h2>Less searching.<br />More knowing.</h2></div><ul class="detail-list"><li><h3>A purpose for each card</h3><p>Keep subscriptions separate from other spending, with names that make sense to you.</p></li><li><h3>Controls in context</h3><p>See the spending limit, allowed uses and card state alongside the card itself.</p></li><li><h3>Activity you can follow</h3><p>Review approved and pending payments without losing sight of the rules behind them.</p></li></ul></div></section>
+  <Faq items={questions} />
+  <EarlyAccess id="cards-access" />
+</main>
+</BaseLayout>

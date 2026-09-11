@@ -146,7 +146,7 @@ const measurementId = "G-ELG4WQVYQX";
         if (!(link instanceof HTMLAnchorElement)) return;
         const url = new URL(link.href, window.location.href);
 
-        if (url.hash === "#waitlist" || url.pathname === "/" && url.hash.startsWith("#waitlist")) {
+        if (url.origin === window.location.origin && (url.hash === "#waitlist" || url.pathname.replace(/\/$/, "") === "/early-access")) {
           const section = link.closest("section[id]");
           track("select_content", {
             content_type: "waitlist_cta",
@@ -194,7 +194,7 @@ const measurementId = "G-ELG4WQVYQX";
     right: 22px;
     bottom: 22px;
     left: 22px;
-    z-index: 30;
+    z-index: 50;
     display: grid;
     width: min(760px, calc(100% - 44px));
     grid-template-columns: minmax(0, 1fr) auto;
@@ -212,10 +212,10 @@ const measurementId = "G-ELG4WQVYQX";
 
   .analytics-consent[hidden] { display: none; }
   .analytics-consent strong { font: 400 1.16rem Georgia, "Times New Roman", serif; }
-  .analytics-consent p { max-width: 510px; margin: 8px 0 0; color: rgba(255, 249, 243, 0.68); font-size: 0.72rem; line-height: 1.6; }
+  .analytics-consent p { max-width: 510px; margin: 8px 0 0; color: rgba(255, 249, 243, 0.68); font-size: 0.8125rem; line-height: 1.6; }
   .analytics-consent a { color: #fff9f3; text-decoration: underline; text-underline-offset: 3px; }
   .analytics-consent__actions { display: flex; gap: 9px; }
-  .analytics-consent button { min-height: 40px; padding: 0 14px; border: 1px solid rgba(255, 249, 243, 0.28); border-radius: 6px; color: #fff9f3; background: transparent; font-size: 0.68rem; font-weight: 750; cursor: pointer; }
+  .analytics-consent button { min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 249, 243, 0.28); border-radius: 6px; color: #fff9f3; background: transparent; font-size: 0.8125rem; font-weight: 750; cursor: pointer; }
   .analytics-consent button:last-child { border-color: #fff9f3; color: #0e2a36; background: #fff9f3; }
   .analytics-consent button:hover, .analytics-consent button:focus-visible { outline: 2px solid rgba(233, 174, 127, 0.8); outline-offset: 2px; }
 
