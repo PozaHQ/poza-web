@@ -107,7 +107,7 @@ test('readability guard detects a clipped sentence', async ({page})=>{
 
 test('cookie preferences remain usable on small screens', async ({page})=>{
   await page.goto('/');
-  await page.getByRole('button',{name:'Cookie preferences',exact:true}).click();
+  await page.getByRole('button',{name:'Cookie settings',exact:true}).click();
   const panel=page.getByRole('complementary',{name:'Cookie preferences'});
   await expect(panel).toBeVisible();
   const fits=await panel.evaluate(el=>{
