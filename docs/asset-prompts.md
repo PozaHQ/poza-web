@@ -39,3 +39,27 @@ UI chips and route checkpoints.
 Social preview image with warm cream canvas, quiet geometric route-weave
 background, mobile product crop, currency chips, card-control chip, and
 trust-state chip. No headline text.
+
+## `ask-poza-agentic-concept.png` / `ask-poza-agentic-concept-mobile.png`
+
+Concept renders of the not-yet-shipped "Ask Poza" approval screen, generated
+with real webapp screenshots (`10-home-dashboard-desktop.png`,
+`21-cards-details-desktop.png`, `10-home-dashboard-mobile.png`) as reference
+images so they sit in the app's own design system: cream `#FFF9F3` canvas,
+248px sidebar with Ask Poza selected, white 20px-radius cards with a faint teal
+topographic motif, Manrope-style type, teal `#0E5A6E` pill "Approve payment" +
+outlined "Decline", chips for spend ceiling / airlines only / expiry, green
+`#86C84A` check dots, and a "Receipt" side panel (Signed record, Revocable any
+time, Verified by Poza). Mobile variant adds the 5-tab bottom nav with the
+raised dark Ask Poza button. Flat, airy, no gradients, no dark mode, no people.
+
+These are **concepts**, so every placement must label them "Concept preview"
+(see `AgenticShowcase.astro`). Optimised copies live in `public/assets/webapp/`
+as `ask-poza-concept-desktop.*` / `ask-poza-concept-mobile.*` via
+`scripts/import-webapp-shots.mjs`.
+
+## Real product screenshots (`public/assets/webapp/`)
+
+Not generated. Captured from `poza-webapp` with `npm run screenshots` and
+imported with `node scripts/import-webapp-shots.mjs`. See
+`poza-docs/company/marketing.md` → "Website Product Visuals".

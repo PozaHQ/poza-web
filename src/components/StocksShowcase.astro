@@ -1,27 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import WaitlistCta from "./WaitlistCta.astro";
-
-const tickers = [
-  {
-    symbol: "AAPL",
-    name: "Apple",
-    delta: "+1.2%",
-    up: true,
-    accent: "#14212b",
-    spark: "M2 18 L12 15 L22 16 L32 11 L42 13 L52 8 L62 9 L70 4",
-    position: "one",
-  },
-  {
-    symbol: "VOO",
-    name: "S&P 500 ETF",
-    delta: "+0.6%",
-    up: true,
-    accent: "#bf6d38",
-    spark: "M2 16 L12 14 L22 15 L32 12 L42 12 L52 10 L62 9 L70 7",
-    position: "two",
-  },
-];
+import ProductShot from "./ProductShot.astro";
 ---
 
 <section class="invest-showcase" id="invest" aria-labelledby="invest-title">
@@ -61,45 +41,49 @@ const tickers = [
       <WaitlistCta id="waitlist-invest" variant="light" lead="Get early access when investing goes live." />
     </div>
 
-    <figure class="invest-visual">
-      <div class="invest-scene" aria-hidden="true">
-        <picture>
-          <source srcset="/assets/generated/invest-3d-fractional-coin.avif" type="image/avif" />
-          <source srcset="/assets/generated/invest-3d-fractional-coin.webp" type="image/webp" />
-          <img
-            class="invest-render"
-            src="/assets/generated/invest-3d-fractional-coin.png"
-            alt=""
-            width="1024"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-
-        {tickers.map((ticker) => (
-          <div
-            class:list={["stock-tile", `stock-tile--${ticker.position}`]}
-            style={`--accent:${ticker.accent}`}
-          >
-            <span class="stock-tile__head">
-              <strong>{ticker.symbol}</strong>
-              <span class:list={["stock-tile__delta", { "stock-tile__delta--down": !ticker.up }]}>
-                {ticker.delta}
-              </span>
-            </span>
-            <small>{ticker.name}</small>
-            <svg viewBox="0 0 72 22" fill="none" preserveAspectRatio="none">
-              <path d={ticker.spark} stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-        ))}
+    <figure class="product-scene invest-visual">
+      <div class="product-scene__stage">
+        <span class="product-scene__tag"><i></i> Live in the Poza app</span>
+        <ProductShot
+          class="product-scene__desktop"
+          src="/assets/webapp/invest-overview-desktop"
+          alt="Poza Invest overview: portfolio value, cash and buying power, Add money and Browse stocks buttons, positions in NVDA, VOO and AAPL, market watch and recent filled orders."
+          width={1600}
+          height={1000}
+          url="app.poza.co/invest"
+        />
+        <ProductShot
+          class="product-scene__phone"
+          kind="mobile"
+          src="/assets/webapp/invest-asset-detail-mobile"
+          alt="Poza mobile stock detail for AAPL with last price, change, price chart and time-range chips."
+          width={780}
+          height={1688}
+        />
       </div>
       <figcaption>
-        Illustrative holdings and movements, not a final product interface or a
-        recommendation.
+        Screens from the Poza web app with sandbox data. Holdings and prices shown are
+        examples, not a recommendation.
       </figcaption>
     </figure>
+  </div>
+
+  <div class="container invest-detail">
+    <div class="invest-detail__copy">
+      <p class="invest-detail__label"><Icon name="lucide:line-chart" aria-hidden="true" size={14} /> Stock detail</p>
+      <h3>Price, range and your position on one clear page.</h3>
+      <p>
+        Open any US stock or ETF to see the last price, today's open, high, low and volume,
+        the chart over the range you choose, and exactly how many shares you hold.
+      </p>
+    </div>
+    <ProductShot
+      src="/assets/webapp/invest-asset-detail-desktop"
+      alt="Poza stock detail page for Apple (AAPL): last price $214.50, change, bid and ask, one-month chart, today's summary and your position."
+      width={1600}
+      height={1000}
+      url="app.poza.co/invest/assets/AAPL"
+    />
   </div>
 
   <aside class="container invest-showcase__disclaimer" aria-label="Investment risk disclaimer">
@@ -163,7 +147,6 @@ const tickers = [
     margin-top: 86px;
     padding: 70px 0;
     border-top: 1px solid rgba(14, 42, 54, 0.12);
-    border-bottom: 1px solid rgba(14, 42, 54, 0.12);
   }
 
   .invest-copy {
@@ -218,99 +201,53 @@ const tickers = [
 
   .invest-copy :global(.waitlist-cta) { margin-top: 36px; }
 
-  .invest-visual {
-    position: relative;
-    min-width: 0;
-    min-height: 640px;
-    margin: 0;
-  }
+  .invest-visual { position: relative; }
 
-  .invest-visual figcaption {
-    position: absolute;
-    right: 4%;
-    bottom: 0;
-    max-width: 280px;
-    color: rgba(20, 33, 43, 0.42);
-    font-size: 0.57rem;
-    line-height: 1.5;
-    text-align: right;
-  }
-
-  .invest-scene {
-    position: absolute;
-    inset: 0;
-    perspective: 1500px;
-  }
-
-  .invest-scene::before {
+  .invest-visual::before {
     content: "";
     position: absolute;
-    inset: 8% 4%;
+    inset: -8% -6% 4% -6%;
     z-index: -1;
     border: 1px solid rgba(14, 42, 54, 0.08);
     clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
   }
 
-  .invest-render {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    mask-image: radial-gradient(ellipse 62% 62% at center, #000 62%, transparent 88%);
-  }
-
-  .stock-tile {
-    position: absolute;
-    width: min(38%, 200px);
+  .invest-detail {
     display: grid;
-    gap: 5px;
-    padding: 15px 17px;
-    border: 1px solid rgba(14, 42, 54, 0.1);
-    border-radius: 12px;
-    background: linear-gradient(160deg, #ffffff, #f7f0e4);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 20px 44px rgba(20, 33, 43, 0.14),
-      0 48px 80px rgba(20, 33, 43, 0.07);
-    transform: rotateX(10deg) rotateY(-13deg) rotateZ(1deg);
-    transform-style: preserve-3d;
-    animation: tile-float 7s infinite ease-in-out;
+    grid-template-columns: minmax(280px, 0.6fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 56px;
+    padding: 70px 0;
+    border-bottom: 1px solid rgba(14, 42, 54, 0.12);
   }
 
-  .stock-tile__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
+  .invest-detail__copy { max-width: 400px; }
 
-  .stock-tile__head strong {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.02rem;
-    font-weight: 400;
-    letter-spacing: 0.03em;
-  }
-
-  .stock-tile__delta {
-    color: #39785f;
-    font-size: 0.6rem;
+  .invest-detail__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    color: #bf6d38;
+    font-size: 0.64rem;
     font-weight: 800;
-    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .stock-tile__delta--down { color: #8f3d2c; }
-  .stock-tile small { color: rgba(20, 33, 43, 0.5); font-size: 0.58rem; }
-
-  .stock-tile svg {
-    width: 100%;
-    height: 22px;
-    margin-top: 6px;
-    opacity: 0.85;
+  .invest-detail__copy h3 {
+    margin: 0 0 14px;
+    font-size: clamp(1.3rem, 2vw, 1.75rem);
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
-  .stock-tile--one { top: 4%; right: 0; z-index: 2; animation-delay: 0.4s; }
-  .stock-tile--two { bottom: 8%; left: 0; z-index: 2; animation-delay: 1.8s; }
+  .invest-detail__copy > p:last-child {
+    margin: 0;
+    color: rgba(20, 33, 43, 0.6);
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
 
   .invest-showcase__disclaimer {
     display: grid;
@@ -331,14 +268,10 @@ const tickers = [
 
   .invest-showcase__disclaimer strong { color: rgba(20, 33, 43, 0.82); }
 
-  @keyframes tile-float {
-    0%, 100% { transform: rotateX(10deg) rotateY(-13deg) rotateZ(1deg) translateY(0); }
-    50% { transform: rotateX(10deg) rotateY(-13deg) rotateZ(1deg) translateY(-9px); }
-  }
-
   @supports (animation-timeline: view()) {
     .invest-copy,
-    .invest-visual {
+    .invest-visual,
+    .invest-detail {
       animation: invest-reveal linear both;
       animation-timeline: view();
       animation-range: entry 10% cover 35%;
@@ -353,32 +286,27 @@ const tickers = [
   @media (max-width: 1050px) {
     .invest-showcase__headline h2 { font-size: 4.3rem; }
     .invest-stage { grid-template-columns: minmax(270px, 0.78fr) minmax(430px, 1.22fr); gap: 40px; }
-    .invest-visual { min-height: 560px; }
-    .stock-tile { width: min(46%, 190px); }
   }
 
   @media (max-width: 820px) {
     .invest-showcase__headline { grid-template-columns: 1fr; align-items: start; gap: 26px; }
     .invest-showcase__headline h2 { max-width: 700px; font-size: 4rem; }
     .invest-showcase__headline p { max-width: 620px; margin: 0; }
-    .invest-stage { grid-template-columns: 1fr; gap: 30px; margin-top: 68px; padding: 64px 0; }
+    .invest-stage { grid-template-columns: 1fr; gap: 44px; margin-top: 68px; padding: 64px 0; }
     .invest-copy { max-width: 620px; }
+    .invest-detail { grid-template-columns: 1fr; gap: 30px; padding: 56px 0; }
+    .invest-detail__copy { max-width: 620px; }
   }
 
   @media (max-width: 640px) {
     .invest-showcase__headline h2 { font-size: 3rem; line-height: 1; }
     .invest-showcase__headline p { font-size: 0.95rem; line-height: 1.6; }
     .invest-stage { margin-top: 52px; padding: 54px 0; }
-    .invest-visual { min-height: 400px; }
-    .invest-visual figcaption { right: 0; max-width: 240px; }
-    .stock-tile { width: min(52%, 170px); padding: 12px 14px; }
-    .stock-tile--one { top: 0; }
-    .stock-tile--two { bottom: 4%; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .invest-copy,
     .invest-visual,
-    .stock-tile { animation: none; }
+    .invest-detail { animation: none; }
   }
 </style>
