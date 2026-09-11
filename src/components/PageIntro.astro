@@ -1,0 +1,10 @@
+---
+interface Props { label: string; title: string; description: string; note?: string; }
+const { label, title, description, note } = Astro.props;
+---
+<section class="page-intro weave">
+  <div class="page-width page-intro-content">
+    <div><p class="eyebrow">{label}</p><h1>{title}</h1></div>
+    <div class="page-intro-description"><p>{description}</p><div class="action-row"><a class="action action--primary" href="/early-access">Join early access</a><a class="text-link" href="#explore">Take a closer look <span aria-hidden="true">↓</span></a></div>{note && <p class="quiet">{note}</p>}</div>
+  </div>
+</section>

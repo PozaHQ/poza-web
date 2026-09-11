@@ -1,0 +1,47 @@
+---
+interface Props { id?: string; }
+const { id = "money-example" } = Astro.props;
+---
+<div class="money-example" data-money-demo>
+  <p class="eyebrow">A place for every currency</p>
+  <div class="currency-tabs" role="tablist" aria-label="Example wallet currency">
+    {["USD", "ZAR", "GBP"].map((code, i) => <button type="button" role="tab" id={id + "-tab-" + code} aria-selected={i === 0 ? "true" : "false"} aria-controls={id + "-panel"} tabindex={i === 0 ? 0 : -1} data-currency={code}>{code}</button>)}
+  </div>
+  <div id={id + "-panel"} role="tabpanel" aria-labelledby={id + "-tab-USD"} tabindex="0" class="balance-example">
+    <span>Available balance</span><strong data-balance>$240.75</strong><span data-currency-name>US dollar</span>
+  </div>
+  <div class="money-example-record"><span>Available</span><strong data-available>$240.75</strong></div>
+  <div class="money-example-record"><span>Held for card payments</span><strong data-held>$18.25</strong></div>
+  <div class="money-example-record"><span>Pending</span><strong data-pending>$0.00</strong></div>
+  <p class="quiet">Explore sample balances. Supported currencies depend on your programme.</p>
+</div>
+<script>
+  const balances: Record<string, { amount: string; held: string; pending: string; name: string }> = {
+    USD: { amount: "$240.75", held: "$18.25", pending: "$0.00", name: "US dollar" },
+    ZAR: { amount: "R1,250.00", held: "R85.00", pending: "R420.00", name: "South African rand" },
+    GBP: { amount: "£0.00", held: "£0.00", pending: "£0.00", name: "British pound" },
+  };
+  document.querySelectorAll<HTMLElement>("[data-money-demo]").forEach(demo => {
+    const tabs = Array.from(demo.querySelectorAll<HTMLButtonElement>("[data-currency]"));
+    const select = (tab: HTMLButtonElement) => {
+      const value = balances[tab.dataset.currency ?? "USD"];
+      tabs.forEach(t => { t.setAttribute("aria-selected", String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
+      demo.querySelector("[role=tabpanel]")?.setAttribute("aria-labelledby", tab.id);
+      for (const [selector, text] of [["[data-balance]", value.amount], ["[data-available]", value.amount], ["[data-held]", value.held], ["[data-pending]", value.pending], ["[data-currency-name]", value.name]]) {
+        const el = demo.querySelector(selector); if (el) el.textContent = text;
+      }
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", event => {
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault(); select(tabs[next]); tabs[next].focus();
+      });
+    });
+  });
+</script>

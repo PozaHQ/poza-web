@@ -1,167 +1,22 @@
 ---
-/**
- * Real product screenshot from the Poza web app, framed as either a browser
- * window (desktop) or a phone (mobile). Screens are captured from the webapp
- * with `npm run screenshots` in `poza-webapp` and copied to
- * `public/assets/webapp/`. Keep important copy in HTML, not in the image.
- */
 interface Props {
-  /** Path without extension; `.avif`, `.webp` and `.png` siblings must exist. */
   src: string;
   alt: string;
   width: number;
   height: number;
-  kind?: "desktop" | "mobile";
-  /** Fake address shown in the browser chrome, e.g. "app.poza.co/cards". */
-  url?: string;
-  /** Extra class for positioning inside a scene. */
   class?: string;
   loading?: "lazy" | "eager";
-  /** Light frame for cream sections, dark frame for navy sections. */
+  focus?: "full" | "detail";
+  url?: string;
+  kind?: "desktop" | "mobile";
   tone?: "light" | "dark";
 }
-
-const {
-  src,
-  alt,
-  width,
-  height,
-  kind = "desktop",
-  url = "app.poza.co",
-  class: className = "",
-  loading = "lazy",
-  tone = "light",
-} = Astro.props;
+const { src, alt, width, height, class: className = "", loading = "lazy", focus = "full" } = Astro.props;
 ---
-
-<div class:list={["product-shot", `product-shot--${kind}`, `product-shot--${tone}`, className]}>
-  {kind === "desktop" && (
-    <div class="product-shot__chrome" aria-hidden="true">
-      <span class="product-shot__dots"><i></i><i></i><i></i></span>
-      <span class="product-shot__url">{url}</span>
-    </div>
-  )}
-  {kind === "mobile" && <span class="product-shot__notch" aria-hidden="true"></span>}
+<div class:list={["product-shot", "product-shot--" + focus, className]}>
   <picture>
-    <source srcset={`${src}.avif`} type="image/avif" />
-    <source srcset={`${src}.webp`} type="image/webp" />
-    <img
-      src={`${src}.png`}
-      alt={alt}
-      width={width}
-      height={height}
-      loading={loading}
-      decoding="async"
-    />
+    <source srcset={src + ".avif"} type="image/avif" />
+    <source srcset={src + ".webp"} type="image/webp" />
+    <img src={src + ".png"} alt={alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={loading === "eager" ? "high" : "auto"} />
   </picture>
 </div>
-
-<style>
-  .product-shot {
-    position: relative;
-    overflow: hidden;
-    background: #fff;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.6) inset,
-      0 24px 60px rgba(20, 33, 43, 0.16),
-      0 60px 120px rgba(20, 33, 43, 0.08);
-  }
-
-  .product-shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Browser window */
-  .product-shot--desktop {
-    border: 1px solid rgba(14, 42, 54, 0.12);
-    border-radius: 18px;
-  }
-
-  .product-shot__chrome {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    height: 38px;
-    padding: 0 16px;
-    border-bottom: 1px solid rgba(14, 42, 54, 0.08);
-    background: linear-gradient(180deg, #f7f2ea, #f1ebe1);
-  }
-
-  .product-shot__dots {
-    display: inline-flex;
-    gap: 6px;
-  }
-
-  .product-shot__dots i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: rgba(14, 42, 54, 0.14);
-  }
-
-  .product-shot__url {
-    flex: 1;
-    max-width: 320px;
-    margin-inline: auto;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.85);
-    color: rgba(20, 33, 43, 0.55);
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* Phone */
-  .product-shot--mobile {
-    padding: 10px;
-    border-radius: 40px;
-    background: #0e2a36;
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
-      0 24px 60px rgba(20, 33, 43, 0.28),
-      0 60px 120px rgba(20, 33, 43, 0.12);
-  }
-
-  .product-shot--mobile img {
-    border-radius: 31px;
-  }
-
-  .product-shot__notch {
-    position: absolute;
-    top: 18px;
-    left: 50%;
-    z-index: 1;
-    width: 92px;
-    height: 24px;
-    border-radius: 999px;
-    background: #0e2a36;
-    transform: translateX(-50%);
-  }
-
-  /* Tone tweaks for navy sections */
-  .product-shot--dark.product-shot--desktop {
-    border-color: rgba(255, 249, 243, 0.14);
-    box-shadow:
-      0 24px 60px rgba(0, 0, 0, 0.35),
-      0 60px 120px rgba(0, 0, 0, 0.2);
-  }
-
-  .product-shot--dark .product-shot__chrome {
-    border-bottom-color: rgba(14, 42, 54, 0.1);
-  }
-
-  .product-shot--dark.product-shot--mobile {
-    background: #071820;
-    box-shadow:
-      0 0 0 1px rgba(255, 249, 243, 0.12) inset,
-      0 24px 60px rgba(0, 0, 0, 0.4),
-      0 60px 120px rgba(0, 0, 0, 0.22);
-  }
-</style>

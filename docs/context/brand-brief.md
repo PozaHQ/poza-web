@@ -24,8 +24,11 @@ active brand is anchored by the rounded route mark from the mobile app.
   jacket, not loud tourist art.
 - The hero should behave like a magazine cover: immediately premium, calm,
   product-led, and distinctive.
-- Use generated raster imagery for major marketing visuals and real mobile app
-  assets for product credibility.
+- Use approved landscape imagery for atmosphere and real web app screenshots
+  for product credibility. Use simple HTML demonstrations for focused explanations.
+- Do not add phone frames, screenshot URL bars, live-status marketing badges or
+  decorative icon grids. Show desktop product screens on both desktop and mobile.
+- Keep geometric patterns subtle and consistent across product and prose pages.
 - Keep critical copy in HTML, not in images.
 
 ## Avoid

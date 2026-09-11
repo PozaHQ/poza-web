@@ -42,8 +42,12 @@ app.use(
   express.static(path.join(__dirname, "dist"), {
     extensions: ["html"],
     setHeaders(response, filePath) {
-      if (/\.(?:css|js|png|jpe?g|gif|svg|ico|webp|avif|woff2?)$/i.test(filePath)) {
-        response.setHeader("Cache-Control", "public, max-age=2592000, immutable");
+      if (filePath.includes(`${path.sep}_astro${path.sep}`)) {
+        response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      } else if (/\.(?:png|jpe?g|gif|svg|ico|webp|avif|woff2?)$/i.test(filePath)) {
+        response.setHeader("Cache-Control", "public, max-age=86400");
+      } else {
+        response.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
       }
     },
   }),
