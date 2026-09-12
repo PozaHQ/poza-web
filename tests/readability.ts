@@ -5,9 +5,12 @@ import { expect, type Page } from '@playwright/test';
  * This cannot judge composition or read the pixels inside a screenshot.
  */
 export async function expectReadableLayout(page: Page) {
-  // Measure the document at its origin; scrolling visibility is tested separately.
-  await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+  await page.evaluate(() => document.fonts.ready);
   const issues = await page.evaluate(() => {
+    // Reset and measure in one browser task. WebKit may scroll a focused invalid
+    // input between separate evaluate calls, moving the heading under the header.
+    // Scrolling visibility is tested independently below.
+    window.scrollTo({top:0,behavior:'instant'});
     type Box = { left: number; top: number; right: number; bottom: number; text: string; owner: Element };
     const found = new Set<string>();
     const boxes: Box[] = [];
