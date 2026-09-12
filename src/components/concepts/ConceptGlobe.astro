@@ -1,0 +1,23 @@
+---
+interface Props { quiet?: boolean; still?: boolean; }
+const { quiet = false, still = false } = Astro.props;
+---
+<div class:list={['concept-globe', quiet && 'concept-globe--quiet']} data-concept-globe data-still={still ? 'true' : undefined}>
+  <div class="concept-globe-surface" aria-hidden="true"><canvas data-concept-globe-canvas></canvas></div>
+  {!still && <button type="button" class="globe-motion" data-globe-motion hidden aria-label="Pause globe rotation">Pause globe</button>}
+</div>
+<script>
+  // Only pages that render a globe request Three.js. The current homepage stays unchanged.
+  const globes = document.querySelectorAll<HTMLElement>('[data-concept-globe]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      import('../../scripts/concept-globe').then(({ mountConceptGlobe }) => mountConceptGlobe(entry.target as HTMLElement)).catch(() => {
+        // A decorative globe is optional when the browser cannot initialise it.
+        (entry.target as HTMLElement).dataset.globeState = 'unavailable';
+      });
+    });
+  }, { rootMargin: '100px' });
+  globes.forEach(globe => observer.observe(globe));
+</script>
