@@ -57,6 +57,6 @@ function mountSignalField(canvas: HTMLCanvasElement) {
   const observer = new ResizeObserver(draw);
   observer.observe(canvas);
   draw();
-  window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+  window.addEventListener('pagehide', event => { if (!event.persisted) observer.disconnect(); });
 }
 document.querySelectorAll<HTMLCanvasElement>('[data-signal-field]').forEach(mountSignalField);

@@ -43,6 +43,13 @@ test('the geographic globe is still by default with reduced motion', async ({ pa
     await expect(globe).toHaveAttribute('data-motion', 'playing');
     await page.getByRole('button', { name: 'Pause globe rotation' }).click();
     await expect(globe).toHaveAttribute('data-motion', 'paused');
+    await page.locator('.concept-links a[href="/v2/signals/"]').click();
+    await page.goBack();
+    await globe.scrollIntoViewIfNeeded();
+    await page.getByRole('button', { name: 'Play globe rotation' }).click();
+    await expect(globe).toHaveAttribute('data-motion', 'playing');
+    await page.locator('.footer-bottom').scrollIntoViewIfNeeded();
+    await expect(globe).toHaveAttribute('data-motion', 'paused');
   }
 });
 

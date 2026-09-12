@@ -64,7 +64,7 @@ export function mountConceptGlobe(root: HTMLElement) {
     drawFallback();
     const resize = new ResizeObserver(drawFallback);
     resize.observe(root);
-    window.addEventListener('pagehide', () => resize.disconnect(), { once: true });
+    window.addEventListener('pagehide', event => { if (!event.persisted) resize.disconnect(); });
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -143,5 +143,6 @@ export function mountConceptGlobe(root: HTMLElement) {
     });
     dotTexture.dispose(); renderer.dispose();
   }
-  window.addEventListener('pagehide', destroy, { once: true });
+  // Preserve controls and drawing when Back restores this page from bfcache.
+  window.addEventListener('pagehide', event => { if (!event.persisted) destroy(); });
 }
