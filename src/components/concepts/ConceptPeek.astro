@@ -1,0 +1,14 @@
+---
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<figure class:list={['concept-peek', compact && 'concept-peek--compact']}>
+  <a class="concept-peek-image" href="#web-app" aria-label="Explore the full Poza web app screens">
+    <picture>
+      <source srcset="/assets/webapp/wallet-overview-desktop.avif" type="image/avif" />
+      <source srcset="/assets/webapp/wallet-overview-desktop.webp" type="image/webp" />
+      <img src="/assets/webapp/wallet-overview-desktop.png" width="1600" height="1000" alt="A first look at the Poza web wallet, showing balances and activity." loading="eager" decoding="async" />
+    </picture>
+  </a>
+  <figcaption><span>Balances, cards and your next move.</span><a href="#web-app">Explore the web app <span aria-hidden="true">↓</span></a></figcaption>
+</figure>

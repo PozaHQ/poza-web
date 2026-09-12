@@ -22,6 +22,7 @@ interface Props {
   ogImageAlt?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
+  noindex?: boolean;
 }
 
 const {
@@ -33,6 +34,7 @@ const {
   ogImageAlt = `${SITE_NAME}: ${PRODUCT_PROMISE}`,
   ogImageWidth = 1693,
   ogImageHeight = 929,
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://poza.co");
@@ -98,7 +100,7 @@ const structuredData = JSON.stringify({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="robots" content={Astro.url.pathname.startsWith("/404") ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+    <meta name="robots" content={noindex || Astro.url.pathname.startsWith("/404") ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta name="theme-color" content="#FFF9F3" />
     <meta name="poza-release" content="2026-09-art-and-readability" />
     <link rel="canonical" href={canonicalUrl} />

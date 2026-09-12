@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { expectReadableLayout, expectUnobscuredWhileScrolling } from './readability';
 
-const routes = ['/', '/cards/', '/money/', '/investing/', '/ask-poza/', '/how-it-works/', '/trust/', '/company/', '/early-access/', '/insights/', '/insights/agentic-payments-proving-permission/', '/privacy/', '/terms/', '/404.html'];
+const routes = ['/', '/cards/', '/money/', '/investing/', '/ask-poza/', '/how-it-works/', '/trust/', '/company/', '/early-access/', '/insights/', '/insights/agentic-payments-proving-permission/', '/privacy/', '/terms/', '/404.html', '/v2/', '/v2/savannah/', '/v2/globe/', '/v2/signals/', '/v2/rhythm/'];
 
 for (const route of routes) {
   test(`readable page ${route}`, async ({page}, testInfo) => {

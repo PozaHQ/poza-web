@@ -1,0 +1,28 @@
+---
+import CardsShowcase from "../CardsShowcase.astro";
+import MoneyMovementShowcase from "../MoneyMovementShowcase.astro";
+import StocksShowcase from "../StocksShowcase.astro";
+import AgenticShowcase from "../AgenticShowcase.astro";
+import EarlyAccess from "../EarlyAccess.astro";
+import Faq from "../Faq.astro";
+const questions = [
+  { question: "What is Poza?", answer: "Poza is a financial technology company building a web app for money across currencies, virtual cards and, over time, investing and financial assistance. Poza is not a bank." },
+  { question: "Can I use Poza in my country?", answer: "Access depends on where you live, identity verification and the requirements of the relevant product partner. Join early access for updates. The currencies in our examples do not imply availability in every country." },
+  { question: "What happens when I join early access?", answer: "We add your email to the early-access list and contact you with access updates. Joining does not open a financial account or guarantee access to every feature." },
+  { question: "Are investing and AI payments available?", answer: "The investing and Ask Poza experiences shown here are in development. Sandbox screens and concept examples illustrate the direction of the product, rather than access to live trading or delegated payments." },
+];
+---
+<section class="page-width journey-section" id="how-it-works">
+      <div class="journey-intro"><p class="eyebrow">One connected experience</p><h2>From your balance<br />to your next move.</h2><a class="text-link" href="/how-it-works">How Poza works <span aria-hidden="true">↗</span></a></div>
+      <ol class="journey-steps">
+        <li><span>01</span><h3>Bring your money together.</h3><p>Keep track of balances and funding options available to your account.</p></li>
+        <li><span>02</span><h3>Put your rules in place.</h3><p>Choose how much a card can spend and manage its controls.</p></li>
+        <li><span>03</span><h3>Follow every movement.</h3><p>Find the payment, its status and the details behind it.</p></li>
+      </ol>
+    </section>
+    <CardsShowcase />
+    <MoneyMovementShowcase />
+    <section class="page-width trust-home"><p class="eyebrow">Clarity comes first</p><h2>Your money deserves<br /><em>more than a promise.</em></h2><div><p>Know what is available to you, which services are provided by partners, and how to get help. Understand the controls before you use them.</p><a class="text-link" href="/trust">How Poza approaches trust <span aria-hidden="true">↗</span></a></div></section>
+    <section class="next-section weave"><div class="page-width"><div class="section-heading"><p class="eyebrow">On the horizon</p><h2>More possibilities.<br /><em>The same control.</em></h2></div><div class="next-grid"><StocksShowcase /><AgenticShowcase /></div></div></section>
+    <Faq items={questions} />
+    <EarlyAccess />
