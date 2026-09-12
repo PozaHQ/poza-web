@@ -26,6 +26,41 @@ body[data-page='cards'] .page-intro::before,
 body[data-page='investing'] .page-intro::before,
 body[data-page='company'] .page-intro::before { background-image: var(--paper-art); opacity: .12; }
 .opening::before { background-size: 1600px auto; background-position: center top; opacity: .22; }
+
+/* A barely visible signal texture, confined to the current homepage artwork.
+   Uneven spacing keeps the dots and short dashes from becoming a grid. */
+body[data-page='home'] :is(.opening, .money-home, .next-section, .access-section, .feature-canvas.weave)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 23px 37px, #0e5a6e 1.5px, transparent 2px),
+    radial-gradient(ellipse 5px 1.5px at 47px 37px, #0e5a6e 90%, transparent),
+    radial-gradient(circle at 47px 55px, #0e5a6e 1.5px, transparent 2px),
+    radial-gradient(ellipse 3px 1.5px at 119px 113px, #0e5a6e 90%, transparent),
+    radial-gradient(circle at 143px 131px, #0e5a6e 1.5px, transparent 2px),
+    radial-gradient(ellipse 6px 1.5px at 239px 73px, #0e5a6e 90%, transparent),
+    radial-gradient(circle at 263px 73px, #f06a2a 1.5px, transparent 2px),
+    radial-gradient(ellipse 3px 1.5px at 263px 91px, #f06a2a 90%, transparent),
+    radial-gradient(circle at 335px 185px, #0e5a6e 1.5px, transparent 2px),
+    radial-gradient(ellipse 5px 1.5px at 359px 203px, #0e5a6e 90%, transparent),
+    radial-gradient(circle at 71px 203px, #0e5a6e 1.5px, transparent 2px);
+  background-size: 420px 240px;
+  mask-image: linear-gradient(100deg, #000, #0003 35%, #0001 58%, #000);
+  opacity: .055;
+}
+body[data-page='home'] .opening::after { bottom: auto; height: min(100%, 540px); }
+body[data-page='home'] .money-home::after { background-position: 91px 43px; }
+body[data-page='home'] .next-section::after { background-position: 173px 19px; }
+body[data-page='home'] .access-section::after { background-position: 53px 97px; }
+@media (max-width: 600px) {
+  body[data-page='home'] :is(.opening, .money-home, .next-section, .access-section, .feature-canvas.weave)::after {
+    opacity: .04;
+  }
+}
 .feature-canvas::before { mask-image: none; opacity: .48; }
 .editorial-band::before { background-image: var(--paper-art); opacity: .1; }
 .next-section::before { background-position: right center; opacity: .18; }
