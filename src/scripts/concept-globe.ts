@@ -69,18 +69,18 @@ export function mountConceptGlobe(root: HTMLElement) {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setClearColor(0x000000, 0);
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(.991, 48, 32), new THREE.MeshStandardMaterial({ color: '#e9e7d6', roughness: .88, metalness: 0 }));
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(.991, 48, 32), new THREE.MeshStandardMaterial({ color: '#d4e3df', roughness: .88, metalness: 0 }));
   globe.add(sphere);
-  scene.add(new THREE.AmbientLight('#fff9ef', 2));
-  const light = new THREE.DirectionalLight('#fff9ed', 2.6); light.position.set(-3, 4, 5); scene.add(light);
-  const fill = new THREE.DirectionalLight('#6fafa5', .65); fill.position.set(3, -1, 2); scene.add(fill);
+  scene.add(new THREE.AmbientLight('#ffffff', 1.35));
+  const light = new THREE.DirectionalLight('#ffffff', 1.85); light.position.set(-3, 4, 5); scene.add(light);
+  const fill = new THREE.DirectionalLight('#9abcd0', .6); fill.position.set(3, -1, 2); scene.add(fill);
 
   const textureCanvas = document.createElement('canvas'); textureCanvas.width = textureCanvas.height = 32;
   const ctx = textureCanvas.getContext('2d')!;
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(16, 16, 14, 0, Math.PI * 2); ctx.fill();
   const dotTexture = new THREE.CanvasTexture(textureCanvas);
   const dots = new THREE.BufferGeometry().setFromPoints(land.map(([lon, lat]) => point(lon, lat, 1.004)));
-  globe.add(new THREE.Points(dots, new THREE.PointsMaterial({ color: '#3d6c62', size: .016, map: dotTexture, alphaTest: .2, transparent: true, opacity: .75 })));
+  globe.add(new THREE.Points(dots, new THREE.PointsMaterial({ color: '#325f59', size: .023, map: dotTexture, alphaTest: .2, transparent: true, opacity: .9 })));
 
   const gridPoints: THREE.Vector3[] = [];
   for (let lat = -60; lat <= 60; lat += 30) for (let lon = -180; lon < 180; lon += 3) gridPoints.push(point(lon, lat, 1.002), point(lon + 3, lat, 1.002));

@@ -10,7 +10,7 @@ body[data-page='v2'] .brand-footer { padding-bottom: 32px; }
 .concept-overview-link span { color: var(--ink); font-weight: 700; }
 .concept-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .concept-links a { padding: 6px 12px; border-radius: 3px; }
-.concept-links a span { font-variant-numeric: tabular-nums; color: #69716e; font-size: .75rem; }
+.concept-links a span { font-variant-numeric: tabular-nums; color: #46594f; font-size: .75rem; }
 .concept-links a:hover { background: #e9e2d8; }
 .concept-links a[aria-current='page'] { background: #174c56; color: #fff9f3; }
 .concept-links a[aria-current='page'] span { color: #e4e5db; }
@@ -175,4 +175,13 @@ body[data-page='v2'] .brand-footer { padding-bottom: 32px; }
   .concept-card-copy { padding-left: 38px; }
   .concept-card-copy h2 { font-size: 1.375rem; }
   .concept-card-copy>p:not(.concept-number) { font-size: .875rem; }
+}
+@media (max-width: 450px) {
+  .concept-thumbnail .concept-globe { width: 110px; top: 88px; right: 16px; }
+}
+@media (max-width: 380px) {
+  .concept-copy h1 { font-size: 2.4rem; }
+  .concept-copy .action-row { gap: 14px; }
+  .concept-copy .action { padding-inline: 12px; font-size: .8125rem; }
+  .concept-copy .text-link { font-size: .8125rem; }
 }
