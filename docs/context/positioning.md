@@ -20,8 +20,8 @@ the underlying need belongs to people and businesses everywhere.
 
 ## Public hierarchy
 
-1. Headline: Payments, anywhere, anytime. At the speed of compute.
-   Supporting line: Send, receive and spend. With permission checked and limits enforced.
+1. Headline: Payment decisions at the speed of compute.
+   Supporting line: Send, receive, spend, and automate money movement with permissions checked and limits enforced.
 2. Customer outcomes: less delay, lower cost, less effort, clear safeguards.
 3. Actions: hold, send, receive, spend; investing is in development.
 4. Mechanisms: identity, explicit authority, limits, verification, records,
@@ -36,11 +36,9 @@ the actual feature rather than using save as an ambiguous promise.
 
 ## Speed of compute
 
-The founder-selected headline is "Payments, anywhere, anytime. At the speed of
-compute." This expresses the direction. Preserve the adjacent qualification:
+The founder-selected headline is "Payment decisions at the speed of compute." This expresses the direction. Preserve the adjacent qualification:
 payment assistance is in development, decision speed does not determine when
-funds arrive, and access depends on country and eligibility. Do not interpret
-"anywhere, anytime" as a statement that all routes or countries are available.
+funds arrive, and access depends on country and eligibility. The headline concerns payment decisions, not universal route availability.
 
 In explanatory copy use: Our goal is payment decisions at the speed of compute.
 This means evaluating permission, task scope and spending limits in software.
