@@ -1,15 +1,17 @@
 # Poza Product Brief For Web Agents
 
-Poza helps Africans and the diaspora move, hold, invest, and spend money across
-borders with clarity and trust. The money app is the first high-utility wedge;
-portable trust (reusable, consented proof) is the longer-term thesis.
+Poza exists to make money more useful for people and businesses. The durable
+need is less delay, lower total cost, less effort, and confidence that money is
+used safely and as intended. See `positioning.md` for the source of truth.
 
 ## Working Positioning
 
-- Poza helps Africans and the diaspora move, hold, invest, and spend money
-  across borders with clarity and trust.
-- Store your money securely. Spend with control. Grow into global opportunities.
-- Financial access first. Portable trust next.
+- Money made more useful.
+- Hold, send, receive and spend are functional goals; investing is in development.
+- Currency balances and virtual card controls are the first product evidence.
+- AI, reusable proof and payment-risk underwriting serve the customer outcomes.
+  They are mechanisms, not substitutes for the purpose or claims of coverage.
+- Globally connected Africans and the diaspora are the initial audience.
 
 ## First User
 
