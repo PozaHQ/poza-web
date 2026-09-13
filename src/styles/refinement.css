@@ -243,3 +243,12 @@ body .article-breadcrumb span:last-child { overflow: visible; }
 
 body .article-series, body .article-prose li::marker { color: #9d4828; }
 body .article-prose .article-visual figcaption, body .article-author p, body .article-author small { color: #52666d; }
+
+/* The longer compute headline keeps the product visible without crowding copy. */
+.opening h1.opening-title {
+  font-size: clamp(2.75rem, 4.4vw, 4.1rem);
+  line-height: 1.08;
+}
+@media (max-width: 700px) {
+  .opening h1.opening-title { font-size: clamp(2rem, 8.8vw, 3.75rem); }
+}

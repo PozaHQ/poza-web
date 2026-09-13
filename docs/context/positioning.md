@@ -11,7 +11,7 @@ The customer need does not depend on a particular technology.
 
 ## Short motivation
 
-Poza exists to make money more useful. We work to reduce the waiting, cost,
+Poza is building payments for people and businesses. We work to reduce waiting, cost,
 effort and uncertainty between having money and doing something with it.
 We begin with currency balances and card controls, and are developing investing
 and payment assistance. Security, permission and accountability are part of
@@ -20,7 +20,8 @@ the underlying need belongs to people and businesses everywhere.
 
 ## Public hierarchy
 
-1. Purpose: Money made more useful.
+1. Headline: Payments, anywhere, anytime. At the speed of compute.
+   Supporting line: Send, receive and spend. With permission checked and limits enforced.
 2. Customer outcomes: less delay, lower cost, less effort, clear safeguards.
 3. Actions: hold, send, receive, spend; investing is in development.
 4. Mechanisms: identity, explicit authority, limits, verification, records,
@@ -35,7 +36,13 @@ the actual feature rather than using save as an ambiguous promise.
 
 ## Speed of compute
 
-Use: Our goal is payment decisions at the speed of compute.
+The founder-selected headline is "Payments, anywhere, anytime. At the speed of
+compute." This expresses the direction. Preserve the adjacent qualification:
+payment assistance is in development, decision speed does not determine when
+funds arrive, and access depends on country and eligibility. Do not interpret
+"anywhere, anytime" as a statement that all routes or countries are available.
+
+In explanatory copy use: Our goal is payment decisions at the speed of compute.
 This means evaluating permission, task scope and spending limits in software.
 It does not describe fund availability or settlement. Keep this distinction
 next to the claim, and label the product direction as in development.
