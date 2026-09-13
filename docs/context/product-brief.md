@@ -6,8 +6,8 @@ used safely and as intended. See `positioning.md` for the source of truth.
 
 ## Working Positioning
 
-- Payments, anywhere, anytime. At the speed of compute.
-- Send, receive and spend. With permission checked and limits enforced.
+- Payment decisions at the speed of compute.
+- Send, receive, spend, and automate money movement with permissions checked and limits enforced.
 - Keep the development, decision-speed and availability qualifications nearby.
 - Hold, send, receive and spend are functional goals; investing is in development.
 - Currency balances and virtual card controls are the first product evidence.

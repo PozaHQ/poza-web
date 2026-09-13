@@ -244,11 +244,27 @@ body .article-breadcrumb span:last-child { overflow: visible; }
 body .article-series, body .article-prose li::marker { color: #9d4828; }
 body .article-prose .article-visual figcaption, body .article-author p, body .article-author small { color: #52666d; }
 
-/* The longer compute headline keeps the product visible without crowding copy. */
+/* Match the approved reference: a bold lead and two italic lines. */
 .opening h1.opening-title {
-  font-size: clamp(2.75rem, 4.4vw, 4.1rem);
-  line-height: 1.08;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.02;
+}
+.opening-title-lead {
+  display: block;
+  margin-bottom: .16em;
+  font-size: .95em;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+.opening-title em { display: block; }
+@media (min-width: 851px) {
+  .opening .opening-copy {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 80px);
+    align-items: center;
+  }
+  .opening .opening-summary { padding-top: 38px; }
 }
 @media (max-width: 700px) {
-  .opening h1.opening-title { font-size: clamp(2rem, 8.8vw, 3.75rem); }
+  .opening h1.opening-title { font-size: clamp(2.1rem, 10vw, 3.75rem); }
 }

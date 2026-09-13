@@ -15,8 +15,8 @@ in public SEO or SERP-facing copy.
 ## Homepage Direction
 
 The homepage leads with a real web app screen and the headline
-“Payments, anywhere, anytime. At the speed of compute.” Supporting copy reads
-“Send, receive and spend. With permission checked and limits enforced.”
+“Payment decisions at the speed of compute.” Supporting copy reads
+“Send, receive, spend, and automate money movement with permissions checked and limits enforced.”
 The adjacent note distinguishes decision speed from fund arrival, marks payment
 assistance as in development and retains country and eligibility limits.
 Currency balances and virtual card controls provide the first product evidence.
