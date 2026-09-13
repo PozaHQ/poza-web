@@ -14,7 +14,7 @@ const featuredPost = posts.find(({ data }) => data.featured) ?? posts[0];
 const remainingPosts = posts.filter(({ id }) => id !== featuredPost?.id);
 const formatDate = (date: Date) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(date);
 const topics = ["Agentic payments", "Cross-border money", "Identity and trust", "Financial infrastructure"];
-const description = "Field notes from Poza on cross-border money, accountable AI, portable trust, and financial infrastructure for Africans and the diaspora.";
+const description = "Field notes from Poza on cross-border money, accountable AI, portable trust, and financial infrastructure for people and businesses.";
 const siteUrl = Astro.site ?? new URL("https://poza.co");
 const collectionSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@ const collectionSchema = JSON.stringify({
         <div class="insights-hero__copy">
           <p class="publication-line"><strong>Poza Insights</strong><i></i><span>Field notes from Poza</span></p>
           <h1 id="insights-title"><span>The systems</span><span>behind how</span><span>money moves.</span></h1>
-          <p class="insights-hero__intro">Essays on cross-border money, accountable AI, portable trust, and financial infrastructure for Africans and the diaspora.</p>
+          <p class="insights-hero__intro">Essays on cross-border money, accountable AI, portable trust, and financial infrastructure for people and businesses.</p>
           {featuredPost && <a class="latest-link" href="#lead-story">Read the latest essay <span aria-hidden="true">→</span></a>}
         </div>
         <figure class="insights-cover weave"><img src="/assets/generated/insights/agentic-payments-authority-editorial.webp" alt="An editorial drawing exploring permission and the path from an AI request to a financial action." width="1600" height="900" loading="eager" /><figcaption>Ideas behind more thoughtful financial tools.</figcaption></figure>
