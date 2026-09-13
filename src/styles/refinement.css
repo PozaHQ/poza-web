@@ -251,6 +251,7 @@ body .article-prose .article-visual figcaption, body .article-author p, body .ar
 }
 .opening-title-lead {
   display: block;
+  margin-bottom: .16em;
   font-size: .95em;
   font-weight: 700;
   letter-spacing: -.055em;
