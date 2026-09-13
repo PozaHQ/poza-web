@@ -1,12 +1,14 @@
 # Poza Product Brief For Web Agents
 
-Poza exists to make money more useful for people and businesses. The durable
+Poza is building payments for people and businesses. The durable
 need is less delay, lower total cost, less effort, and confidence that money is
 used safely and as intended. See `positioning.md` for the source of truth.
 
 ## Working Positioning
 
-- Money made more useful.
+- Payments, anywhere, anytime. At the speed of compute.
+- Send, receive and spend. With permission checked and limits enforced.
+- Keep the development, decision-speed and availability qualifications nearby.
 - Hold, send, receive and spend are functional goals; investing is in development.
 - Currency balances and virtual card controls are the first product evidence.
 - AI, reusable proof and payment-risk underwriting serve the customer outcomes.

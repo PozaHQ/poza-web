@@ -2,7 +2,7 @@
 
 ## Core Narrative
 
-Poza exists to make money more useful for people and businesses: less delay,
+Poza is building payments for people and businesses with less delay,
 lower cost, less effort and clear safeguards. Read `positioning.md` for the
 enduring assumption, short motivation and evidence rules. Globally connected
 Africans and the diaspora are the initial audience, not the limit of the purpose.
@@ -15,8 +15,10 @@ in public SEO or SERP-facing copy.
 ## Homepage Direction
 
 The homepage leads with a real web app screen and the headline
-“Money made more useful.” The supporting copy names hold, send, receive and
-spend as the goals we are building toward, including speed, cost and security.
+“Payments, anywhere, anytime. At the speed of compute.” Supporting copy reads
+“Send, receive and spend. With permission checked and limits enforced.”
+The adjacent note distinguishes decision speed from fund arrival, marks payment
+assistance as in development and retains country and eligibility limits.
 Currency balances and virtual card controls provide the first product evidence.
 
 Follow with the product loop, interactive card and balance examples, trust,
