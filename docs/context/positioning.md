@@ -36,14 +36,16 @@ the actual feature rather than using save as an ambiguous promise.
 
 ## Speed of compute
 
-The founder-selected headline is "Payment decisions at the speed of compute." This expresses the direction. Preserve the adjacent qualification:
-payment assistance is in development, decision speed does not determine when
-funds arrive, and access depends on country and eligibility. The headline concerns payment decisions, not universal route availability.
+The founder-selected headline is "Payment decisions at the speed of compute."
+This expresses the direction. The hero contains the headline, supporting copy
+and actions without the development, settlement-speed and eligibility paragraph,
+as requested by the founder. The headline concerns payment decisions, not
+universal route availability.
 
 In explanatory copy use: Our goal is payment decisions at the speed of compute.
 This means evaluating permission, task scope and spending limits in software.
-It does not describe fund availability or settlement. Keep this distinction
-next to the claim, and label the product direction as in development.
+It does not describe fund availability or settlement. Explain this distinction
+in relevant product and access details, and label the product direction as in development.
 Human approval, security checks and required reviews cannot be skipped to
 improve the speed metric. Do not publish an unmeasured latency claim.
 

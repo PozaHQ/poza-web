@@ -17,8 +17,8 @@ in public SEO or SERP-facing copy.
 The homepage leads with a real web app screen and the headline
 “Payment decisions at the speed of compute.” Supporting copy reads
 “Send, receive, spend, and automate money movement with permissions checked and limits enforced.”
-The adjacent note distinguishes decision speed from fund arrival, marks payment
-assistance as in development and retains country and eligibility limits.
+Keep the hero focused on the headline, supporting copy and actions; do not add
+the development, settlement-speed and eligibility paragraph beneath the actions.
 Currency balances and virtual card controls provide the first product evidence.
 
 Follow with the product loop, interactive card and balance examples, trust,
