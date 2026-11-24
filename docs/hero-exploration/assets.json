@@ -1,0 +1,200 @@
+[
+  {
+    "path": "public/assets/webapp/ask-poza-concept-desktop.png",
+    "width": 1280,
+    "height": 720,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/webapp/ask-poza-concept-mobile.png",
+    "width": 720,
+    "height": 1280,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/webapp/cards-controls-mobile.png",
+    "width": 780,
+    "height": 1688,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/cards-details-desktop.png",
+    "width": 1600,
+    "height": 1000,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/cards-list-desktop.png",
+    "width": 1600,
+    "height": 1000,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/home-dashboard-desktop.png",
+    "width": 1600,
+    "height": 1000,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/home-dashboard-mobile.png",
+    "width": 780,
+    "height": 1688,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/invest-asset-detail-desktop.png",
+    "width": 1600,
+    "height": 1000,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/invest-asset-detail-mobile.png",
+    "width": 780,
+    "height": 1688,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/invest-overview-desktop.png",
+    "width": 1600,
+    "height": 1000,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/wallet-convert-desktop.png",
+    "width": 1600,
+    "height": 1000,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/wallet-overview-desktop.png",
+    "width": 1600,
+    "height": 1000,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/webapp/wallet-send-review-mobile.png",
+    "width": 780,
+    "height": 1688,
+    "provenance": "captured webapp screenshot"
+  },
+  {
+    "path": "public/assets/generated/ask-poza-agentic-concept-mobile.png",
+    "width": 720,
+    "height": 1280,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/ask-poza-agentic-concept.png",
+    "width": 1280,
+    "height": 720,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/hero-global-money-cover.png",
+    "width": 1717,
+    "height": 916,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/hero-mist-trees.png",
+    "width": 1672,
+    "height": 941,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/invest-3d-fractional-coin.png",
+    "width": 1024,
+    "height": 1024,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/invest-3d-portfolio-layers.png",
+    "width": 1024,
+    "height": 1536,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/og-social-card.png",
+    "width": 1693,
+    "height": 929,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/pattern-route-weave.png",
+    "width": 1717,
+    "height": 916,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v2-mountain-lake.png",
+    "width": 1536,
+    "height": 1024,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v3-savannah-terrace-clean-16x9.png",
+    "width": 1536,
+    "height": 864,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v3-savannah-terrace-clean.png",
+    "width": 1536,
+    "height": 1024,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v4-talek-sun-16x9.png",
+    "width": 1536,
+    "height": 864,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v4-talek-sun.png",
+    "width": 1536,
+    "height": 1024,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.png",
+    "width": 1536,
+    "height": 864,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/poza-outlook-background-v5-talek-warm-sky.png",
+    "width": 1536,
+    "height": 1024,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/product-control-panel.png",
+    "width": 1536,
+    "height": 1024,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/task-authorization-concept-v1.png",
+    "width": 1024,
+    "height": 1536,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/task-authorization-concept-v2.png",
+    "width": 1024,
+    "height": 1536,
+    "provenance": "generated concept"
+  },
+  {
+    "path": "public/assets/generated/trust-status-visual.png",
+    "width": 1730,
+    "height": 909,
+    "provenance": "generated concept"
+  }
+]
