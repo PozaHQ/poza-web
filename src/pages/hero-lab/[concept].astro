@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/HeroLabLayout.astro';
+import HeroCopy from '../../components/hero-lab/HeroCopy.astro';
+import Workspace from '../../components/hero-lab/Workspace.astro';
+import Panel from '../../components/hero-lab/Panel.astro';
+import Journey from '../../components/hero-lab/Journey.astro';
+import Tour from '../../components/hero-lab/Tour.astro';
+import Globe from '../../components/hero-lab/Globe.astro';
+import { concepts } from '../../data/hero-lab';
+export function getStaticPaths() { return concepts.map(concept=>({params:{concept:concept.slug},props:{concept}})); }
+const { concept } = Astro.props;
+---
+<Layout title={concept.name} active={concept.slug}><main id="main-content" class:list={['lab-main',`concept-${concept.slug}`]}><section class="lab-hero" aria-label={concept.name}><HeroCopy label={concept.label} />
+<div id="demo" tabindex="-1" class="demo-stage" aria-label="Business concept demonstration">
+{concept.slug==='workspace' && <Workspace />}
+{concept.slug==='connected' && <div class="connected-canvas"><div class="connected-topline"><span class="preview-badge">Concept preview</span><span>One business workspace</span></div><Panel kind="payments" /><div class="connection-label"><span></span>Connected to your next step<span></span></div><div class="connected-pair"><Panel kind="cards" /><Panel kind="inventory" /></div></div>}
+{concept.slug==='journey' && <Journey />}
+{concept.slug==='intelligent' && <Workspace intelligent />}
+{concept.slug==='platform' && <Tour />}
+{concept.slug==='globe' && <div class="world-canvas"><Globe /><div class="world-product"><span class="preview-badge">Concept preview</span><p class="world-merchant">Mbare Market Supplies (demo) · Harare</p><Panel kind="payments" /></div><p class="world-caption">A connection motif, not a map of product availability.</p></div>}
+</div></section><div class="concept-endnote"><span>0{concepts.findIndex(c=>c.slug===concept.slug)+1} / {concept.name}</span><p>{concept.description}</p><a href="/hero-lab/">Compare all six ↗</a></div></main></Layout>
+<script>import '../../scripts/hero-lab';</script>
