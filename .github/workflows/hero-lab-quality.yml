@@ -1,0 +1,40 @@
+name: Hero lab quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/components/hero-lab/**'
+      - 'src/pages/hero-lab/**'
+      - 'src/layouts/HeroLabLayout.astro'
+      - 'src/data/hero-lab.ts'
+      - 'src/scripts/hero-lab*'
+      - 'src/styles/hero-lab.css'
+      - 'tests/hero-lab.spec.ts'
+      - 'scripts/capture-hero-lab.mjs'
+      - '.github/workflows/hero-lab-quality.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run verify
+      - run: node scripts/capture-hero-lab.mjs
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-lab-review
+          path: |
+            artifacts/hero-lab/
+            test-results/
+            playwright-report/
+          retention-days: 14
