@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import '../styles/hero-lab.css';
 import { concepts } from '../data/hero-lab';
 interface Props { title: string; active?: string; }
@@ -7,8 +8,8 @@ const { title, active } = Astro.props;
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, follow" /><meta name="description" content="Six business hero concepts for Poza. Fictional data and simulated controls." /><meta name="poza-hero-lab-release" content="2026-11-24" /><title>{title} | Poza hero lab</title><link rel="icon" href="/assets/brand/app-icon-foreground.png" /></head>
 <body class="lab"><a class="skip-link" href="#main-content">Skip to content</a>
-<header class="lab-header"><a class="lab-logo" href="/" aria-label="Poza current homepage"><img src="/assets/brand/app-icon-foreground.png" alt="" width="38" height="38" /><span>poza</span></a><a class="lab-back" href="/hero-lab/">Hero studies <span aria-hidden="true">↗</span></a><span class="lab-edition">Business / 2026</span></header>
+<header class="lab-header"><a class="lab-logo" href="/" aria-label="Poza current homepage"><img src="/assets/brand/app-icon-foreground.png" alt="" width="38" height="38" /><span>poza</span></a><a class="lab-back" href="/hero-lab/">Hero studies <span aria-hidden="true"><Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></span></a><span class="lab-edition">Business / 2026</span></header>
 <nav class="lab-nav" aria-label="Hero concepts"><a href="/hero-lab/" aria-current={!active ? 'page' : undefined}>Overview</a>{concepts.map((c,i)=><a href={`/hero-lab/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}><span>0{i+1}</span> {c.name}</a>)}</nav>
 <slot />
-<footer class="lab-footer"><span>Concept preview · Fictional business data · No real payments</span><a href="/">Current homepage ↗</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<footer class="lab-footer"><span>Concept preview · Fictional business data · No real payments</span><a href="/">Current homepage <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
 </body></html>

@@ -1,11 +1,12 @@
 ---
+import { Icon } from "astro-icon/components";
 import { merchant as m, money } from '../../data/hero-lab';
 const steps = [
- { title: 'Payment received', tag: 'Payments', value: '+' + money(m.received), detail: 'Customer payment', foot: m.paymentId, icon: '↙' },
- { title: 'Stock checked', tag: 'Inventory · Concept', value: m.stock + ' remaining', detail: m.item, foot: 'Reorder threshold: ' + m.threshold, icon: '▦' },
- { title: 'Reorder suggested', tag: 'Business tools · Concept', value: m.quantity + ' units', detail: 'Restore your stock', foot: money(m.unitPrice) + ' per unit', icon: '+' },
- { title: 'Order prepared', tag: 'Automation · Concept', value: money(m.total), detail: m.supplier, foot: m.orderId, icon: '≡' },
- { title: 'Your approval', tag: 'You stay in control', value: 'Ready to review', detail: 'Awaiting approval', foot: 'No payment has been made', icon: '✓' },
+ { title: 'Payment received', tag: 'Payments', value: '+' + money(m.received), detail: 'Customer payment', foot: m.paymentId, icon: 'arrow-down-left' },
+ { title: 'Stock checked', tag: 'Inventory · Concept', value: m.stock + ' remaining', detail: m.item, foot: 'Reorder threshold: ' + m.threshold, icon: 'package' },
+ { title: 'Reorder suggested', tag: 'Business tools · Concept', value: m.quantity + ' units', detail: 'Restore your stock', foot: money(m.unitPrice) + ' per unit', icon: 'plus' },
+ { title: 'Order prepared', tag: 'Automation · Concept', value: money(m.total), detail: m.supplier, foot: m.orderId, icon: 'list' },
+ { title: 'Your approval', tag: 'You stay in control', value: 'Ready to review', detail: 'Awaiting approval', foot: 'No payment has been made', icon: 'check' },
 ];
 ---
-<div class="journey-label"><span class="preview-badge">Concept preview</span><p>{m.name} · One connected workflow</p></div><ol class="journey-flow">{steps.map((s,i)=><li><div class="journey-step-top"><span>0{i+1}</span><span class="journey-icon" aria-hidden="true">{s.icon}</span></div><p class="journey-tag">{s.tag}</p><h2>{s.title}</h2><strong class="journey-value">{s.value}</strong><p>{s.detail}</p><small>{s.foot}</small></li>)}</ol><p class="journey-caption">A sale comes in. Stock needs attention. An order is prepared. <strong>You decide what happens next.</strong></p>
+<div class="journey-label"><span class="preview-badge">Concept preview</span><p>{m.name} · One connected workflow</p></div><ol class="journey-flow">{steps.map((s,i)=><li><div class="journey-step-top"><span>0{i+1}</span><span class="journey-icon" aria-hidden="true"><Icon name={`lucide:${s.icon}`} width="24" height="24" /></span></div><p class="journey-tag">{s.tag}</p><h2>{s.title}</h2><strong class="journey-value">{s.value}</strong><p>{s.detail}</p><small>{s.foot}</small></li>)}</ol><p class="journey-caption">A sale comes in. Stock needs attention. An order is prepared. <strong>You decide what happens next.</strong></p>

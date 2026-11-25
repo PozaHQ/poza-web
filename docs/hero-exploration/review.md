@@ -33,3 +33,9 @@ A dedicated push workflow runs verification for lab changes and uploads screensh
 - Inter follows the existing system fallback stack; no third-party font request is introduced.
 - Existing ProductTour and the current homepage keep their previous behavior.
 - The globe indicates connection, not verified country availability.
+
+## First deployment and CI review
+
+Published to main at `6a589432e0f3e4368eb24c7c907c7db61f9d8547`; Vercel reported success. The index was opened on both poza-web-yyte.vercel.app and www.poza.co. Live browser checks verified approval, decline, reset, arrow/End tab navigation and the static geographic fallback.
+
+The first CI run completed 252 tests: 226 passed, 26 failed, all in the new lab checks. It produced all twelve primary screenshots. Findings: two muted text colors fell slightly below 4.5:1 contrast; the globe needed an explicit group role; a card's intentionally clipped decorative ring triggered the broad scrollWidth assertion; the narrow connected card also needed its inherited minimum height removed. Follow-up changes darken those labels, assign semantic roles, constrain that card, and check leaf text overflow independently from decorative containers. Font-dependent glyphs observed as missing in the live browser were replaced with existing Lucide icons.

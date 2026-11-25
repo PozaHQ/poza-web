@@ -18,7 +18,7 @@ for (const concept of concepts) {
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const clipped = await page.locator('.demo-stage *').evaluateAll(elements=>elements.filter(el=>{
    const e=el as HTMLElement; const s=getComputedStyle(e);
-   return e.getClientRects().length && s.display!=='inline' && e.clientWidth>0 && e.scrollWidth>e.clientWidth+2 && !['auto','scroll'].includes(s.overflowX);
+   return e.children.length===0 && e.textContent?.trim() && e.getClientRects().length && s.display!=='inline' && e.clientWidth>0 && e.scrollWidth>e.clientWidth+2 && !['auto','scroll'].includes(s.overflowX);
   }).map(e=>e.className));
   expect(clipped).toEqual([]);
   const accessibility = await new AxeBuilder({page}).include('main').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
