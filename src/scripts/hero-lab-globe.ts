@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import land from '../data/concept-land.json';
+import boundaries from '../data/hero-lab-boundaries.json';
+import { addHistoricalAtmosphere } from './hero-lab-atmosphere';
+import { drawHistoricalStill } from './hero-lab-globe-still';
 
 const radians = Math.PI / 180;
 const point = (lon: number, lat: number, radius = 1) => new THREE.Vector3(
@@ -23,9 +26,9 @@ export function mountConceptGlobe(root: HTMLElement) {
   let renderer: THREE.WebGLRenderer;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, .1, 20);
-  camera.position.z = 3.95;
+  camera.position.set(0, .04, 4.4);
   const globe = new THREE.Group();
-  globe.rotation.set(-.06, -.38, -.18);
+  globe.rotation.set(-4 * radians, -18 * radians, 0);
   scene.add(globe);
 
   function drawFallback() {
@@ -37,25 +40,7 @@ export function mountConceptGlobe(root: HTMLElement) {
     replacement.setAttribute('data-concept-globe-canvas', '');
     canvas.replaceWith(replacement);
     canvas = replacement;
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    const size = Math.max(1, root.clientWidth);
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(size * ratio); canvas.height = Math.round(size * ratio);
-    context.scale(ratio, ratio);
-    const center = size / 2, radius = size * .426;
-    const gradient = context.createRadialGradient(size * .35, size * .3, 0, center, center, radius);
-    gradient.addColorStop(0, '#faf6e8'); gradient.addColorStop(.8, '#e0e1cf'); gradient.addColorStop(1, '#c6d3c3');
-    context.fillStyle = gradient; context.beginPath(); context.arc(center, center, radius, 0, Math.PI * 2); context.fill();
-    globe.updateMatrix();
-    for (const [lon, lat] of land) {
-      const dot = point(lon, lat).applyMatrix4(globe.matrix);
-      if (dot.z < 0) continue;
-      context.globalAlpha = .25 + dot.z * .65;
-      context.fillStyle = '#456e69';
-      context.beginPath(); context.arc(center + dot.x * radius, center - dot.y * radius, Math.max(.8, size * .003), 0, Math.PI * 2); context.fill();
-    }
-    context.globalAlpha = 1;
+    drawHistoricalStill(canvas, Math.max(1, root.clientWidth));
   }
 
   try {
@@ -69,36 +54,33 @@ export function mountConceptGlobe(root: HTMLElement) {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setClearColor(0x000000, 0);
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(.991, 48, 32), new THREE.MeshStandardMaterial({ color: '#d4e3df', roughness: .88, metalness: 0 }));
+  // Translucent body and warm Fresnel shell follow the August source.
+  const mask = new THREE.Mesh(new THREE.SphereGeometry(.99, 64, 48), new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:true}));
+  globe.add(mask);
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.MeshBasicMaterial({color:0x30383d,transparent:true,opacity:.08,depthWrite:false}));
   globe.add(sphere);
-  scene.add(new THREE.AmbientLight('#ffffff', 1.35));
-  const light = new THREE.DirectionalLight('#ffffff', 1.85); light.position.set(-3, 4, 5); scene.add(light);
-  const fill = new THREE.DirectionalLight('#9abcd0', .6); fill.position.set(3, -1, 2); scene.add(fill);
-
+  const updateAtmosphere = addHistoricalAtmosphere(scene, globe);
+  const boundaryPoints: THREE.Vector3[] = [];
+  for (const ring of boundaries) for (let i=1; i<ring.length; i++) boundaryPoints.push(point(ring[i-1][0],ring[i-1][1],1.008),point(ring[i][0],ring[i][1],1.008));
+  globe.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(boundaryPoints), new THREE.LineBasicMaterial({color:0xe8e2d4,transparent:true,opacity:.55,depthWrite:false})));
   const textureCanvas = document.createElement('canvas'); textureCanvas.width = textureCanvas.height = 32;
   const ctx = textureCanvas.getContext('2d')!;
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(16, 16, 14, 0, Math.PI * 2); ctx.fill();
   const dotTexture = new THREE.CanvasTexture(textureCanvas);
   const dots = new THREE.BufferGeometry().setFromPoints(land.map(([lon, lat]) => point(lon, lat, 1.004)));
-  globe.add(new THREE.Points(dots, new THREE.PointsMaterial({ color: '#325f59', size: .023, map: dotTexture, alphaTest: .2, transparent: true, opacity: .9 })));
+  globe.add(new THREE.Points(dots, new THREE.PointsMaterial({ color: '#d9e5dc', size: .016, map: dotTexture, alphaTest: .2, transparent: true, opacity: .9 })));
 
   const gridPoints: THREE.Vector3[] = [];
   for (let lat = -60; lat <= 60; lat += 30) for (let lon = -180; lon < 180; lon += 3) gridPoints.push(point(lon, lat, 1.002), point(lon + 3, lat, 1.002));
   for (let lon = -180; lon < 180; lon += 30) for (let lat = -87; lat < 87; lat += 3) gridPoints.push(point(lon, lat, 1.002), point(lon, lat + 3, 1.002));
-  globe.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gridPoints), new THREE.LineBasicMaterial({ color: '#5e8374', transparent: true, opacity: .13 })));
-  // Two unlabelled routes keep the connection idea without claiming coverage.
-  const routes = [[18.42, -33.92, -.12, 51.5], [3.38, 6.52, 36.82, -1.29]];
-  for (const [lon1, lat1, lon2, lat2] of routes) {
-    const from = point(lon1, lat1), to = point(lon2, lat2);
-    const path = Array.from({ length: 65 }, (_, i) => from.clone().lerp(to, i / 64).normalize().multiplyScalar(1.013 + Math.sin(i / 64 * Math.PI) * .13));
-    globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(path), new THREE.LineBasicMaterial({ color: '#b77941', transparent: true, opacity: .55 })));
-  }
+  globe.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gridPoints), new THREE.LineBasicMaterial({ color: '#d8d2c4', transparent: true, opacity: .09 })));
 
-  function render() { if (!destroyed) renderer.render(scene, camera); }
+  let elapsed = 0;
+  function render() { if (!destroyed) { updateAtmosphere(elapsed); renderer.render(scene, camera); } }
   function animate(time: number) {
     frame = 0;
     if (destroyed || paused || !visible || document.hidden) return;
-    if (previousTime) globe.rotation.y += Math.min(time - previousTime, 48) / 90000 * Math.PI * 2;
+    if (previousTime) { const delta=Math.min(time - previousTime, 48); globe.rotation.y += delta / 90000 * Math.PI * 2; elapsed += delta/1000; }
     previousTime = time;
     render();
     frame = requestAnimationFrame(animate);
