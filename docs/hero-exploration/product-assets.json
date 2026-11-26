@@ -1,0 +1,284 @@
+[
+  {
+    "key": "overview-desktop",
+    "state": "overview",
+    "device": "desktop",
+    "width": 1568,
+    "height": 1003,
+    "png": "/assets/hero-lab/product/overview-desktop.png",
+    "webp": "/assets/hero-lab/product/overview-desktop.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/home-dashboard-desktop.png",
+        "sha256": "2e51eb5cb9b1850e1d0e5fa4e0ea2caf0d4156ca09786b84f3bc7a4a5a1c50e1"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "overview-desktop",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "workspace",
+      "intelligent"
+    ],
+    "sha256": "e6e5a8c970e003fbd08824c4c1119b2f3ac9904c1043eff0e115fbb7cbc9910f"
+  },
+  {
+    "key": "overview-mobile",
+    "state": "overview",
+    "device": "mobile",
+    "width": 977,
+    "height": 1610,
+    "png": "/assets/hero-lab/product/overview-mobile.png",
+    "webp": "/assets/hero-lab/product/overview-mobile.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/home-dashboard-mobile.png",
+        "sha256": "a9c6e3165f034bc06f663e2fa6d5f8b18f61f70b2426adc2ca54fc2dfd43f860"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "overview-mobile",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "workspace",
+      "intelligent"
+    ],
+    "sha256": "8a3f3f5364024230978a494bae2d8a5e72b44572b43a712deac3de3b24c0e3e5"
+  },
+  {
+    "key": "payments-desktop",
+    "state": "payments",
+    "device": "desktop",
+    "width": 1568,
+    "height": 1003,
+    "png": "/assets/hero-lab/product/payments-desktop.png",
+    "webp": "/assets/hero-lab/product/payments-desktop.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/wallet-overview-desktop.png",
+        "sha256": "240ea0ef661463df448fbe497aee02aba9f6eabcc796bdb25b28956f6418ef00"
+      },
+      {
+        "path": "public/assets/webapp/home-dashboard-desktop.png",
+        "sha256": "2e51eb5cb9b1850e1d0e5fa4e0ea2caf0d4156ca09786b84f3bc7a4a5a1c50e1"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "payments-desktop",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "journey",
+      "platform",
+      "globe"
+    ],
+    "sha256": "89b25a44b487af2346893e8900eb6b5c1edd2532648ec8539b035a861dd1d9c5"
+  },
+  {
+    "key": "payments-mobile",
+    "state": "payments",
+    "device": "mobile",
+    "width": 977,
+    "height": 1610,
+    "png": "/assets/hero-lab/product/payments-mobile.png",
+    "webp": "/assets/hero-lab/product/payments-mobile.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/wallet-send-review-mobile.png",
+        "sha256": "8f908be66eb4eac0c1cec37bb077bdabdb8f1af63fb2b607feae6ce80e0d203c"
+      },
+      {
+        "path": "public/assets/webapp/home-dashboard-mobile.png",
+        "sha256": "a9c6e3165f034bc06f663e2fa6d5f8b18f61f70b2426adc2ca54fc2dfd43f860"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "payments-mobile",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "journey",
+      "platform",
+      "globe"
+    ],
+    "sha256": "737fa11632b3e673f0944fda6a65549da65699d355ee07b2fe2229a747f11860"
+  },
+  {
+    "key": "cards-desktop",
+    "state": "cards",
+    "device": "desktop",
+    "width": 1568,
+    "height": 1003,
+    "png": "/assets/hero-lab/product/cards-desktop.png",
+    "webp": "/assets/hero-lab/product/cards-desktop.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/cards-list-desktop.png",
+        "sha256": "c94199635adecb9ac622aecd291d11e74ad5634e190173c4037bf4f7bd4026e0"
+      },
+      {
+        "path": "public/assets/webapp/cards-details-desktop.png",
+        "sha256": "4c9e4b5efbe5f4080ea0a57ec14dfb7fed19718aaaa2f911a998ea69844adff9"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "cards-desktop",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "platform"
+    ],
+    "sha256": "08cf8a5223466ee4ad1d88bd4bd77c49970babaaf0bcd346e2c59fb28ec13e04"
+  },
+  {
+    "key": "cards-mobile",
+    "state": "cards",
+    "device": "mobile",
+    "width": 977,
+    "height": 1610,
+    "png": "/assets/hero-lab/product/cards-mobile.png",
+    "webp": "/assets/hero-lab/product/cards-mobile.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/cards-controls-mobile.png",
+        "sha256": "cb23a00beb27d2976e942831a7b8c7d6e0010f2c7262314afcb80cee003e3ca4"
+      },
+      {
+        "path": "public/assets/webapp/cards-details-desktop.png",
+        "sha256": "4c9e4b5efbe5f4080ea0a57ec14dfb7fed19718aaaa2f911a998ea69844adff9"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "cards-mobile",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "platform"
+    ],
+    "sha256": "145af21494d31f01c0089b609f9c64e6394be28894e0f587e643366a6bc150fd"
+  },
+  {
+    "key": "inventory-desktop",
+    "state": "inventory",
+    "device": "desktop",
+    "width": 1568,
+    "height": 1003,
+    "png": "/assets/hero-lab/product/inventory-desktop.png",
+    "webp": "/assets/hero-lab/product/inventory-desktop.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/home-dashboard-desktop.png",
+        "sha256": "2e51eb5cb9b1850e1d0e5fa4e0ea2caf0d4156ca09786b84f3bc7a4a5a1c50e1"
+      },
+      {
+        "path": "public/assets/webapp/wallet-overview-desktop.png",
+        "sha256": "240ea0ef661463df448fbe497aee02aba9f6eabcc796bdb25b28956f6418ef00"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "inventory-desktop",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "journey",
+      "platform"
+    ],
+    "sha256": "a229666b51e8a9c3ea6881bc223e80274d6fbdffee3b5d79b2c43f726c9de448"
+  },
+  {
+    "key": "inventory-mobile",
+    "state": "inventory",
+    "device": "mobile",
+    "width": 977,
+    "height": 1610,
+    "png": "/assets/hero-lab/product/inventory-mobile.png",
+    "webp": "/assets/hero-lab/product/inventory-mobile.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/home-dashboard-mobile.png",
+        "sha256": "a9c6e3165f034bc06f663e2fa6d5f8b18f61f70b2426adc2ca54fc2dfd43f860"
+      },
+      {
+        "path": "public/assets/webapp/cards-controls-mobile.png",
+        "sha256": "cb23a00beb27d2976e942831a7b8c7d6e0010f2c7262314afcb80cee003e3ca4"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "inventory-mobile",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "journey",
+      "platform"
+    ],
+    "sha256": "5075f2aa413f82b424360b444bd132bac14244a9d043a974873557f9798c3467"
+  },
+  {
+    "key": "automation-desktop",
+    "state": "automation",
+    "device": "desktop",
+    "width": 1672,
+    "height": 941,
+    "png": "/assets/hero-lab/product/automation-desktop.png",
+    "webp": "/assets/hero-lab/product/automation-desktop.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/ask-poza-concept-desktop.png",
+        "sha256": "963ae19419ba58175e35c601123485dd0bb505e2b27a07d2aa55239892383be9"
+      },
+      {
+        "path": "public/assets/webapp/home-dashboard-desktop.png",
+        "sha256": "2e51eb5cb9b1850e1d0e5fa4e0ea2caf0d4156ca09786b84f3bc7a4a5a1c50e1"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "automation-desktop",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "journey",
+      "intelligent",
+      "platform"
+    ],
+    "sha256": "63b79ea9be2978c5604152d4aa8e790c7cdaa7f1a30f00381a36aaabcc1aef24"
+  },
+  {
+    "key": "automation-mobile",
+    "state": "automation",
+    "device": "mobile",
+    "width": 977,
+    "height": 1610,
+    "png": "/assets/hero-lab/product/automation-mobile.png",
+    "webp": "/assets/hero-lab/product/automation-mobile.webp",
+    "references": [
+      {
+        "path": "public/assets/webapp/ask-poza-concept-mobile.png",
+        "sha256": "8a7055e6ffde727e17f2bab81d2dc2473897c257ae79f9eb7e92ec253133621b"
+      },
+      {
+        "path": "public/assets/webapp/home-dashboard-mobile.png",
+        "sha256": "a9c6e3165f034bc06f663e2fa6d5f8b18f61f70b2426adc2ca54fc2dfd43f860"
+      }
+    ],
+    "method": "Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign",
+    "promptFile": "docs/hero-exploration/generation-prompts.json",
+    "promptKey": "automation-mobile",
+    "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
+    "concepts": [
+      "connected",
+      "journey",
+      "intelligent",
+      "platform"
+    ],
+    "sha256": "bf7582eea82d6c538c191f62e8b83fa886749e9f41ecae06adb9eec316a81f2b"
+  }
+]
