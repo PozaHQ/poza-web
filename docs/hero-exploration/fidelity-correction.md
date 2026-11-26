@@ -1,6 +1,6 @@
 # Product visual fidelity correction
 
-Status: work in progress, approval required before merge or deployment.
+Status: local correction implemented; browser captures and visual acceptance remain outstanding. See `fidelity-review.md`. Approval is required before merge or deployment.
 
 ## Gap
 The initial six concepts replaced inspected screenshots with simplified HTML panels. They preserved copy and interaction but did not carry through the existing application shell, card artwork, geographic textures or native mobile patterns. Functional checks did not establish visual fidelity. The previous main revision a6798fd passed all 252 tests; that result applies only to the previous implementation.

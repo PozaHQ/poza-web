@@ -42,8 +42,7 @@
     "promptKey": "overview-mobile",
     "status": "Generated product concept; fictional demo data; not an implemented application screenshot",
     "concepts": [
-      "workspace",
-      "intelligent"
+      "workspace"
     ],
     "sha256": "8a3f3f5364024230978a494bae2d8a5e72b44572b43a712deac3de3b24c0e3e5"
   },

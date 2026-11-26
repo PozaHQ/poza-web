@@ -26,7 +26,7 @@ for job in jobs:
    method='Built-in image generation with original PNGs as direct reference images; WebP encoding without crop or redesign',
    promptFile='docs/hero-exploration/generation-prompts.json', promptKey=key,
    status='Generated product concept; fictional demo data; not an implemented application screenshot',
-   concepts=usage[state], sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+   concepts=(['workspace'] if key == 'overview-mobile' else usage[state]), sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22)
 small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 17)
 for state in usage:

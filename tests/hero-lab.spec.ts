@@ -12,6 +12,17 @@ for (const concept of concepts) {
   await expect(page.getByRole('link',{name:'Get early access'})).toHaveAttribute('href','/early-access');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, follow');
   await expect(page.locator('.lab-nav [aria-current="page"]')).toHaveAttribute('href',`/hero-lab/${concept.slug}/`);
+  const productImages=page.locator('[data-product-view]:visible img');
+  expect(await productImages.count()).toBeGreaterThan(0);
+  for(const image of await productImages.all()) {
+   await image.scrollIntoViewIfNeeded();
+   await expect(image).toHaveJSProperty('complete',true);
+   expect(await image.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+   const current=await image.evaluate((img:HTMLImageElement)=>img.currentSrc);
+   expect(current).toContain('/assets/hero-lab/product/');
+   expect(current).toContain((page.viewportSize()!.width<=700)?'-mobile.':'-desktop.');
+  }
+  await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:testInfo.outputPath(`${concept.slug}-${testInfo.project.name}.png`),fullPage:true});
   await page.getByRole('link',{name:'See how it works'}).click();
   await expect(page).toHaveURL(/#demo$/);

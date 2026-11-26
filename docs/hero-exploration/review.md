@@ -1,3 +1,5 @@
+> Historical review of the first implementation. See [fidelity-review.md](fidelity-review.md) for the current screenshot-derived correction and its outstanding browser acceptance checks.
+
 # Review six business hero concepts
 
 Open `/hero-lab/` to compare. Production `/` and `/v2` remain intact.
