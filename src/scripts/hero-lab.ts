@@ -19,7 +19,7 @@ document.querySelectorAll<HTMLElement>('[data-approval]').forEach(root => {
  decline?.addEventListener('click', () => { if (pending) update('declined'); });
  reset?.addEventListener('click', () => update('pending'));
 });
-// Roving tabindex follows ProductTour.astro, without its autoplay or image panels.
+// Roving tabindex follows ProductTour.astro, without its autoplay.
 document.querySelectorAll<HTMLElement>('[data-lab-tour]').forEach(tour => {
  const tabs = Array.from(tour.querySelectorAll<HTMLButtonElement>('[data-lab-tab]'));
  const panels = Array.from(tour.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
