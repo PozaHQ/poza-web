@@ -24,12 +24,10 @@ for (const form of forms) {
     const email = input.value.trim();
     if (!email || !input.checkValidity()) {
       setMessage("Enter a valid email address.", "error");
-      input.setAttribute("aria-invalid", "true");
       input.focus();
       return;
     }
 
-    input.removeAttribute("aria-invalid");
     submit.disabled = true;
     const idleLabel = submit.textContent;
     submit.textContent = "Joining…";

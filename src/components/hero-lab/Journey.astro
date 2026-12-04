@@ -1,8 +1,0 @@
----
-import ProductView from './ProductView.astro';
-import { merchant as m, money } from '../../data/hero-lab';
----
-<div class="journey-label"><span class="preview-badge">Concept preview</span><p>{m.name} · One connected workflow</p></div>
-<ol class="journey-milestones"><li><span>01</span><strong>Payment received</strong><small>+{money(m.received)} · {m.paymentId}</small></li><li><span>02</span><strong>Stock checked</strong><small>{m.stock} left · threshold {m.threshold}</small></li><li><span>03</span><strong>Reorder suggested</strong><small>{m.quantity} units × {money(m.unitPrice)}</small></li><li><span>04</span><strong>Order prepared</strong><small>{m.supplier} · {money(m.total)}</small></li><li><span>05</span><strong>Your approval</strong><small>No payment has been made</small></li></ol>
-<div class="journey-product-scene"><ProductView state="payments" priority caption="01 / The payment lands" /><ProductView state="inventory" caption="02–03 / Stock gives it context" /><ProductView state="automation" caption="04–05 / Review the next step" /></div>
-<p class="journey-caption">A sale comes in. Stock needs attention. An order is prepared. <strong>You decide what happens next.</strong></p>

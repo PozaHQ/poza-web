@@ -1,8 +1,0 @@
----
-import { Icon } from 'astro-icon/components';
-import { merchant as m, money } from '../../data/hero-lab';
----
-<section class="product-approval" data-approval aria-label="Try the procurement approval simulation">
- <div class="approval-copy"><p class="lab-eyebrow"><Icon name="agent-network" width="18" height="18" aria-hidden="true" /> Try the local simulation</p><h2>Review the prepared order.</h2><p>{m.quantity} units of {m.item.toLowerCase()} from {m.supplier}. <strong>{money(m.total)}</strong>, within your {money(m.cardLimit)} limit.</p></div>
- <div class="approval-state"><dl><div><dt>Demo balance</dt><dd data-demo-balance>{money(m.balance)}</dd></div><div><dt>Order · {m.orderId}</dt><dd data-order-status>{m.status}</dd></div></dl><p role="status" class="approval-status" data-approval-status>{m.status} · {m.orderId}</p><div class="approval-actions"><button type="button" class="lab-button" data-approve>Simulate approval</button><button type="button" class="decline" data-decline>Decline</button><button type="button" class="decline" data-reset hidden>Reset demo</button></div><p class="simulation-note">No money moves. The product image above is a static reference; these controls update the demo values here.</p></div>
-</section>

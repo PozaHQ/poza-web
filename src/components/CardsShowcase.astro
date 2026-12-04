@@ -1,7 +1,915 @@
 ---
-import CardDemo from "./CardDemo.astro";
+import { Icon } from "astro-icon/components";
+import WaitlistCta from "./WaitlistCta.astro";
+
+const cardStories = [
+  {
+    id: "subscriptions",
+    icon: "exchange",
+    badge: "Virtual card",
+    title: "Global subscriptions",
+    number: "4829",
+    cadence: "Renews monthly",
+    accent: "#0e6977",
+    rules: [
+      { icon: "calc", label: "Monthly limit", value: "$250" },
+      { icon: "pos-terminal", label: "Merchant lock", value: "Streaming & software" },
+      { icon: "secure-web", label: "Usage", value: "Online only" },
+      { icon: "secure-pay", label: "Security", value: "3DS when required" },
+    ],
+    note: "Keep recurring services on their own card. Freeze it without interrupting everyday spending.",
+  },
+  {
+    id: "single-use",
+    icon: "currency-tag",
+    badge: "Single-use",
+    title: "One secure checkout",
+    number: "1704",
+    cadence: "One successful payment",
+    accent: "#bf6d38",
+    rules: [
+      { icon: "dollar", label: "Spend ceiling", value: "$120 total" },
+      { icon: "check-note", label: "Transaction count", value: "One successful debit" },
+      { icon: "pos-terminal", label: "Merchant lock", value: "Selected merchant" },
+      { icon: "lock", label: "After payment", value: "Stops automatically" },
+    ],
+    note: "Create card details for one purchase, then prevent the card from being used again.",
+  },
+  {
+    id: "travel",
+    icon: "lucide:plane",
+    badge: "Travel card",
+    title: "September travel",
+    number: "6038",
+    cadence: "Active for your trip",
+    accent: "#39785f",
+    rules: [
+      { icon: "calc", label: "Trip limit", value: "$1,200" },
+      { icon: "money-coins", label: "Currencies", value: "USD, EUR & GBP" },
+      { icon: "world-secure", label: "Usage", value: "International" },
+      { icon: "lucide:calendar-range", label: "Active dates", value: "12-28 September" },
+    ],
+    note: "Set the currencies, locations and dates before you leave. Physical and wallet support depends on the card programme.",
+  },
+  {
+    id: "ask-poza",
+    icon: "diamond",
+    badge: "Concept",
+    title: "Ask Poza",
+    number: "0311",
+    cadence: "One approved task",
+    accent: "#735d8f",
+    rules: [
+      { icon: "currency-tag", label: "Task scope", value: "Book an approved flight" },
+      { icon: "calc", label: "Spend ceiling", value: "$650 all-time" },
+      { icon: "lucide:plane", label: "Merchant scope", value: "Airlines only" },
+      { icon: "fingerprint", label: "Human checkpoint", value: "Always before payment" },
+    ],
+    note: "Future Poza agents follow a scoped mandate, pause for approval and return a receipt you can verify or revoke.",
+  },
+];
 ---
-<section class="feature-section page-width" id="cards">
-  <div class="feature-copy"><p class="eyebrow">Poza cards</p><h2>Different plans.<br /><em>Your rules.</em></h2><p>A separate virtual card for the things you spend on. Set a limit, manage where it works, and freeze it when you need to.</p><a class="text-link" href="/cards">Explore cards <span aria-hidden="true">↗</span></a><p class="quiet">Features depend on your country, eligibility and card programme.</p></div>
-  <div class="feature-canvas weave"><CardDemo /></div>
+
+<section
+  class="cards-showcase"
+  id="cards"
+  aria-labelledby="cards-showcase-title"
+  data-card-showcase
+>
+  <div class="container cards-showcase__intro">
+    <p class="section-label">Cards, your rules</p>
+    <h2 id="cards-showcase-title">One wallet. A card for every purpose.</h2>
+    <p>
+      Create separate cards for subscriptions, travel, AI tools or one secure checkout.
+      Choose where they work, how much they can spend and when they stop.
+    </p>
+  </div>
+
+  <div class="container cards-experience">
+    <div class="purpose-deck">
+      <div class="purpose-deck__stage" aria-label="Poza purpose cards">
+        {cardStories.map((story, index) => (
+          <button
+            class:list={["purpose-card", { "purpose-card--active": index === 0 }]}
+            type="button"
+            data-story-card={story.id}
+            data-story-index={index}
+            aria-label={`Show controls for ${story.title}`}
+            aria-pressed={index === 0 ? "true" : "false"}
+            style={`--card-accent: ${story.accent}; --deck-position: ${index};`}
+          >
+            <span class="purpose-card__pattern" aria-hidden="true"></span>
+            <span class="purpose-card__topline">
+              <span class="purpose-card__brand">
+                <img src="/assets/brand/app-icon-foreground-white.png" alt="" width="34" height="34" />
+                <strong>Poza</strong>
+              </span>
+              <Icon name="lucide:wifi" aria-hidden="true" size={23} />
+            </span>
+            <span class="purpose-card__copy">
+              <small>{story.badge}</small>
+              <strong>{story.title}</strong>
+              <span>•••• {story.number}</span>
+            </span>
+            <span class="purpose-card__meta">
+              <span><small>Currency</small><strong>USD</strong></span>
+              <span><small>Rules</small><strong>{story.cadence}</strong></span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="purpose-selector" role="tablist" aria-label="Choose a card purpose">
+        {cardStories.map((story, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`card-tab-${story.id}`}
+            aria-controls={`card-panel-${story.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? "0" : "-1"}
+            data-story-tab={story.id}
+          >
+            <Icon name={story.icon} aria-hidden="true" size={18} />
+            <span>{story.title}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="live-rules">
+      {cardStories.map((story, index) => (
+        <section
+          class="live-rules__panel"
+          id={`card-panel-${story.id}`}
+          role="tabpanel"
+          aria-labelledby={`card-tab-${story.id}`}
+          data-story-panel={story.id}
+          hidden={index !== 0}
+        >
+          <div class="live-rules__heading">
+            <div>
+              <p>Live controls</p>
+              <h3>{story.title}</h3>
+            </div>
+            <span class:list={["capability-tag", { "capability-tag--concept": story.id === "ask-poza" }]}> 
+              {story.id === "ask-poza" ? "Concept" : story.id === "travel" ? "Programme dependent" : "Card control"}
+            </span>
+          </div>
+          <dl class="rule-list">
+            {story.rules.map((rule) => (
+              <div>
+                <dt><Icon name={rule.icon} aria-hidden="true" size={42} />{rule.label}</dt>
+                <dd>{rule.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="live-rules__note"><Icon name="lucide:info" aria-hidden="true" size={18} />{story.note}</p>
+          <div class="live-rules__actions" aria-label="Example card actions">
+            <span><Icon name="lucide:snowflake" aria-hidden="true" size={17} /> Freeze</span>
+            <span><Icon name="lucide:settings-2" aria-hidden="true" size={17} /> Edit rules</span>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <div class="container cards-showcase__footnote">
+    <p><strong>Card controls today. Delegated payments next.</strong> Card availability, limits and features vary by country, eligibility and programme.</p>
+  </div>
+
+  <div class="container cards-showcase__cta">
+    <WaitlistCta id="waitlist-cards" variant="light" lead="Get early access to cards with your rules." />
+  </div>
 </section>
+
+<style>
+  .cards-showcase {
+    position: relative;
+    padding: clamp(92px, 11vw, 150px) 0 clamp(82px, 10vw, 132px);
+    overflow: hidden;
+    color: var(--poza-text);    background:
+      linear-gradient(30deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
+      linear-gradient(150deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
+      linear-gradient(30deg, rgba(14, 90, 110, 0.04) 12%, transparent 12.5% 87%, rgba(14, 90, 110, 0.04) 87.5%),
+      linear-gradient(180deg, #f5f0e7 0%, #fff9f3 36%, #f9f3ea 100%);
+    background-position: 0 0, 0 0, 54px 94px, 0 0;
+    background-size: 108px 188px, 108px 188px, 108px 188px, auto;
+  }
+
+  .cards-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 12px;
+    background:
+      linear-gradient(135deg, transparent 8px, #e6d8bd 0) 0 0 / 16px 8px repeat-x,
+      linear-gradient(45deg, transparent 8px, #0e2a36 0) 0 4px / 16px 8px repeat-x;
+    opacity: 0.72;
+  }
+
+  .cards-showcase::after {
+    content: "";
+    position: absolute;
+    top: 56px;
+    right: -180px;
+    width: 620px;
+    height: 620px;
+    opacity: 0.7;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(60deg, transparent 0 58px, rgba(14, 90, 110, 0.07) 59px 60px),
+      rgba(14, 90, 110, 0.02);
+    clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  }
+
+  .cards-showcase__intro,
+  .cards-experience,
+  .cards-showcase__footnote {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cards-showcase__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+    align-items: end;
+    gap: 44px;
+  }
+
+  .cards-showcase__intro .section-label {
+    grid-column: 1 / -1;
+    margin: 0 0 -20px;
+  }
+
+  .cards-showcase__intro h2 {
+    max-width: 790px;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3rem, 5.7vw, 5.5rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  .cards-showcase__intro > p:last-child {
+    max-width: 440px;
+    margin: 0 0 8px;
+    color: rgba(20, 33, 43, 0.66);
+    font-size: clamp(1rem, 1.35vw, 1.14rem);
+    line-height: 1.65;
+  }
+
+  .cards-experience {
+    margin-top: clamp(66px, 8vw, 104px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 92px);
+  }
+
+  .purpose-deck,
+  .live-rules {
+    min-width: 0;
+  }
+
+  .purpose-deck__stage {
+    position: relative;
+    width: min(100%, 610px);
+    height: clamp(360px, 34vw, 430px);
+    isolation: isolate;
+  }
+
+  .purpose-card {
+    --deck-position: 0;
+    --card-metal: color-mix(in srgb, var(--card-accent), #b7c8ca 24%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(520px, calc(100% - 82px));
+    aspect-ratio: 1.58;
+    display: block;
+    padding: clamp(20px, 2.6vw, 28px);
+    overflow: hidden;
+    border: 1px solid rgba(225, 242, 244, 0.34);
+    border-radius: 18px;
+    color: #fff;
+    background:
+      linear-gradient(112deg, transparent 8%, rgba(255, 255, 255, 0.06) 23%, rgba(224, 244, 245, 0.24) 38%, transparent 52%),
+      repeating-linear-gradient(98deg, rgba(255, 255, 255, 0.018) 0 1px, rgba(1, 19, 25, 0.028) 1px 3px),
+      radial-gradient(circle at 86% 8%, color-mix(in srgb, var(--card-metal), white 30%), transparent 34%),
+      linear-gradient(138deg, #071b23 0%, var(--card-metal) 44%, color-mix(in srgb, var(--card-accent), #071b23 44%) 68%, #102c34 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 12, 18, 0.42),
+      inset 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 24px 55px rgba(14, 42, 54, 0.2);
+    appearance: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transform:
+      translate3d(calc(var(--deck-position) * 26px), calc(var(--deck-position) * 24px), 0)
+      rotate(calc((var(--deck-position) - 1) * 1.35deg));
+    transform-origin: 50% 84%;
+    z-index: calc(10 - var(--deck-position));
+    transition:
+      transform 420ms cubic-bezier(0.2, 0.78, 0.2, 1),
+      box-shadow 420ms ease,
+      filter 420ms ease;
+  }
+
+  .purpose-card::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 16px;
+    background:
+      linear-gradient(118deg, rgba(255, 255, 255, 0.12), transparent 24% 54%, rgba(255, 255, 255, 0.08) 71%, transparent 82%),
+      radial-gradient(ellipse at 46% -14%, rgba(255, 255, 255, 0.3), transparent 46%);
+    box-shadow: inset 0 0 24px rgba(226, 247, 247, 0.04);
+    opacity: 0.9;
+  }
+
+  .purpose-card::after {
+    content: "P";
+    position: absolute;
+    right: -8px;
+    bottom: -76px;
+    color: rgba(255, 255, 255, 0.07);
+    font-size: clamp(12rem, 22vw, 17rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .purpose-card:hover,
+  .purpose-card:focus-visible {
+    filter: brightness(1.06);
+  }
+
+  .purpose-card:focus-visible {
+    outline: 3px solid rgba(14, 90, 110, 0.58);
+    outline-offset: 5px;
+  }
+
+  .purpose-card--active {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      inset 0 -1px 0 rgba(0, 12, 18, 0.46),
+      inset 1px 0 0 rgba(255, 255, 255, 0.16),
+      0 31px 68px rgba(14, 42, 54, 0.3),
+      0 8px 20px rgba(14, 42, 54, 0.14);
+  }
+
+  .purpose-card__pattern,
+  .purpose-card__pattern::before {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .purpose-card__pattern {
+    inset: 0;
+    background:
+      repeating-linear-gradient(38deg, transparent 0 27px, rgba(236, 252, 253, 0.17) 28px, rgba(0, 23, 31, 0.14) 29px, transparent 30px 57px),
+      repeating-linear-gradient(142deg, transparent 0 37px, rgba(230, 249, 250, 0.11) 38px, rgba(0, 20, 28, 0.12) 39px, transparent 40px 77px);
+    opacity: 0.74;
+  }
+
+  .purpose-card__pattern::before {
+    content: "";
+    inset: 15% 8% 13% 36%;
+    background:
+      radial-gradient(circle, rgba(239, 254, 255, 0.72) 0 1px, rgba(255, 255, 255, 0.2) 1.5px, transparent 2.5px),
+      radial-gradient(circle, rgba(4, 29, 36, 0.22) 0 2px, transparent 2.5px);
+    background-size: 38px 38px;
+    filter: drop-shadow(0 0 3px rgba(222, 250, 252, 0.2));
+  }
+
+  .purpose-card__topline,
+  .purpose-card__copy,
+  .purpose-card__meta {
+    position: relative;
+    z-index: 1;
+  }
+
+  .purpose-card__topline,
+  .purpose-card__brand,
+  .purpose-card__meta,
+  .purpose-card__meta > span {
+    display: flex;
+  }
+
+  .purpose-card__topline {
+    position: absolute;
+    top: clamp(20px, 2.6vw, 28px);
+    right: clamp(20px, 2.6vw, 28px);
+    left: clamp(20px, 2.6vw, 28px);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .purpose-card__brand {
+    align-items: center;
+    gap: 9px;
+    font-size: 0.9rem;
+  }
+
+  .purpose-card__brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  .purpose-card__topline > :global(svg) {
+    opacity: 0.75;
+  }
+
+  .purpose-card__copy {
+    position: absolute;
+    left: clamp(20px, 2.6vw, 28px);
+    bottom: clamp(80px, 9vw, 98px);
+    display: grid;
+    gap: 7px;
+  }
+
+  .purpose-card__copy small {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.64rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .purpose-card__copy strong {
+    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+    font-weight: 700;
+  }
+
+  .purpose-card__copy > span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .purpose-card__meta {
+    position: absolute;
+    right: clamp(20px, 2.6vw, 28px);
+    bottom: clamp(18px, 2.3vw, 25px);
+    left: clamp(20px, 2.6vw, 28px);
+    align-items: end;
+    gap: clamp(26px, 5vw, 54px);
+  }
+
+  .purpose-card__meta > span {
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .purpose-card__meta small {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.58rem;
+    font-weight: 650;
+    text-transform: uppercase;
+  }
+
+  .purpose-card__meta strong {
+    overflow: hidden;
+    font-size: 0.72rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .purpose-selector {
+    width: min(100%, 610px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid rgba(14, 90, 110, 0.18);
+  }
+
+  .purpose-selector button {
+    min-width: 0;
+    min-height: 60px;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 1px solid rgba(14, 90, 110, 0.18);
+    color: rgba(20, 33, 43, 0.54);
+    background: transparent;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 180ms ease,
+      background 180ms ease;
+  }
+
+  .purpose-selector button:nth-child(odd) {
+    border-right: 1px solid rgba(14, 90, 110, 0.18);
+  }
+
+  .purpose-selector button:hover,
+  .purpose-selector button[aria-selected="true"] {
+    color: var(--poza-primary);
+    background: rgba(14, 90, 110, 0.055);
+  }
+
+  .purpose-selector button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--poza-primary);
+    outline-offset: -2px;
+  }
+
+  .live-rules {
+    border: 1px solid rgba(14, 90, 110, 0.14);
+    border-radius: 8px;
+    background: rgba(255, 253, 248, 0.86);
+    box-shadow: 0 26px 64px rgba(14, 42, 54, 0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .live-rules__panel {
+    min-height: 530px;
+    padding: clamp(25px, 3vw, 38px);
+  }
+
+  .live-rules__panel[hidden] {
+    display: none;
+  }
+
+  .live-rules__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(14, 90, 110, 0.13);
+  }
+
+  .live-rules__heading p {
+    margin: 0 0 7px;
+    color: var(--poza-primary);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .live-rules__heading h3 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.1;
+  }
+
+  .capability-tag {
+    flex: none;
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    border-radius: 999px;
+    color: #386f22;
+    background: rgba(134, 200, 74, 0.13);
+    font-size: 0.61rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .capability-tag--concept {
+    color: #664b80;
+    background: rgba(115, 93, 143, 0.12);
+  }
+
+  .rule-list {
+    margin: 8px 0 0;
+  }
+
+  .rule-list > div {
+    min-height: 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 22px;
+    border-bottom: 1px solid rgba(14, 90, 110, 0.1);
+  }
+
+  .rule-list dt {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: rgba(20, 33, 43, 0.6);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .rule-list dt :global(svg) {
+    flex: none;
+    color: var(--poza-primary);
+  }
+
+  .rule-list dd {
+    max-width: 190px;
+    margin: 0;
+    color: var(--poza-text);
+    font-size: 0.78rem;
+    font-weight: 750;
+    text-align: right;
+  }
+
+  .live-rules__note {
+    min-height: 70px;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    margin: 22px 0 0;
+    padding: 15px;
+    border-left: 3px solid rgba(14, 90, 110, 0.48);
+    color: rgba(20, 33, 43, 0.64);
+    background: rgba(14, 90, 110, 0.055);
+    font-size: 0.73rem;
+    line-height: 1.5;
+  }
+
+  .live-rules__note :global(svg) {
+    margin-top: 1px;
+    color: var(--poza-primary);
+  }
+
+  .live-rules__actions {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    margin-top: 22px;
+    color: var(--poza-primary);
+    font-size: 0.72rem;
+    font-weight: 750;
+  }
+
+  .live-rules__actions span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cards-showcase__footnote {
+    margin-top: clamp(62px, 8vw, 90px);
+    padding-top: 24px;
+    border-top: 1px solid rgba(14, 90, 110, 0.16);
+  }
+
+  .cards-showcase__footnote p {
+    max-width: 760px;
+    margin: 0;
+    color: rgba(20, 33, 43, 0.58);
+    font-size: 0.76rem;
+    line-height: 1.65;
+  }
+
+  .cards-showcase__footnote strong {
+    color: var(--poza-text);
+  }
+
+  .cards-showcase__cta {
+    margin-top: clamp(30px, 4vw, 44px);
+  }
+
+  @media (max-width: 900px) {
+    .cards-showcase__intro {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .cards-showcase__intro .section-label {
+      margin-bottom: -4px;
+    }
+
+    .cards-showcase__intro > p:last-child {
+      max-width: 610px;
+      margin: 0;
+    }
+
+    .cards-experience {
+      max-width: 680px;
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    .purpose-deck__stage,
+    .purpose-selector {
+      margin-inline: auto;
+    }
+
+    .purpose-deck__stage {
+      height: 430px;
+    }
+
+    .live-rules__panel {
+      min-height: 500px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cards-showcase {
+      padding: 76px 0 84px;
+    }
+
+    .cards-showcase::after {
+      display: none;
+    }
+
+    .cards-showcase__intro h2 {
+      font-size: clamp(2.75rem, 13.5vw, 4rem);
+    }
+
+    .cards-showcase__intro > p:last-child {
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .cards-experience {
+      margin-top: 54px;
+      gap: 46px;
+    }
+
+    .purpose-deck__stage {
+      width: calc(100% - 18px);
+      height: clamp(255px, 80vw, 326px);
+    }
+
+    .purpose-card {
+      width: calc(100% - 34px);
+      padding: 17px;
+      border-radius: 14px;
+      transform:
+        translate3d(calc(var(--deck-position) * 11px), calc(var(--deck-position) * 14px), 0)
+        rotate(calc((var(--deck-position) - 1) * 1deg));
+    }
+
+    .purpose-card__brand {
+      gap: 7px;
+      font-size: 0.76rem;
+    }
+
+    .purpose-card__brand img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .purpose-card__topline {
+      top: 17px;
+      right: 17px;
+      left: 17px;
+    }
+
+    .purpose-card__copy {
+      left: 17px;
+      bottom: 54px;
+      gap: 4px;
+    }
+
+    .purpose-card__copy small {
+      font-size: 0.52rem;
+    }
+
+    .purpose-card__copy strong {
+      font-size: clamp(1rem, 5.2vw, 1.3rem);
+    }
+
+    .purpose-card__copy > span {
+      font-size: 0.68rem;
+    }
+
+    .purpose-card__meta {
+      right: 17px;
+      bottom: 13px;
+      left: 17px;
+      gap: 22px;
+    }
+
+    .purpose-card__meta small {
+      font-size: 0.48rem;
+    }
+
+    .purpose-card__meta strong {
+      font-size: 0.58rem;
+    }
+
+    .purpose-selector button {
+      min-height: 56px;
+      padding-inline: 10px;
+      font-size: 0.68rem;
+    }
+
+    .live-rules__panel {
+      min-height: 0;
+      padding: 22px 18px;
+    }
+
+    .live-rules__heading {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 20px;
+    }
+
+    .capability-tag {
+      width: fit-content;
+    }
+
+    .rule-list > div {
+      min-height: 68px;
+      gap: 14px;
+    }
+
+    .rule-list dt,
+    .rule-list dd {
+      font-size: 0.7rem;
+    }
+
+    .rule-list dd {
+      max-width: 128px;
+    }
+
+    .live-rules__actions {
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cards-showcase__footnote {
+      margin-top: 54px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .purpose-deck__stage {
+      height: 246px;
+    }
+
+    .purpose-card__meta > span:last-child {
+      max-width: 122px;
+    }
+
+    .purpose-selector {
+      grid-template-columns: 1fr;
+    }
+
+    .purpose-selector button:nth-child(odd) {
+      border-right: 0;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-card-showcase]").forEach((showcase) => {
+    const storyCards = Array.from(showcase.querySelectorAll<HTMLButtonElement>("[data-story-card]"));
+    const storyTabs = Array.from(showcase.querySelectorAll<HTMLButtonElement>("[data-story-tab]"));
+    const storyPanels = Array.from(showcase.querySelectorAll<HTMLElement>("[data-story-panel]"));
+
+    const selectStory = (storyId: string, moveFocus = false) => {
+      const selectedIndex = storyCards.findIndex((card) => card.dataset.storyCard === storyId);
+      if (selectedIndex < 0) return;
+
+      storyCards.forEach((card, index) => {
+        const deckPosition = (index - selectedIndex + storyCards.length) % storyCards.length;
+        card.style.setProperty("--deck-position", String(deckPosition));
+        card.classList.toggle("purpose-card--active", deckPosition === 0);
+        card.setAttribute("aria-pressed", String(deckPosition === 0));
+      });
+
+      storyTabs.forEach((tab) => {
+        const selected = tab.dataset.storyTab === storyId;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && moveFocus) tab.focus();
+      });
+
+      storyPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.storyPanel !== storyId;
+      });
+    };
+
+    storyCards.forEach((card) => {
+      card.addEventListener("click", () => selectStory(card.dataset.storyCard ?? ""));
+    });
+
+    storyTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectStory(tab.dataset.storyTab ?? ""));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex = (index + direction + storyTabs.length) % storyTabs.length;
+        selectStory(storyTabs[nextIndex].dataset.storyTab ?? "", true);
+      });
+    });
+  });
+</script>

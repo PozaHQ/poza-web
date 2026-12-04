@@ -1,7 +1,7 @@
 # Poza Brand Brief For Web Agents
 
 Poza should feel warm, trustworthy, clear, quietly premium, and modern. The
-active brand is anchored by the hexagonal P mark used by the favicon and the mobile app.
+active brand is anchored by the rounded route mark from the mobile app.
 
 ## Palette
 
@@ -24,15 +24,8 @@ active brand is anchored by the hexagonal P mark used by the favicon and the mob
   jacket, not loud tourist art.
 - The hero should behave like a magazine cover: immediately premium, calm,
   product-led, and distinctive.
-- Use approved landscape imagery for atmosphere and real web app screenshots
-  for product credibility. Use simple HTML demonstrations for focused explanations.
-- Do not add phone frames, screenshot URL bars, live-status marketing badges or
-  decorative icon grids. Show desktop product screens on both desktop and mobile.
-- Compose original contour landscapes, paper arcs, ribbons and woven lines around
-  the content. Vary the composition across pages; avoid a repeated diamond tile.
-- Use frosted glass for product illustration while keeping all useful text on
-  clear, legible HTML surfaces.
-- The approved logo is `app-icon-foreground.png`, not `poza-mark.svg`.
+- Use generated raster imagery for major marketing visuals and real mobile app
+  assets for product credibility.
 - Keep critical copy in HTML, not in images.
 
 ## Avoid

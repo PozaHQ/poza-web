@@ -1,7 +1,0 @@
----
-import ProductView from './ProductView.astro';
-import Approval from './Approval.astro';
-interface Props { intelligent?: boolean; }
-const { intelligent = false } = Astro.props;
----
-{intelligent ? <div class="intelligent-product-scene"><div class="intelligent-context"><ProductView state="overview" caption="The business context" /></div><div class="intelligent-task"><ProductView state="automation" priority caption="Ask Poza prepares the next step" /></div><Approval /></div> : <div class="workspace-product-scene"><ProductView state="overview" priority /><p class="product-summary">Money, sales, business cards and the next task in one workspace.</p></div>}

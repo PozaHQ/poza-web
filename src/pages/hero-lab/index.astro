@@ -1,6 +1,0 @@
----
-import { Icon } from "astro-icon/components";
-import Layout from '../../layouts/HeroLabLayout.astro';
-import { concepts } from '../../data/hero-lab';
----
-<Layout title="Six business hero studies"><main id="main-content" class="lab-index"><div class="index-heading"><div><p class="lab-eyebrow">Poza / Hero exploration</p><h1>One business.<br />Six perspectives.</h1></div><p>Compare six ways to introduce Poza.<br />The headline, product story and fictional business stay the same. Open each study on desktop and mobile.</p></div><div class="index-grid">{concepts.map((c,i)=><a class="index-card" href={`/hero-lab/${c.slug}/`}><div class:list={['index-thumbnail','product-thumbnail',`thumbnail-${c.slug}`]} aria-hidden="true"><img src={`/assets/hero-lab/product/${({workspace:'overview',connected:'cards',journey:'inventory',intelligent:'automation',platform:'payments',globe:'payments'} as const)[c.slug]}-desktop.webp`} width="1568" height="1003" alt="" loading="lazy" /></div><div class="index-card-copy"><span class="index-number">0{i+1}</span><div><h2>{c.name} <span aria-hidden="true"><Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></span></h2><p>{c.description}</p><small>{c.composition}</small></div></div></a>)}</div></main></Layout>

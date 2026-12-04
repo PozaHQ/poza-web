@@ -1,36 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import CardsShowcase from "../components/CardsShowcase.astro";
-import MoneyMovementShowcase from "../components/MoneyMovementShowcase.astro";
-import StocksShowcase from "../components/StocksShowcase.astro";
-import AgenticShowcase from "../components/AgenticShowcase.astro";
-import EarlyAccess from "../components/EarlyAccess.astro";
-import Faq from "../components/Faq.astro";
-import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "../data/seo";
-const questions = [
-  { question: "What is Poza?", answer: "Poza is a financial technology company building simpler ways for people and businesses to hold, send, receive and spend money. We begin with money across currencies and virtual card controls, with investing and payment assistance in development. Poza is not a bank." },
-  { question: "Can I use Poza in my country?", answer: "Access depends on where you live, identity verification and the requirements of the relevant product partner. Join early access for updates. The currencies in our examples do not imply availability in every country." },
-  { question: "What happens when I join early access?", answer: "We add your email to the early-access list and contact you with access updates. Joining does not open a financial account or guarantee access to every feature." },
-  { question: "Are investing and AI payments available?", answer: "The investing and Ask Poza experiences shown here are in development. Sandbox screens and concept examples illustrate the direction of the product, rather than access to live trading or delegated payments." },
-];
 ---
-<BaseLayout title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION}>
-  <main id="main-content">
+
+<BaseLayout>
+  <main>
     <Hero />
-    <section class="page-width journey-section" id="how-it-works">
-      <div class="journey-intro"><p class="eyebrow">One connected experience</p><h2>From your balance<br />to your next move.</h2><a class="text-link" href="/how-it-works">How Poza works <span aria-hidden="true">↗</span></a></div>
-      <ol class="journey-steps">
-        <li><span>01</span><h3>Hold and move money.</h3><p>Keep track of balances and funding options available to your account.</p></li>
-        <li><span>02</span><h3>Choose how you spend.</h3><p>Choose how much a card can spend and manage its controls.</p></li>
-        <li><span>03</span><h3>See what happened.</h3><p>Find the payment, its status and the details behind it.</p></li>
-      </ol>
-    </section>
-    <CardsShowcase />
-    <MoneyMovementShowcase />
-    <section class="page-width trust-home"><p class="eyebrow">Security is part of the job</p><h2>Less friction.<br /><em>Clear safeguards.</em></h2><div><p>Making money easier to use also means checking identity, respecting spending limits and keeping a record. Our goal is less waiting, lower cost and fewer steps, with safeguards that stay in place.</p><a class="text-link" href="/trust">How Poza approaches trust <span aria-hidden="true">↗</span></a></div></section>
-    <section class="next-section weave"><div class="page-width"><div class="section-heading"><p class="eyebrow">On the horizon</p><h2>Invest. Delegate.<br /><em>Keep control.</em></h2></div><div class="next-grid"><StocksShowcase /><AgenticShowcase /></div></div></section>
-    <Faq items={questions} />
-    <EarlyAccess />
   </main>
 </BaseLayout>

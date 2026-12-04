@@ -1,7 +1,0 @@
----
-import { Icon } from "astro-icon/components";
-import { heroCopy } from '../../data/hero-lab';
-interface Props { label: string; }
-const { label } = Astro.props;
----
-<div class="hero-copy"><p class="lab-eyebrow"><span></span>{label}</p><h1>{heroCopy.title}</h1><p class="hero-description">{heroCopy.description}</p><div class="lab-actions"><a class="lab-button" href="/early-access">Get early access <span aria-hidden="true"><Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></span></a><a class="lab-secondary" href="#demo">See how it works <span aria-hidden="true"><Icon name="lucide:arrow-down" width="16" height="16" aria-hidden="true" /></span></a></div></div>

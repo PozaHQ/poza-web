@@ -1,9 +1,8 @@
 ---
 import "../styles/global.css";
-import "../styles/brand.css";
-import "../styles/refinement.css";
 import Footer from "../components/Footer.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
+import { Icon } from "astro-icon/components";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -22,7 +21,6 @@ interface Props {
   ogImageAlt?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
-  noindex?: boolean;
 }
 
 const {
@@ -34,7 +32,6 @@ const {
   ogImageAlt = `${SITE_NAME}: ${PRODUCT_PROMISE}`,
   ogImageWidth = 1693,
   ogImageHeight = 929,
-  noindex = false,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://poza.co");
@@ -91,7 +88,13 @@ const structuredData = JSON.stringify({
   ],
 });
 
-
+const navLinks = [
+  { href: "#cards", label: "Cards" },
+  { href: "#payments", label: "Payments" },
+  { href: "#invest", label: "Investing" },
+  { href: "#agentic", label: "AI agents" },
+  { href: "/insights", label: "Insights" },
+];
 ---
 
 <!doctype html>
@@ -100,13 +103,22 @@ const structuredData = JSON.stringify({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex || Astro.url.pathname.startsWith("/404") ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#FFF9F3" />
-    <meta name="poza-release" content="2026-09-art-and-readability" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/assets/brand/app-icon-foreground.png" type="image/png" />
-    {Astro.url.pathname === "/" && <link rel="preload" as="image" href="/assets/webapp/wallet-overview-desktop.avif" type="image/avif" fetchpriority="high" />}
+    {
+      variant === "marketing" && (
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/generated/poza-outlook-background-v5-talek-warm-sky-16x9.avif"
+          type="image/avif"
+          fetchpriority="high"
+        />
+      )
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -127,33 +139,131 @@ const structuredData = JSON.stringify({
     <slot name="head" />
     <title>{title}</title>
   </head>
-  <body data-page={Astro.url.pathname.split("/").filter(Boolean)[0] || "home"}>
+  <body>
     <GoogleAnalytics />
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-preloader" data-poza-preloader>
+      <div class="site-preloader__inner">
+        <img
+          src="/assets/brand/app-icon-foreground-white.png"
+          alt=""
+          width="72"
+          height="72"
+        />
+        <span class="site-preloader__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden" role="status">Loading Poza</span>
+      </div>
+    </div>
+    <noscript>
+      <style>
+        .site-preloader {
+          display: none;
+        }
+      </style>
+    </noscript>
     <div class:list={["site-shell", variant === "legal" && "site-shell--legal"]}>
-      <header class="site-header">
-        <div class="site-header__inner">
-          <a class="site-logo" href="/" aria-label="Poza home"><img src="/assets/brand/app-icon-foreground.png" alt="" width="38" height="38" /><span>Poza</span></a>
+      <header class:list={["site-header", variant === "legal" && "site-header--legal"]}>
+        <div class="container site-header__inner">
+          <a class="site-logo" href="/" aria-label="Poza home">
+            <img
+              src={
+                variant === "legal"
+                  ? "/assets/brand/app-icon-foreground.png"
+                  : "/assets/brand/app-icon-foreground-white.png"
+              }
+              alt=""
+              width="64"
+              height="64"
+            />
+            <span>Poza</span>
+          </a>
           <nav class="primary-nav" aria-label="Primary navigation">
-            <details class="product-nav" data-product-nav><summary>Product</summary><div class="product-menu"><a href="/cards">Cards<span>Spending, with your rules.</span></a><a href="/money">Money<span>Your balances and activity.</span></a><a href="/investing">Investing<span>Explore what is in development.</span></a><a href="/ask-poza">Ask Poza<span>Assistance. With your approval.</span></a></div></details>
-            <a href="/how-it-works" aria-current={Astro.url.pathname.startsWith("/how-it-works") ? "page" : undefined}>How it works</a>
-            <a href="/trust" aria-current={Astro.url.pathname.startsWith("/trust") ? "page" : undefined}>Trust</a>
-            <a href="/insights" aria-current={isInsights ? "page" : undefined}>Insights</a>
+            {variant === "legal" ? (
+              <>
+                <a href="/#cards">Cards</a>
+                <a href="/#payments">Payments</a>
+                <a href="/#invest">Investing</a>
+                <a href="/#agentic">AI agents</a>
+                <a class="nav-insights" href="/insights" aria-current={isInsights ? "page" : undefined}>Insights</a>
+                <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                  Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+                </a>
+              </>
+            ) : (
+              <>
+                {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+                <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                  Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+                </a>
+              </>
+            )}
           </nav>
-          <div class="header-actions"><a class="header-cta" href="/early-access">Join early access</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-nav-toggle><span></span><span></span><span></span></button></div>
+          <div class="header-actions">
+            <a class="header-cta" href={variant === "legal" ? "/#waitlist" : "#waitlist"}>
+              Get early access
+            </a>
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+              aria-label="Open menu"
+              data-nav-toggle
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
-        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden data-mobile-nav><div class="mobile-products"><a href="/cards">Cards</a><a href="/money">Money</a><a href="/investing">Investing</a><a href="/ask-poza">Ask Poza</a></div><a href="/how-it-works">How it works</a><a href="/trust">Trust</a><a href="/insights">Insights</a><a href="/company">Company</a></nav>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden data-mobile-nav>
+          {variant === "legal" ? (
+            <>
+              <a href="/#cards">Cards</a>
+              <a href="/#payments">Payments</a>
+              <a href="/#invest">Investing</a>
+              <a href="/#agentic">AI agents</a>
+              <a class="nav-insights" href="/insights" aria-current={isInsights ? "page" : undefined}>Insights</a>
+              <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+              </a>
+              <a class="mobile-nav__cta" href="/#waitlist">Get early access</a>
+            </>
+          ) : (
+            <>
+              {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+              <a href="https://github.com/PozaHQ" target="_blank" rel="noreferrer">
+                Developers <Icon name="lucide:arrow-up-right" aria-hidden="true" size={14} />
+              </a>
+              <a class="mobile-nav__cta" href="#waitlist">Get early access</a>
+            </>
+          )}
+        </nav>
       </header>
       <slot />
       <Footer />
     </div>
     <script>
-      import "../scripts/waitlist-form";
-      const productNav = document.querySelector<HTMLDetailsElement>("[data-product-nav]");
-      document.addEventListener("click", (event) => {
-        if (productNav && event.target instanceof Node && !productNav.contains(event.target)) productNav.open = false;
-      });
-      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && productNav?.open) { productNav.open = false; productNav.querySelector("summary")?.focus(); } });
+      const preloader = document.querySelector<HTMLElement>("[data-poza-preloader]");
+      if (preloader) {
+        const shownAt = performance.now();
+        const minimumVisibleMs = 500;
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          const wait = Math.max(0, minimumVisibleMs - (performance.now() - shownAt));
+          window.setTimeout(() => {
+            preloader.classList.add("site-preloader--done");
+            window.setTimeout(() => preloader.remove(), 700);
+          }, wait);
+        };
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", finish, { once: true });
+        } else {
+          finish();
+        }
+        // Never trap the page behind the loader.
+        window.setTimeout(finish, 5000);
+      }
+
       const navToggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
       const mobileNav = document.querySelector<HTMLElement>("[data-mobile-nav]");
       if (navToggle && mobileNav) {
@@ -168,7 +278,7 @@ const structuredData = JSON.stringify({
           if ((event.target as HTMLElement).closest("a")) setOpen(false);
         });
         window.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && !mobileNav.hidden) { setOpen(false); navToggle.focus(); }
+          if (event.key === "Escape" && !mobileNav.hidden) setOpen(false);
         });
       }
     </script>

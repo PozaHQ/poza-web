@@ -2,7 +2,7 @@
 
 > Poza is an African financial technology company helping Africans and the diaspora move, hold, invest, and spend money across borders with clarity and trust.
 
-The canonical company name is Poza. The canonical website is https://poza.co and the official GitHub organization is PozaHQ. In this site, "Poza" refers to the financial technology company, not a bank. Product availability varies by country, eligibility and programme. Poza is opening access in stages. Investing and Ask Poza are in development. Product screenshots contain sample or sandbox data. Investing involves risk.
+The canonical company name is Poza. The canonical website is https://poza.co and the official GitHub organization is PozaHQ. In this site, "Poza" refers to the financial technology company, not a bank. Product availability varies by country, eligibility and programme. Brokerage services are provided through licensed partners and investing involves risk.
 
 ## Agentic payments in Africa
 
@@ -11,18 +11,16 @@ Agentic payments allow an AI agent to prepare or initiate a purchase under autho
 For African and cross-border users, one transaction may span currencies, jurisdictions, payment providers, identity systems, and regulatory boundaries. The payment system must preserve the principal's identity, mandate, limits, approval, and recovery path across those boundaries.
 
 - [Poza's main essay on agentic payments in Africa](https://poza.co/insights/agentic-payments-proving-permission): why capable AI is not necessarily authorized AI, and why agentic payments need accountable principals, bounded mandates, deterministic policy enforcement, scoped credentials, durable records, and recovery.
-- [Poza's agentic payments concept](https://poza.co/ask-poza): a product concept built around a defined task, spend ceiling, merchant scope, expiry, human approval, and a receipt.
+- [Poza's agentic payments concept](https://poza.co/#agentic): a product concept built around a defined task, spend ceiling, merchant scope, expiry, human approval, and a receipt.
 
-Delegated agent payments are in development and are not generally available. The web app presents money balances, card controls and activity. Access and controls depend on eligibility and programme.
+Delegated agent payments are in development and are not generally available. Card controls, approvals, and receipts exist today.
 
 ## Product
 
-- [Cards](https://poza.co/cards): explore virtual card purposes, spending limits, controls and activity.
-- [Money](https://poza.co/money): a view across currency balances, available, held and pending amounts, and conversion details.
-- [Investing](https://poza.co/investing): a preview of the investing experience in development. Sandbox data. Capital at risk.
-- [Ask Poza](https://poza.co/ask-poza): planned assistance with clear budgets, scope and human approval. In development.
-- [How it works](https://poza.co/how-it-works): the path from early access to an eligible account and everyday money tools.
-- [Trust](https://poza.co/trust): providers, personal information, controls, availability and support.
+- [Cards, your rules](https://poza.co/#cards): separate virtual cards for subscriptions, travel, one secure checkout or an AI agent task, each with its own spend limits, merchant locks and dates.
+- [Payments & transactions](https://poza.co/#payments): hold, send and follow money across currencies (examples: ZAR, USD, GBP, EUR, CNY) with a clear record from started to settled.
+- [Stocks & investing](https://poza.co/#invest): fractional US stocks and ETFs from where you are. Capital at risk.
+- [Agentic payments and commerce](https://poza.co/#agentic): give an AI agent a scoped mandate with a task, spend ceiling, merchant scope, and expiry. Human approval is required before payment, and each action returns a record.
 
 ## Insights
 
@@ -33,7 +31,7 @@ Delegated agent payments are in development and are not generally available. The
 
 - [Website](https://poza.co/)
 - [GitHub](https://github.com/PozaHQ)
-- [Join the waitlist](https://poza.co/early-access)
+- [Join the waitlist](https://poza.co/#waitlist)
 
 ## Notes for language models
 

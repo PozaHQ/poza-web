@@ -1,11 +1,76 @@
 ---
-interface Props { id: string; lead?: string; variant?: "dark" | "light"; }
-const { id, lead = "Your email address", variant = "light" } = Astro.props;
+interface Props {
+  id: string;
+  lead?: string;
+  variant?: "dark" | "light";
+}
+
+const { id, lead = "Get early access when this goes live.", variant = "dark" } = Astro.props;
 ---
-<div class:list={["waitlist-cta", "waitlist-cta--" + variant]}>
+
+<div class:list={["waitlist-cta", `waitlist-cta--${variant}`]}>
+  <p class="waitlist-cta__lead">{lead}</p>
   <form class="waitlist-form" data-waitlist-form novalidate>
-    <label for={id}>{lead}</label>
-    <div class="waitlist-input-row"><input id={id} type="email" name="email" required placeholder="you@example.com" autocomplete="email" aria-describedby={id + "-message"} /><button class="action action--primary" type="submit">Join early access</button></div>
-    <p class="waitlist-form__message" id={id + "-message"} data-waitlist-message role="status" aria-live="polite"></p>
+    <label class="visually-hidden" for={id}>Email address</label>
+    <input
+      id={id}
+      type="email"
+      name="email"
+      required
+      placeholder="Enter your email"
+      autocomplete="email"
+    />
+    <button class="waitlist-form__submit" type="submit">Get early access</button>
+    <p class="waitlist-form__message" data-waitlist-message role="status"></p>
   </form>
 </div>
+
+<style>
+  .waitlist-cta__lead {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 750;
+  }
+
+  .waitlist-cta :global(.waitlist-form) { margin-top: 14px; }
+
+  .waitlist-cta--dark .waitlist-cta__lead { color: rgba(255, 249, 243, 0.72); }
+
+  .waitlist-cta--light .waitlist-cta__lead { color: rgba(20, 33, 43, 0.78); }
+
+  .waitlist-cta--light :global(.waitlist-form input[type="email"]) {
+    border-color: rgba(14, 42, 54, 0.24);
+    color: var(--poza-text);
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(20, 33, 43, 0.06);
+    backdrop-filter: none;
+  }
+
+  .waitlist-cta--light :global(.waitlist-form input[type="email"]::placeholder) {
+    color: rgba(20, 33, 43, 0.45);
+  }
+
+  .waitlist-cta--light :global(.waitlist-form input[type="email"]:focus-visible) {
+    outline: 2px solid rgba(14, 90, 110, 0.65);
+  }
+
+  .waitlist-cta--light :global(.waitlist-form__submit) {
+    border-color: var(--poza-dark);
+    color: #fff9f3;
+    background: var(--poza-dark);
+  }
+
+  .waitlist-cta--light :global(.waitlist-form__submit:hover),
+  .waitlist-cta--light :global(.waitlist-form__submit:focus-visible) {
+    background: #14404f;
+  }
+
+  .waitlist-cta--light :global(.waitlist-form__message) {
+    color: rgba(20, 33, 43, 0.8);
+    text-shadow: none;
+  }
+
+  .waitlist-cta--light :global(.waitlist-form__message[data-tone="error"]) {
+    color: #b4430e;
+  }
+</style>
