@@ -472,14 +472,109 @@ p {
 
 .outlook {
   position: relative;
-  height: 100svh;
-  min-height: 700px;
   background: var(--poza-dark);
+}
+
+.outlook-copy {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 32px, 900px);
+  padding-top: clamp(104px, 10vw, 136px);
+  padding-bottom: 24px;
+  text-align: center;
+}
+
+.outlook-copy h1 {
+  max-width: 760px;
+  margin: 0 auto clamp(24px, 4vw, 36px);
+  font-family: inherit;
+  font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: balance;
+  text-shadow: 0 2px 16px rgba(7, 29, 38, 0.6);
+}
+
+.hero-product-visual {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+}
+
+.hero-dashboard {
+  position: relative;
+  z-index: 2;
+  width: 80%;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  background: rgba(255, 249, 243, 0.24);
+  box-shadow: 0 20px 45px rgba(7, 29, 38, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transform: perspective(1400px) rotateX(3deg) rotateY(-5deg) rotateZ(-1.5deg);
+}
+
+.hero-dashboard picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.hero-dashboard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
+
+.hero-globe {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: -30%;
+  margin-bottom: -12%;
+  isolation: isolate;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  mask-image: linear-gradient(180deg, #000 70%, rgba(0, 0, 0, 0.65) 88%, transparent 100%);
+}
+
+.outlook-copy .waitlist-form {
+  width: min(100%, 520px);
+  max-width: none;
+  margin: 20px auto 0;
+  text-align: left;
+}
+
+.outlook-copy .waitlist-form input[type="email"],
+.outlook-copy .waitlist-form__submit {
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .hero-dashboard {
+    width: 88%;
+    padding: 3px;
+    border-radius: 10px;
+    transform: perspective(1000px) rotateY(-2deg) rotateZ(-1deg);
+  }
+
+  .hero-dashboard picture { border-radius: 6px; }
+  .outlook-copy .waitlist-form__submit { justify-content: center; }
+}
+
+@media (max-width: 440px) {
+  .outlook-copy .waitlist-form input[type="email"],
+  .outlook-copy .waitlist-form__submit { flex-basis: 100%; }
 }
 
 .outlook-stage {
   position: relative;
-  height: 100%;
   isolation: isolate;
   overflow: hidden;
   color: #fff;
@@ -509,62 +604,6 @@ p {
     radial-gradient(circle at 91% 34%, rgba(255, 216, 150, 0.4) 0%, rgba(255, 224, 170, 0.14) 14%, transparent 32%),
     linear-gradient(90deg, rgba(20, 30, 38, 0.62) 0%, rgba(20, 30, 38, 0.32) 38%, transparent 66%),
     linear-gradient(180deg, rgba(12, 20, 27, 0.34) 0%, transparent 30%, transparent 62%, rgba(30, 22, 10, 0.36) 100%);
-}
-
-.outlook-copy {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  right: 0;
-  left: 0;
-  width: min(1360px, calc(100% - 80px));
-  padding-top: clamp(130px, 19vh, 156px);
-}
-
-.outlook-eyebrow {
-  width: fit-content;
-  min-height: 26px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 20px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(10, 16, 20, 0.32);
-  font-size: 0.64rem;
-  font-weight: 650;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  backdrop-filter: blur(8px);
-}
-
-.outlook-eyebrow__dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ece5d4;
-}
-
-.outlook-copy h1 {
-  max-width: 470px;
-  margin: 0 0 20px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3.3rem, 4.5vw, 4.1rem);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: 0;
-  text-shadow: 0 3px 30px rgba(7, 29, 38, 0.2);
-}
-
-.outlook-copy .outlook-description {
-  max-width: 430px;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.95rem;
-  line-height: 1.48;
-  text-shadow: 0 2px 20px rgba(7, 29, 38, 0.32);
 }
 
 .waitlist-form {
@@ -672,23 +711,6 @@ p {
   backdrop-filter: blur(8px);
 }
 
-.hero-globe {
-  position: absolute;
-  z-index: 4;
-  top: 49%;
-  right: max(20px, calc((100% - 1400px) / 2));
-  width: min(700px, 48vw);
-  aspect-ratio: 1;
-  transform: translateY(-53%);
-  isolation: isolate;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 900ms ease;
-  /* Fade the lower quarter so the globe sinks into the horizon haze. */
-  mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.35) 80%, transparent 96%);
-  -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.35) 80%, transparent 96%);
-}
-
 .hero-globe--ready {
   opacity: 1;
 }
@@ -754,7 +776,7 @@ p {
 }
 
 .hero-trust-bar {
-  position: absolute;
+  position: relative;
   z-index: 5;
   right: 0;
   bottom: 0;
@@ -976,31 +998,6 @@ p {
     display: flex;
   }
 
-  .outlook-copy {
-    width: calc(100% - 48px);
-    padding-top: 124px;
-  }
-
-  .outlook-copy h1 {
-    max-width: 480px;
-    font-size: clamp(3rem, 7.4vw, 3.8rem);
-  }
-
-  .outlook-copy .outlook-description {
-    max-width: 460px;
-  }
-
-  .outlook {
-    min-height: 900px;
-  }
-
-  .hero-globe {
-    top: 460px;
-    right: 50%;
-    width: min(440px, 74vw);
-    transform: translateX(50%);
-  }
-
   .hero-trust-bar {
     padding: 14px 24px;
   }
@@ -1069,11 +1066,6 @@ p {
     line-height: 1.6;
   }
 
-  .outlook {
-    height: 1040px;
-    min-height: 1040px;
-  }
-
   .outlook-background {
     object-position: 62% center;
   }
@@ -1084,32 +1076,6 @@ p {
       linear-gradient(90deg, rgba(7, 29, 38, 0.32), transparent 82%);
   }
 
-  .outlook-copy {
-    width: calc(100% - 32px);
-    padding-top: 104px;
-  }
-
-  .outlook-eyebrow {
-    margin-bottom: 16px;
-    padding-inline: 10px;
-    font-size: 0.58rem;
-  }
-
-  .outlook-copy h1 {
-    max-width: 100%;
-    margin-bottom: 20px;
-    font-size: clamp(2.7rem, 12.4vw, 3.25rem);
-    line-height: 0.98;
-    text-wrap: wrap;
-  }
-
-  .outlook-copy .outlook-description {
-    max-width: 100%;
-    margin-bottom: 22px;
-    font-size: 0.88rem;
-    line-height: 1.45;
-  }
-
   .outlook-actions {
     gap: 10px;
   }
@@ -1117,11 +1083,6 @@ p {
   .outlook-copy .button {
     min-height: 42px;
     padding-inline: 14px;
-  }
-
-  .hero-globe {
-    top: 470px;
-    width: min(360px, 88vw);
   }
 
   .authorization-intro {
@@ -1157,10 +1118,10 @@ p {
   }
 
   .hero-trust-bar__item p {
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 0.7rem;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 
   .product-proof {
@@ -1185,14 +1146,6 @@ p {
 }
 
 @media (max-width: 380px) {
-  .outlook {
-    height: 1080px;
-    min-height: 1080px;
-  }
-
-  .outlook-copy h1 {
-    font-size: clamp(2.45rem, 12vw, 2.75rem);
-  }
 
   .outlook-copy .button {
     font-size: 0.67rem;

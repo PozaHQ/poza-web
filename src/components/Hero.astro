@@ -48,9 +48,28 @@ const trustSignals = [
     <div class="outlook-wash" aria-hidden="true"></div>
 
     <div class="container outlook-copy">
-      <p class="outlook-eyebrow"><span class="outlook-eyebrow__dot" aria-hidden="true"></span> For Africans and the diaspora</p>
-      <h1>Move, hold, invest, and spend across borders.</h1>
-      <p class="outlook-description">Store your money securely. Spend with control. Grow into global opportunities.</p>
+      <h1>Store your money securely. Spend with control.</h1>
+      <div class="hero-product-visual">
+        <div class="hero-dashboard">
+          <picture>
+            <source srcset="/assets/webapp/home-dashboard-desktop.avif" type="image/avif" />
+            <source srcset="/assets/webapp/home-dashboard-desktop.webp" type="image/webp" />
+            <img
+              src="/assets/webapp/home-dashboard-desktop.png"
+              alt="Poza dashboard showing currency balances, money transfers, cards, savings, and recent activity."
+              width="1600"
+              height="1000"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+        <div class="hero-globe" aria-hidden="true">
+          <canvas class="hero-globe__canvas" data-poza-globe></canvas>
+          <span class="hero-meteor"></span>
+        </div>
+      </div>
       <form class="waitlist-form" id="waitlist" data-waitlist-form novalidate>
         <label class="visually-hidden" for="waitlist-email">Email address</label>
         <input
@@ -64,11 +83,6 @@ const trustSignals = [
         <button class="waitlist-form__submit" type="submit">Get early access</button>
         <p class="waitlist-form__message" data-waitlist-message role="status"></p>
       </form>
-    </div>
-
-    <div class="hero-globe" aria-hidden="true">
-      <canvas class="hero-globe__canvas" data-poza-globe></canvas>
-      <span class="hero-meteor"></span>
     </div>
 
     <div class="container hero-trust-bar" aria-label="Poza platform qualities">
